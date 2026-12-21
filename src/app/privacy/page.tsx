@@ -20,6 +20,18 @@ export default function Privacy() {
           controls or by clearing site data. Staff sign-in uses a separate
           session cookie.
         </p>
+        <h2>Interactive features</h2>
+        <p>
+          The service finder, student journey, article search and time
+          comparison run in your browser. The clock uses the time on your
+          device. It displays London and Kochi without requesting your location.
+        </p>
+        <p>
+          If you open a brief from a service page, the contact page address
+          contains the service name and numbers representing the options you
+          selected. These can appear in browser history and server logs. The
+          message you type is kept out of that page address.
+        </p>
         <h2>Enquiries and job openings</h2>
         <p>
           The contact page prepares a draft on your device. You choose whether
@@ -31,6 +43,13 @@ export default function Privacy() {
           destination and its privacy information before sharing documents.
           Please keep student records and sensitive personal information out of
           general enquiries.
+        </p>
+        <h2>Using a shared device</h2>
+        <p>
+          Copy draft places the enquiry on your clipboard. Opening your email
+          app hands the message to that app, which may save its own draft. If
+          you use a shared computer, clear the clipboard and check for saved
+          drafts when you finish.
         </p>
         <h2>Questions about your information</h2>
         <p>

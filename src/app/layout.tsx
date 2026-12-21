@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./globals.css";
 import { Experience } from "@/components/experience";
 import { Header } from "@/components/header";

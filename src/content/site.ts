@@ -18,7 +18,7 @@ export const home = {
         "Regent Global Services helps colleges and universities run the systems and services students rely on every day.",
       action: "Explore our services",
       href: "#services",
-      image: "book",
+      image: "lightbook",
     },
     {
       label: "Student admissions",
@@ -39,8 +39,7 @@ export const home = {
       image: "learning",
     },
   ],
-  servicesHeading: "What we do",
-  storyHeading: "One student. One change of course.",
+  servicesHeading: "Eight ways we can help.",
 };
 
 export const pages = {

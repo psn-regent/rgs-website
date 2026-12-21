@@ -1,3 +1,5 @@
+import { Explorer } from "@/components/explorers";
+import { Questions } from "@/components/chapters";
 import { connection } from "next/server";
 import { Plus, ArrowUpRight } from "lucide-react";
 import { vacancies } from "@/lib/vacancies";
@@ -77,6 +79,25 @@ export default async function Careers() {
           </a>
         </section>
       </div>
+      <Explorer careers />
+      <Questions
+        label="Applying to RGS"
+        heading="Preparing to get in touch"
+        items={[
+          [
+            "What should I include in an enquiry?",
+            "Mention the role or team, where you are based and a piece of work you would like to discuss. If the listing gives an application route or closing date, follow that guidance.",
+          ],
+          [
+            "What if my work is confidential?",
+            "Explain a problem, the choices you made and what changed. A fictional example or a sketch with invented data is enough to start a conversation. Keep client names, student details and internal files private.",
+          ],
+          [
+            "Can I ask for an adjustment?",
+            "Yes. Use the careers email link to describe the format or practical change that would help you. There is no need to include a medical history.",
+          ],
+        ]}
+      />
     </>
   );
 }

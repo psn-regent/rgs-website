@@ -1,3 +1,4 @@
+import { TimeBridge } from "./time-bridge";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowUp, ChevronRight } from "lucide-react";
@@ -13,6 +14,18 @@ export function Art({
   image: string;
   priority?: boolean;
 }) {
+  if (image.startsWith("story-"))
+    return (
+      <Image
+        src={"/art/" + image + ".webp"}
+        unoptimized
+        width={1024}
+        height={502}
+        priority={priority}
+        alt=""
+        className="editorial-photo"
+      />
+    );
   return (
     <Image
       src={"/art/" + image + ".webp"}
@@ -88,6 +101,23 @@ export function PageHead({
 export function Enquire({ service }: { service?: string }) {
   return (
     <section className="enquire">
+      <svg
+        viewBox="0 0 960 300"
+        fill="none"
+        aria-hidden
+        preserveAspectRatio="none"
+        className="ribbons"
+      >
+        {Array.from({ length: 30 }, (_, i) => (
+          <path
+            key={i}
+            stroke="#80f1e4"
+            strokeWidth="1"
+            opacity=".34"
+            d={`M0 ${350 + i * 4} Q360 ${425 - i * 8} 490 ${195 + i * 4} T990 ${-60 + i * 8}`}
+          />
+        ))}
+      </svg>
       <div
         className="wrap flex flex-wrap justify-between items-center gap-8"
         data-reveal
@@ -118,6 +148,7 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
+        <TimeBridge />
         <div className="footer-grid">
           <div>
             <Link href="/" className="logo">
@@ -129,6 +160,9 @@ export function Footer() {
                 unoptimized
               />
             </Link>
+            <p className="foot-story">
+              Education technology and operations, from Kochi to your campus.
+            </p>
             <p>
               {site.office.map((line) => (
                 <span className="block" key={line}>
@@ -139,6 +173,14 @@ export function Footer() {
             <a className="text-link" href={"mailto:" + site.email}>
               {site.email} <ArrowUpRight size={16} />
             </a>
+            <div>
+              <a
+                href={"tel:" + site.phone.replaceAll(" ", "")}
+                className="text-link"
+              >
+                {site.phone}
+              </a>
+            </div>
           </div>
           <nav aria-label="Company">
             <h2>Company</h2>

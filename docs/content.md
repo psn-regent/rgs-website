@@ -5,17 +5,21 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Page | File | Fields |
 | --- | --- | --- |
 | Homepage | src/content/site.ts | home.title and home.description for search, slides[0].h1 for the opening heading, label for the short line above, description for body text, action and href for the button |
+| Student journey, service finder and career examples | src/content/scenarios.ts | journey for the stages, situations for the finder recommendations, teams for role examples |
+| Homepage sections | src/app/page.tsx and src/components/chapters.tsx | Questions, UK partnership steps and featured guides. The first three articles in articles.ts are featured. |
+| Example projects and brief builder | src/content/pilots.ts | title, trial, review, priorities, guide. Use the existing service slug as the key. The order of the priorities determines the option numbers in contact links. |
+| Mega menu | src/components/header.tsx | categories maps each service slug to an icon and short caption |
 | Homepage service bands | src/content/services.ts | name for the H3 and navigation, summary for one short paragraph |
 | Service directory | src/content/services.ts | name for the H2, overview for the fuller description, scope for the capability list |
 | Service detail | src/content/services.ts | slug, title, description, h1, intro, example, scope, handover, faq and related |
 | Other public pages | src/content/site.ts and src/app/<page>/page.tsx | pages contains title, h1 and description. Longer sections and their H2s are in the route file. |
-| Starter articles | src/content/articles.ts | title, category, description, image, body |
+| Built-in guides | src/content/articles.ts | title, category, description, image, body |
 | Additional articles and vacancies | /studio | Approved staff accounts can save drafts, publish, edit and withdraw posts. |
 | Address, domain and phone | src/content/site.ts | site object |
 | Search and sharing | src/lib/seo.tsx and src/app/layout.tsx | metadata, canonical URLs, Open Graph, social cards and structured data |
 | Navigation to new URLs | next.config.ts | redirects for previous main landing pages |
 
-The detail pages use the first part of each example as an H2. The scope pairs are H3s and supporting paragraphs. Service descriptions for search are independent of the words shown in the hero. Keep URLs stable. If a slug changes, add an old-to-new redirect, update related links and test the sitemap.
+The detail pages use the first part of each example as an H2. The scope pairs are H3s and supporting paragraphs. Service descriptions for search are independent of the words shown in the hero. Guide images with the story- prefix use a photo layout. Use ## on its own paragraph for an article section title and an entry in its table of contents. Keep URLs stable. If a slug changes, add an old-to-new redirect, update related links and test the sitemap.
 
 The current /sitemap.xml includes public routes and published articles. Staff screens and unpublished items stay out. Keep the first homepage slide as the primary search landing message. Public job summaries are listed together on /careers. JobPosting structured data is deliberately omitted while there are no individual vacancy URLs.
 

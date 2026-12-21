@@ -29,6 +29,26 @@ export default function Accessibility() {
             display on any page. Where your browser allows it, this site
             remembers those choices on this device.
           </p>
+          <h2>Exploring the interactive sections</h2>
+          <p>
+            Use Tab or Shift and Tab to move between choices. Press Space to
+            select a stage, choose a challenge or add an item to a brief. In the
+            footer, use the arrow keys to compare local times in half-hour
+            steps. Pause clocks holds the displayed times still. Reset returns
+            both cities to the current time.
+          </p>
+          <p>
+            If you prefer to browse a list, the{" "}
+            <a href="/services">services directory</a> includes all eight areas
+            of work. Every slide topic is available there too.
+          </p>
+          <h2>Reading at your own pace</h2>
+          <p>
+            Reduce motion turns off moving artwork and animated transitions.
+            Larger text and extra spacing can be used together. High contrast
+            strengthens text and dividing lines. Select a setting again to
+            switch it off.
+          </p>
           <h2>Let us know what got in the way</h2>
           <p>
             Email{" "}

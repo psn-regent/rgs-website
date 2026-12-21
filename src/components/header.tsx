@@ -3,7 +3,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, X, ArrowRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Menu,
+  X,
+  ArrowRight,
+  Database,
+  BookOpen,
+  FileCheck2,
+  Files,
+  Network,
+  Headset,
+  PanelsTopLeft,
+  Megaphone,
+} from "lucide-react";
 import { PreferencesButton } from "./experience";
 import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
@@ -15,6 +29,19 @@ export const links = [
   ["/careers", "Careers"],
 ];
 
+const categories = {
+  "student-management-systems": [
+    Database,
+    "Student portals, data & integrations",
+  ],
+  "digital-learning": [BookOpen, "Course spaces, assessments & access"],
+  "admissions-support": [FileCheck2, "Applications, evidence & offers"],
+  "student-records": [Files, "Enrolment, attendance & reporting"],
+  "managed-it": [Network, "Devices, networks & user support"],
+  "campus-support": [Headset, "Calls, enquiries & student follow-up"],
+  "web-development": [PanelsTopLeft, "Course discovery & accessible journeys"],
+  "digital-marketing": [Megaphone, "Recruitment campaigns, content & design"],
+} as const;
 export function Logo() {
   return (
     <Link href="/" className="logo" aria-label={site.name + " home"}>
@@ -31,6 +58,16 @@ export function Logo() {
 }
 export function Header() {
   const pathname = usePathname();
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    function updateHeader() {
+      if (window.scrollY > 64) setCompact(true);
+      else if (window.scrollY < 12) setCompact(false);
+    }
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null),
@@ -46,6 +83,7 @@ export function Header() {
   useEffect(() => {
     function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) close();
+      else if (!(e.target as Element).closest(".services-nav")) setOpen(false);
     }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
@@ -57,6 +95,7 @@ export function Header() {
   return (
     <header
       className="header"
+      data-compact={compact}
       ref={header}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
@@ -116,13 +155,44 @@ export function Header() {
                 </button>
                 <div id="service-list" hidden={!open}>
                   <Link href="/services" className="all-link">
-                    All services <ArrowRight size={18} />
+                    <Image
+                      src="/art/lightbook.webp"
+                      width={220}
+                      height={220}
+                      unoptimized
+                      alt=""
+                    />
+                    <strong>Where can we help?</strong>
+                    <span>
+                      All services <ArrowRight size={18} />
+                    </span>
                   </Link>
-                  {menuServices.map((s) => (
-                    <Link key={s.slug} href={"/services/" + s.slug}>
-                      {s.name}
-                    </Link>
-                  ))}
+                  <div className="mega-links">
+                    {menuServices.map((s) => {
+                      const [Icon, caption] =
+                        categories[s.slug as keyof typeof categories];
+                      return (
+                        <Link
+                          className="mega-item"
+                          key={s.slug}
+                          href={"/services/" + s.slug}
+                          aria-current={
+                            pathname === "/services/" + s.slug
+                              ? "page"
+                              : undefined
+                          }
+                        >
+                          <span className="tile">
+                            <Icon size={22} strokeWidth={1.65} />
+                          </span>
+                          <span>
+                            <strong>{s.name}</strong>
+                            <small>{caption}</small>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             ),

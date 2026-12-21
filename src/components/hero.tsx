@@ -41,6 +41,23 @@ export function Hero() {
         y.set(0);
       }}
     >
+      <svg
+        className="currents"
+        aria-hidden="true"
+        viewBox="0 0 1440 500"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        {Array.from({ length: 22 }, (_, i) => (
+          <path
+            key={i}
+            stroke={i % 4 ? "#56bacd" : "#5286ff"}
+            opacity={0.06 + i * 0.004}
+            strokeWidth=".85"
+            d={`M-40 ${385 - i * 5} C 390 ${90 + i * 18} 630 ${640 - i * 5} 1010 ${320 + i * 3} S 1370 ${65 + i * 7} 1540 ${115 - i * 9}`}
+          />
+        ))}
+      </svg>
       <div className="wrap hero-wrap">
         <div
           className="hero-stage"
@@ -82,48 +99,39 @@ export function Hero() {
               style={reduce ? {} : { x: dx, y: dy }}
             >
               <svg viewBox="0 0 720 680" fill="none" aria-hidden="true">
-                <g stroke="#4f929f" strokeWidth=".85">
-                  <circle cx="370" cy="338" r="309" opacity=".2" />
+                <g stroke="#82deef" strokeWidth=".8" fill="none">
+                  <circle cx="360" cy="340" r="314" opacity=".17" />
                   <circle
-                    cx="370"
-                    cy="338"
-                    r="271"
-                    strokeDasharray="2 7"
-                    opacity=".49"
+                    cx="360"
+                    cy="340"
+                    r="301"
+                    opacity=".39"
+                    strokeDasharray="1 9"
                   />
                   <ellipse
-                    cx="371"
-                    cy="351"
-                    rx="405"
-                    ry="161"
-                    transform="rotate(-26 371 351)"
-                    opacity=".33"
-                  />
-                  <ellipse
-                    cx="369"
-                    cy="345"
-                    rx="412"
-                    ry="144"
-                    transform="rotate(-31 369 345)"
-                    strokeDasharray="3 6"
-                    opacity=".32"
+                    cx="360"
+                    cy="340"
+                    rx="442"
+                    ry="187"
+                    transform="rotate(-24 360 340)"
+                    opacity=".24"
                   />
                 </g>
                 {[
-                  [110, 171],
-                  [71, 561],
-                  [583, 114],
-                  [660, 446],
-                  [271, 45],
+                  [122, 135],
+                  [462, 43],
+                  [661, 428],
+                  [205, 613],
+                  [694, 113],
                 ].map(([cx, cy], i) => (
-                  <g key={cx} fill={i % 2 ? "#175f9e" : "#35b4af"}>
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={i === 0 ? 11 : 8}
-                      opacity=".12"
-                    />
-                    <circle cx={cx} cy={cy} r={i === 0 ? 5 : 3.4} />
+                  <g
+                    key={cx}
+                    className="spark"
+                    style={{ animationDelay: i * 0.44 + "s" }}
+                    fill="#80efe8"
+                  >
+                    <circle cx={cx} cy={cy} r="9" opacity=".11" />
+                    <circle cx={cx} cy={cy} r="3" />
                   </g>
                 ))}
               </svg>
@@ -152,7 +160,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-base flex items-center justify-between">
-          <a className="scroll-link" href="#services">
+          <a className="scroll-link" href="#journey">
             <span aria-hidden="true" className="mouse" />
             Scroll to explore
           </a>

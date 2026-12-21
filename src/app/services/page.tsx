@@ -1,3 +1,4 @@
+import { Explorer } from "@/components/explorers";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Art, PageHead, Enquire } from "@/components/ui";
@@ -14,6 +15,7 @@ export default function Services() {
         {...pages.services}
         image="platforms"
       />
+      <Explorer />
       <Schema
         data={{
           "@type": "ItemList",

@@ -3,9 +3,9 @@ import { useState } from "react";
 import { ArrowUpRight, Copy } from "lucide-react";
 import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
-export function Draft({ topic }: { topic?: string }) {
+export function Draft({ topic, initial }: { topic?: string; initial: string }) {
   const [subject, setSubject] = useState(topic ?? "General enquiry");
-  const [body, setBody] = useState("");
+  const [body, setBody] = useState(initial);
   const [status, setStatus] = useState("");
   async function copy() {
     try {
@@ -59,6 +59,23 @@ export function Draft({ topic }: { topic?: string }) {
           }}
         />
       </label>
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        {!body && (
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              setBody(
+                "We’re planning for…\n\nOur team currently…\n\nWe’d like to improve…\n\nOur next deadline is…",
+              );
+              setStatus("");
+            }}
+          >
+            Use a starter template
+          </button>
+        )}
+        <span className="text-sm">{body.length} / 500</span>
+      </div>
       <div className="flex flex-wrap items-center gap-5 mt-6">
         <a
           className="pill"

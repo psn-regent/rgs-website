@@ -96,7 +96,7 @@
 .post-grid a:focus-visible {
   border-radius: 0.7rem;
 }
-.post-grid h2 {
+.post-grid :is(h2, h3) {
   font-size: clamp(1.6rem, 2.25vw, 2.55rem);
   margin-bottom: 1rem;
 }
@@ -182,8 +182,8 @@
 }
 .catalogue nav {
   position: sticky;
-  top: 3rem;
-  max-height: calc(100svh - 6rem);
+  top: calc(var(--header) + 1rem);
+  max-height: calc(100svh - var(--header) - 3rem);
   overflow: auto;
   padding: 0.5rem;
 }
