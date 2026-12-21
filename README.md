@@ -12,7 +12,7 @@ The Vercel build serves the public site, including the articles in source contro
 
 ## Local preview
 
-Use Node.js 24 or newer with npm. Run these commands in the project folder.
+Use Node.js 24.x with npm. Run these commands in the project folder.
 
 ```powershell
 npm.cmd ci

@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: ${{ steps.publish.outputs.url }}
+      url: ${{ vars.VERCEL_PRODUCTION_URL }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,15 +65,18 @@ jobs:
           : "${VERCEL_ORG_ID:?Missing team ID}"
           : "${VERCEL_PROJECT_ID:?Missing project ID}"
           : "${VERCEL_TEAM_SLUG:?Missing team slug}"
+          : "${PRODUCTION_URL:?Missing production alias}"
           : "${VERCEL_TOKEN:?Create the project-scoped VERCEL_TOKEN repository secret and rerun this job}"
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
             echo "A newer commit is on main. Skipping this revision." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          url="$(vercel deploy --prod --yes --scope "$VERCEL_TEAM_SLUG" --token "$VERCEL_TOKEN" --build-env RGS_REVISION="$GITHUB_SHA" --meta githubCommitSha="$GITHUB_SHA")"
-          [[ "$url" =~ ^https://[a-z0-9-]+\.vercel\.app$ ]]
-          echo "url=$url" >> "$GITHUB_OUTPUT"
-          echo "Released $GITHUB_SHA to $url" >> "$GITHUB_STEP_SUMMARY"
-          if [[ -n "$PRODUCTION_URL" ]]; then
-            node scripts/check-production.mjs "$PRODUCTION_URL" "$GITHUB_SHA"
-          fi
+          vercel deploy --prod --yes --scope "$VERCEL_TEAM_SLUG" --token "$VERCEL_TOKEN" --build-env RGS_REVISION="$GITHUB_SHA" --meta githubCommitSha="$GITHUB_SHA"
+          echo "released=true" >> "$GITHUB_OUTPUT"
+      - name: Verify the public production alias
+        if: steps.publish.outputs.released == 'true'
+        env:
+          PRODUCTION_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
+        run: |
+          node scripts/check-production.mjs "$PRODUCTION_URL" "$GITHUB_SHA"
+          echo "Released $GITHUB_SHA to $PRODUCTION_URL" >> "$GITHUB_STEP_SUMMARY"
