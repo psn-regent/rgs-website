@@ -26,6 +26,36 @@ const Prefs = createContext({
   toggle: (_key: Option) => {},
 });
 export const usePreferences = () => useContext(Prefs);
+
+// A decorative animation should only advance while somebody can see it.
+export function useVisibleMotion<T extends Element>(paused = false) {
+  const ref = useRef<T>(null);
+  const { reduce, enabled } = usePreferences();
+  const disabled = paused || reduce || enabled.includes("contrast");
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || disabled || !("IntersectionObserver" in window)) return;
+    let visible = false;
+    function update() {
+      element?.toggleAttribute("data-lit", visible && !document.hidden);
+    }
+    const observer = new IntersectionObserver((entries) => {
+      // A quick scroll can cross both edges before the callback runs.
+      visible = entries[entries.length - 1].isIntersecting;
+      update();
+    });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.takeRecords();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      element.removeAttribute("data-lit");
+    };
+  }, [disabled]);
+  return ref;
+}
+
 export function Experience({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState<Option[]>([]);
   const [system, setSystem] = useState(true);

@@ -13,7 +13,6 @@
 }
 .meridians {
   color: #83eee2;
-  opacity: 0.19;
   position: absolute;
   height: 97%;
   width: 46%;
@@ -24,8 +23,10 @@
   mask-image: linear-gradient(90deg, transparent 6%, #000 50%, transparent);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.time-bridge:has(input:is(:hover, :focus)) .meridians {
-  transform: rotate(-13deg);
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .time-bridge:has(input:is(:hover, :focus)) .meridians {
+    transform: rotate(-13deg);
+  }
 }
 .time-toggle {
   font-size: 0.93rem;
@@ -37,8 +38,9 @@
     left: auto;
     right: 0;
     top: 0;
-    height: 50%;
-    opacity: 0.1;
+    height: 38%;
+    opacity: 0.5;
+    mask-image: linear-gradient(to bottom, #000, transparent 75%);
   }
 }
 .time-bridge .kicker {

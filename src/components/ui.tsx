@@ -1,3 +1,4 @@
+import { FooterTide, EnquiryRibbons, RingLights } from "./currents";
 import { CopyEmail, FooterRule } from "./footer-controls";
 import { categories } from "./service-menu";
 import { TimeBridge } from "./time-bridge";
@@ -95,6 +96,7 @@ export function PageHead({
 }) {
   return (
     <section className="tint inner-head">
+      {image && <RingLights />}
       <div className="wrap">
         <Crumbs items={[[label, path]]} />
         <div className="inside-head">
@@ -111,23 +113,7 @@ export function PageHead({
 export function Enquire({ service }: { service?: string }) {
   return (
     <section className="enquire">
-      <svg
-        viewBox="0 0 960 300"
-        fill="none"
-        aria-hidden
-        preserveAspectRatio="none"
-        className="ribbons"
-      >
-        {Array.from({ length: 30 }, (_, i) => (
-          <path
-            key={i}
-            stroke="#80f1e4"
-            strokeWidth="1"
-            opacity=".34"
-            d={`M0 ${350 + i * 4} Q360 ${425 - i * 8} 490 ${195 + i * 4} T990 ${-60 + i * 8}`}
-          />
-        ))}
-      </svg>
+      <EnquiryRibbons />
       <div
         className="wrap flex flex-wrap justify-between items-center gap-8"
         data-reveal
@@ -162,6 +148,9 @@ export function Footer() {
         <TimeBridge />
       </div>
       <div className="footer-directory">
+        <div className="footer-waves">
+          <FooterTide />
+        </div>
         <div className="wrap footer-grid">
           <div className="footer-brand">
             <div>

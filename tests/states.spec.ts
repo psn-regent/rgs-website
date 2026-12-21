@@ -161,3 +161,82 @@ test("Footer contact shortcuts and services work without changing the system cli
   await footer.getByRole("link", { name: "View all services" }).click();
   await expect(page).toHaveURL("/services");
 });
+
+test("The footer lights follow the waves at desktop and phone widths", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const tide = page.locator(".footer-tide");
+  const light = tide.locator(".flow-light").first();
+  await expect(light).toHaveCSS("animation-play-state", "paused");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 840 });
+    await tide.evaluate((el) =>
+      el.scrollIntoView({ behavior: "instant", block: "center" }),
+    );
+    await expect(light).toHaveCSS("animation-play-state", "running");
+    const [a, b] = await tide.evaluate((el) => {
+      const layer = el.querySelector<SVGGElement>(".swell")!;
+      const traveller = layer.querySelector<SVGGElement>(".flow-light")!;
+      const core = traveller.querySelector("circle:last-child")!;
+      const curve = el.querySelector("defs path") as SVGPathElement;
+      const frames = layer.getAnimations({ subtree: true });
+      const sample = (time: number) => {
+        frames.forEach((frame) => (frame.currentTime = time));
+        const fraction =
+          parseFloat(getComputedStyle(traveller).offsetDistance) / 100;
+        const point = curve
+          .getPointAtLength(fraction * curve.getTotalLength())
+          .matrixTransform(layer.getScreenCTM()!);
+        const box = core.getBoundingClientRect();
+        return {
+          x: box.x + box.width / 2,
+          transform: getComputedStyle(layer).transform,
+          distance: Math.hypot(
+            point.x - box.x - box.width / 2,
+            point.y - box.y - box.height / 2,
+          ),
+        };
+      };
+      return [sample(0), sample(4800)];
+    });
+    expect(b.x).toBeGreaterThan(a.x + 20);
+    expect(a.transform).not.toBe(b.transform);
+    expect(Math.max(a.distance, b.distance)).toBeLessThan(1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(light).toHaveCSS("animation-play-state", "paused");
+});
+
+test("Clock controls and motion preferences pause the travelling lights", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const route = page.locator(".meridians .flow-light");
+  await page.getByRole("button", { name: "Pause clocks" }).click();
+  await expect(route).toHaveCSS("animation-play-state", "paused");
+  await page.getByRole("button", { name: "Resume clocks" }).click();
+  await expect(route).toHaveCSS("animation-play-state", "running");
+  await page.getByRole("button", { name: "Reading preferences" }).click();
+  await page.getByRole("button", { name: "Reduce motion" }).click();
+  await page.keyboard.press("Escape");
+  const moving = () =>
+    page
+      .locator("svg.flow")
+      .evaluateAll(
+        (art) =>
+          art.flatMap((svg) => svg.getAnimations({ subtree: true })).length,
+      );
+  await expect.poll(moving).toBe(0);
+  await page.getByRole("button", { name: "Reading preferences" }).click();
+  await page.getByRole("button", { name: "Reduce motion" }).click();
+  await page.keyboard.press("Escape");
+  await expect.poll(moving).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(moving).toBe(0);
+});

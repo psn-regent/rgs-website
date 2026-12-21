@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { site } from "@/content/site";
-import { usePreferences } from "./experience";
+import { useVisibleMotion } from "./experience";
 
 export function CopyEmail() {
   const [status, setStatus] = useState("");
@@ -45,20 +45,7 @@ export function CopyEmail() {
 }
 
 export function FooterRule() {
-  const rule = useRef<HTMLDivElement>(null);
-  const { reduce } = usePreferences();
-  useEffect(() => {
-    const line = rule.current;
-    if (!line || reduce || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) =>
-      line.toggleAttribute("data-lit", entry.isIntersecting),
-    );
-    observer.observe(line);
-    return () => {
-      observer.disconnect();
-      line.removeAttribute("data-lit");
-    };
-  }, [reduce]);
+  const rule = useVisibleMotion<HTMLDivElement>();
   return (
     <div className="footer-rule" ref={rule} aria-hidden="true">
       <span />

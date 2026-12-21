@@ -12,6 +12,7 @@ import {
 import { menuServices } from "@/content/services";
 import { journey, situations, teams } from "@/content/scenarios";
 import { number } from "@/content/site";
+import { FinderThreads } from "./currents";
 
 function ServiceLink({ slug }: { slug: string }) {
   const service = menuServices.find((s) => s.slug === slug)!;
@@ -101,6 +102,7 @@ export function Explorer({ careers = false }: { careers?: boolean }) {
   const item = options[index];
   return (
     <section className="night explorer" aria-labelledby="explore-title">
+      <FinderThreads />
       <div className="wrap section">
         <p className="kicker">
           {careers ? "Inside the work" : "Service finder"}

@@ -1,4 +1,5 @@
 "use client";
+import { Flow, Light } from "./currents";
 import { useState, useEffect } from "react";
 import { Sun, Moon, MoveRight, RotateCcw, Pause, Play } from "lucide-react";
 const cities = [
@@ -19,6 +20,8 @@ const cities = [
     month: "short",
   }),
 }));
+
+const route = "M118 103 Q250 38 286 214";
 
 export function TimeBridge() {
   const [now, setNow] = useState<number>();
@@ -59,31 +62,35 @@ export function TimeBridge() {
   return (
     <section className="time-bridge" aria-label="Compare local times">
       <div>
-        <svg
-          aria-hidden
+        <Flow
+          paused={paused}
           className="meridians"
-          viewBox="-200 -200 400 400"
+          viewBox="0 0 400 400"
+          preserveAspectRatio="xMidYMid meet"
           fill="none"
           stroke="currentColor"
           strokeWidth=".7"
         >
-          <circle r="198" />
-          {Array.from({ length: 9 }, (_, i) => (
-            <ellipse key={i} rx={20 * i + 10} ry="198" />
-          ))}
-          {Array.from({ length: 13 }, (_, i) => {
-            const y = 28 * (i - 6);
-            const x = Math.sqrt(198 * 198 - y * y).toFixed(2);
-            return <path key={i} d={`M-${x} ${y}Q0 ${y + 72} ${x} ${y}`} />;
-          })}
-          <path
-            strokeWidth="2"
-            d="M-110 -90 Q75 -160 135 55"
-            strokeDasharray="3 5"
-          />
-          <circle fill="currentColor" cx="-110" cy="-90" r="6" />
-          <circle fill="currentColor" cx="135" cy="55" r="6" />
-        </svg>
+          <g transform="translate(200 200)" opacity=".18">
+            <circle r="198" />
+            {Array.from({ length: 9 }, (_, i) => (
+              <ellipse key={i} rx={20 * i + 10} ry="198" />
+            ))}
+            {Array.from({ length: 13 }, (_, i) => {
+              const y = 28 * (i - 6);
+              const x = Math.sqrt(198 * 198 - y * y).toFixed(2);
+              return <path key={i} d={`M-${x} ${y}Q0 ${y + 72} ${x} ${y}`} />;
+            })}
+          </g>
+          <g opacity=".45">
+            <path strokeWidth="2" d={route} strokeDasharray="3 5" />
+            <circle fill="currentColor" cx="118" cy="103" r="5" />
+            <circle fill="currentColor" cx="286" cy="214" r="5" />
+          </g>
+          <g stroke="none">
+            <Light path={route} phase={28} seconds={9} size={1.45} />
+          </g>
+        </Flow>
         <p className="kicker">UK & India</p>
         <h2>
           Find a time to <em>talk.</em>

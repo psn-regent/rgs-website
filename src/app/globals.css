@@ -5,6 +5,7 @@
 @import "./services.css";
 @import "./organisation.css";
 @import "./footer.css";
+@import "./currents.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
@@ -1014,8 +1015,10 @@ dialog h2 {
   mask-image: linear-gradient(90deg, transparent, black);
   transition: transform 1s ease;
 }
-.enquire:hover .ribbons {
-  transform: scaleY(1.18);
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .enquire:is(:hover, :focus-within) .ribbons {
+    transform: scaleY(1.12);
+  }
 }
 .enquire .wrap {
   padding-block: clamp(4rem, 6vw, 7.5rem);

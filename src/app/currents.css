@@ -1,0 +1,189 @@
+/* Keep the drawing and its highlights in one moving coordinate system. */
+.flow {
+  pointer-events: none;
+}
+.swell {
+  transform-origin: 50% 85%;
+  animation: tide 15s ease-in-out infinite;
+}
+.swell.counter {
+  animation-duration: 19s;
+  animation-delay: -8s;
+  animation-direction: reverse;
+}
+.swell.undertow {
+  animation-duration: 23s;
+  animation-delay: -16s;
+}
+@keyframes tide {
+  0%,
+  100% {
+    transform: translate(-0.6%, 1%) scale(1.02, 0.98) skewY(-0.38deg);
+  }
+  33% {
+    transform: translate(0.7%, -3%) scale(1.025, 1.055) skewY(0.14deg);
+  }
+  67% {
+    transform: translate(0.3%, 1.5%) scale(1.02, 0.94) skewY(0.38deg);
+  }
+}
+.flow-light {
+  offset-anchor: 0 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  4%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+.orbit-track {
+  transform-origin: center;
+  animation: circle-track 155s linear infinite;
+}
+@keyframes circle-track {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ring-lights {
+  position: absolute;
+  z-index: -1;
+  width: 36.25rem;
+  height: 36.25rem;
+  max-width: none;
+  left: 80%;
+  top: 53%;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(90deg, transparent 10%, #000 57%);
+}
+.explorer {
+  position: relative;
+  isolation: isolate;
+}
+.finder-threads {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 0;
+  width: min(48%, 48rem);
+  height: clamp(11rem, 19vw, 19rem);
+  mask-image: linear-gradient(90deg, transparent 8%, #000 74%);
+}
+
+/* Trace a selection once, then leave the line quiet. */
+.explore-grid button {
+  position: relative;
+}
+.explore-grid button[aria-pressed="true"]::after,
+.service-band a:is(:hover, :focus-visible)::after,
+.node-chain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      #18b6bc 60%,
+      #097c94 78%,
+      transparent
+    )
+    0 50% / 24% 100% no-repeat;
+  animation: trace-line 1.15s cubic-bezier(0.2, 0.55, 0.35, 1) both;
+}
+.explore-grid button[aria-pressed="true"]::after {
+  top: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    #cbffff 68%,
+    white 78%,
+    transparent
+  );
+  filter: drop-shadow(0 0 4px #75f3ef);
+}
+.node-chain::after {
+  inset: 1.7rem 15% auto;
+  z-index: -1;
+  animation-delay: 0.75s;
+}
+@keyframes trace-line {
+  0% {
+    opacity: 0;
+    background-position-x: 0;
+  }
+  16%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position-x: 100%;
+  }
+}
+@media (max-width: 850px) {
+  .finder-threads {
+    width: 53%;
+    height: 8rem;
+    mask-image:
+      linear-gradient(160deg, transparent 40%, #000 85%),
+      linear-gradient(to bottom, #000 15%, transparent 76%);
+    mask-composite: intersect;
+  }
+  .ring-lights {
+    display: none;
+  }
+  :is(.ribbons, .currents, .finder-threads) .flow-light {
+    offset-rotate: 0deg;
+  }
+  :is(.ribbons, .currents, .finder-threads) .flow-light ellipse {
+    display: none;
+  }
+  :is(.ribbons, .currents, .finder-threads) .flow-light circle {
+    transform: scale(1.5, 0.78);
+  }
+}
+@media (max-width: 520px) {
+  :is(.ribbons, .currents, .finder-threads) .flow-light circle {
+    transform: scale(1.95, 0.62);
+  }
+  .ribbons.flow {
+    mask-image: linear-gradient(90deg, transparent 33%, #000);
+  }
+}
+.contrast .flow,
+.still .service-band a::after,
+.still .explore-grid button::after,
+.still .node-chain::after {
+  display: none;
+}
+.flow:not([data-lit]) :is(.swell, .flow-light, .orbit-track, .spark) {
+  animation-play-state: paused;
+}
+@supports not (offset-path: path("M0 0 L1 1")) {
+  .flow-light {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-band a::after,
+  .explore-grid button::after,
+  .node-chain::after {
+    display: none;
+  }
+}
+@media (forced-colors: active), print {
+  .flow {
+    display: none;
+  }
+}
