@@ -34,7 +34,7 @@ The default browser tests expect Chrome, a production build and a free loopback 
 
 ## Publishing
 
-On production use the Staff login link in the footer. Locally staff sign in to [/studio](http://127.0.0.1:3210/studio). No built-in account, shared password or public registration is provided. A site administrator creates accounts from a private terminal on the server. Substitute the real work address before using these examples.
+On production use the Staff login link in the footer. Locally staff sign in to [/studio](http://127.0.0.1:3210/studio). No built-in account, shared password or public registration is provided. The super admin can create accounts and assign publishing permissions under **Manage users**. The CLI also supports private administration. Substitute the real work address before using these examples.
 
 ```powershell
 npm.cmd run staff -- create writer@example.org marketing

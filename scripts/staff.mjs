@@ -18,10 +18,11 @@ if (
   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
   email.length > 254 ||
   !["create", "reset", "remove"].includes(command) ||
-  (command === "create" && !["hr", "marketing", "editor"].includes(role))
+  (command === "create" &&
+    !["hr", "marketing", "editor", "superadmin"].includes(role))
 ) {
   console.error(
-    "npm run staff -- create <email> <marketing|hr|editor>   or   npm run staff -- <reset|remove> <email>",
+    "npm run staff -- create <email> <marketing|hr|editor|superadmin>   or   npm run staff -- <reset|remove> <email>",
   );
   process.exit(1);
 }
@@ -35,16 +36,28 @@ await administer(async (db) => {
   if (exists === (command === "create")) {
     throw Error(exists ? "Account already exists." : "Unknown account.");
   }
+  if (
+    command === "remove" &&
+    (await db.get("SELECT id FROM site_admin WHERE email=?", email))
+  )
+    throw Error(
+      "The site owner cannot be removed. Reset the password instead.",
+    );
   if (command === "remove")
     await db.run("DELETE FROM staff WHERE email=?", email);
   if (command === "create")
     await db.run(
       "INSERT INTO staff(email,role,salt,hash) VALUES(?,?,?,?)",
       email,
-      role,
+      role === "superadmin" ? "editor" : role,
       salt,
       hash,
     );
+  if (command === "create" && role === "superadmin") {
+    if (await db.get("SELECT id FROM site_admin WHERE id=1"))
+      throw Error("The site already has a super admin.");
+    await db.run("INSERT INTO site_admin(id,email) VALUES(1,?)", email);
+  }
   if (command === "reset") {
     await db.run(
       "UPDATE staff SET salt=?,hash=?,failures=0,retry=0 WHERE email=?",

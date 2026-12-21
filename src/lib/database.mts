@@ -5,6 +5,11 @@ import { homedir } from "node:os";
 import { scrypt } from "node:crypto";
 import { Pool, type PoolClient } from "pg";
 
+// The single administrator retains editorial rights. The separate record also
+// works with existing local databases whose role constraint covers three roles.
+const ownerTable = `CREATE TABLE IF NOT EXISTS site_admin(
+   id INTEGER PRIMARY KEY CHECK(id=1),
+   email TEXT UNIQUE NOT NULL REFERENCES staff(email) ON DELETE RESTRICT)`;
 type Value = string | number;
 type Connection = DatabaseSync | Pool | PoolClient;
 
@@ -73,6 +78,7 @@ function connect(create = false) {
   if (create) mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(file);
   db.exec("PRAGMA busy_timeout=3000; PRAGMA foreign_keys=ON;");
+  if (!create) db.exec(ownerTable);
   connection = db;
   return db;
 }
@@ -96,6 +102,7 @@ export async function administer<T>(
     await q.run(`CREATE TABLE IF NOT EXISTS staff(
       email TEXT PRIMARY KEY, role TEXT NOT NULL CHECK(role IN ('marketing','hr','editor')),
       salt TEXT NOT NULL, hash TEXT NOT NULL, failures INTEGER DEFAULT 0, retry BIGINT DEFAULT 0)`);
+    await q.run(ownerTable);
     await q.run(`CREATE TABLE IF NOT EXISTS sessions(
       token TEXT PRIMARY KEY, email TEXT NOT NULL REFERENCES staff(email) ON DELETE CASCADE, expires BIGINT NOT NULL)`);
     await q.run(`CREATE TABLE IF NOT EXISTS entries(

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { studioEnabled } from "@/lib/hosting";
 import { today } from "@/lib/vacancies";
-import { current, permits } from "@/lib/staff";
+import { StaffAccess, PasswordForm } from "./access";
+import { current, permits, type Member } from "@/lib/staff";
 import { database } from "@/lib/database.mts";
 import { services } from "@/content/services";
 import type { Entry } from "@/lib/publishing";
@@ -22,6 +23,11 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
         <form action={signIn} className="sheet">
           <p className="kicker">Staff publishing</p>
           <h1>Staff login</h1>
+          {query.notice === "changed" && (
+            <p role="status">
+              Password changed. Sign in again with your new password.
+            </p>
+          )}
           {query.notice === "login" && (
             <p role="alert">
               We couldn’t sign you in. Check your details or try again in five
@@ -59,6 +65,33 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
       </div>
     );
   const db = database()!;
+  const owner = member.role === "superadmin";
+  const manage = owner && query.access === "manage";
+  const password = query.access === "password";
+  if (manage || password) {
+    return (
+      <div className="wrap section prose-page">
+        <h1 className="sr-only">
+          {manage ? "Manage users" : "Account settings"}
+        </h1>
+        <Link href="/studio" className="text-link mb-6">
+          Back to publishing
+        </Link>
+        {manage ? (
+          <StaffAccess
+            members={(
+              await db.all<Member>(
+                "SELECT staff.email, CASE WHEN a.id=1 THEN 'superadmin' ELSE staff.role END AS role FROM staff LEFT JOIN site_admin a ON a.email=staff.email ORDER BY staff.email",
+              )
+            ).map(({ email, role }) => ({ email, role }))}
+            portal={Boolean(process.env.EMPSURE_PUBLIC_JOBS_URL)}
+          />
+        ) : (
+          <PasswordForm />
+        )}
+      </div>
+    );
+  }
   const allowed = (["article", "job"] as const).filter((k) =>
     permits(member, k),
   );
@@ -84,11 +117,24 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
     <div className="wrap section prose-page">
       <div className="flex justify-between items-center flex-wrap gap-3">
         <h1>Publishing</h1>
-        <form action={signOut}>
-          <button className="text-link">Sign out</button>
-        </form>
+        <div className="flex flex-wrap items-center gap-5">
+          {owner && (
+            <Link className="text-link" href="/studio?access=manage">
+              Manage users
+            </Link>
+          )}
+          <Link className="text-link" href="/studio?access=password">
+            Change password
+          </Link>
+          <form action={signOut}>
+            <button className="text-link">Sign out</button>
+          </form>
+        </div>
       </div>
-      <p className="my-5">Signed in as {member.email}</p>
+      <p className="my-5 break-all">
+        Signed in as {member.email}
+        {owner ? " · Super admin" : ""}
+      </p>
       {kind || (selected && allowed.includes(selected.kind)) ? (
         <>
           <Link className="text-link mb-5" href="/studio">
