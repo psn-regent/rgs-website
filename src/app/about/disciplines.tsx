@@ -13,14 +13,14 @@ import { menuServices } from "@/content/services";
 
 const disciplines = [
   {
-    label: "Student operations",
+    label: "Data & operations",
     icon: Layers,
-    title: "What has the applicant already told us?",
+    title: "Which record can we trust?",
     description:
-      "Admissions and registry colleagues follow a file from the first upload to a confirmed place. They look for requests a student has already answered, check the evidence against your rules and flag decisions for a named person on campus.",
+      "Operations colleagues compare the records used by sales, finance and fulfilment. They agree which details can be updated directly and which belong with the account owner.",
     example:
-      "When two applications share a name, we check the identifiers before a change reaches the register.",
-    links: ["admissions-support", "student-records"],
+      "When two suppliers share a trading name, we check their identifiers before combining any records.",
+    links: ["data-management", "business-process-outsourcing"],
   },
   {
     label: "Platforms & learning",
@@ -33,23 +33,23 @@ const disciplines = [
     links: ["student-management-systems", "digital-learning"],
   },
   {
-    label: "IT & campus support",
+    label: "IT & customer support",
     icon: Headphones,
-    title: "Who can resolve this before class?",
+    title: "Who can resolve this before opening time?",
     description:
       "Colleagues answering calls can spot a pattern before the individual tickets reach a technician. Our support teams connect reports across buildings, record what has been tried and agree who will update the caller.",
     example:
-      "A tutor reporting a blank screen and a student unable to sign in may be describing the same network fault.",
-    links: ["managed-it", "campus-support"],
+      "A failed card terminal and an office unable to sign in may be signs of the same network fault.",
+    links: ["managed-it", "customer-support"],
   },
   {
-    label: "Creative & recruitment",
+    label: "Creative & digital",
     icon: PenTool,
     title: "Does the next page keep the promise?",
     description:
-      "Designers, developers and campaign colleagues look at the route from an advert to an application. They compare course details with the admissions team and follow the first reply back to the applicant.",
+      "Designers, developers and campaign colleagues follow a visitor from the first advert to the sales conversation. They check the offer, the booking process and the first reply.",
     example:
-      "If the campaign offers evening study, the application form should carry that choice through to confirmation.",
+      "If the campaign offers an evening appointment, the booking form should carry that choice through to confirmation.",
     links: ["web-development", "digital-marketing"],
   },
 ];

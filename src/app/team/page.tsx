@@ -1,6 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  MessagesSquare,
+  Lightbulb,
+  Handshake,
+} from "lucide-react";
+import { Questions } from "@/components/chapters";
 import { Crumbs, Enquire } from "@/components/ui";
 import { pages, number } from "@/content/site";
 import { meta } from "@/lib/seo";
@@ -9,26 +16,43 @@ export const metadata = meta("/team", pages.team, "workshop");
 
 const colleagues = [
   [
+    "Technology & Operations",
+    "Our developers and operations specialists connect the systems people use every day. When an order changes, they check the update reaches the right screen, the right report and the next person in the process.",
+    "data-management",
+  ],
+  [
     "Digital Services",
-    "A new evening course needs a clear promise. Our writers and designers check the timetable with the course team before putting the first advert in front of an applicant.",
+    "Writers, designers, marketers and web developers turn a business goal into a journey a customer can follow. They work with the people handling enquiries to see where the message needs to be clearer.",
     "digital-marketing",
   ],
   [
+    "IT & Infrastructure Services",
+    "Our IT colleagues support the devices, accounts and networks behind each working day. They bring related reports together so a wider fault can be recognised and explained quickly.",
+    "managed-it",
+  ],
+  [
     "Admissions Support Services",
-    "When an application arrives, our operations colleagues check the evidence against the college’s criteria and prepare the file for a decision. After acceptance, they check the learner is on the right course and intake.",
+    "Our education specialists work alongside admissions teams to check applications, follow up on missing evidence and organise the files that need a decision.",
     "admissions-support",
   ],
-  [
-    "Technology & Operations",
-    "Our developers and learning colleagues trace the enrolment into the online classroom. They check what an evening student can actually open from a phone on the way to work.",
-    "digital-learning",
-  ],
-  [
-    "IT & Infrastructure Services",
-    "A student calls just before the first class. Our support colleagues check the account and the class link, agree how to get back in touch and stay with the issue until the student has a clear next step.",
-    "campus-support",
-  ],
 ];
+const values = [
+  [
+    MessagesSquare,
+    "Listen first",
+    "The person who uses the system every morning often knows exactly where it gets in the way. We give them the first word in a review.",
+  ],
+  [
+    Handshake,
+    "Own the next step",
+    "A handover includes a name and a time to follow up. A colleague should know who to ask, and a customer should know when to expect an answer.",
+  ],
+  [
+    Lightbulb,
+    "Share what works",
+    "An unusual case can teach the whole team. We turn a useful discovery into a worked example that the next person can try.",
+  ],
+] as const;
 
 export default function Team() {
   return (
@@ -46,9 +70,9 @@ export default function Team() {
             <h1>{pages.team.h1}</h1>
           </div>
           <p className="lead">
-            From Kochi, we work alongside campus teams. A single student
-            question can bring a developer, an admissions colleague and a
-            designer to the same table.
+            Our colleagues in Kochi build software, run business processes,
+            support customers and shape digital campaigns. What brings us
+            together is a curiosity about how other people work.
           </p>
         </div>
         <div className="leadership">
@@ -75,9 +99,11 @@ export default function Team() {
               IT infrastructure.
             </p>
             <p>
-              Their work comes together at the start of every term, when a
-              promise made on a course page has to match what a student finds in
-              the classroom.
+              His priorities include the direction of the business,
+              relationships with clients and the growth of the people who
+              deliver the work. That means bringing the right specialists into a
+              conversation early and keeping responsibility clear as a project
+              grows.
             </p>
             <Link className="text-link" href="/about">
               How we work <ArrowRight size={18} />
@@ -88,11 +114,12 @@ export default function Team() {
       <section className="night">
         <div className="wrap section team-journey">
           <div data-reveal>
-            <p className="kicker">A course launch</p>
-            <h2>Behind one evening class.</h2>
+            <p className="kicker">Our team at a glance</p>
+            <h2>Meet the teams behind the work.</h2>
             <p className="lead">
-              Follow an evening course from the first advert to the classroom
-              door.
+              Three departments work alongside our admissions specialists and
+              colleagues in HR and business support. Together they deliver nine
+              services and develop EmpSure, our people management platform.
             </p>
             <Image
               src="/art/workshop.webp"
@@ -102,6 +129,9 @@ export default function Team() {
               unoptimized
               className="photo"
             />
+            <Link className="text-link mt-4" href="/products/empsure">
+              Discover EmpSure <ArrowUpRight size={18} />
+            </Link>
           </div>
           <div>
             {colleagues.map(([title, body, slug], i) => (
@@ -121,6 +151,51 @@ export default function Team() {
           </div>
         </div>
       </section>
+      <section className="wrap section">
+        <div className="section-top" data-reveal>
+          <div>
+            <p className="kicker">Our values</p>
+            <h2>
+              What colleagues can <em className="editorial">expect.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="steps priorities">
+          {values.map(([Icon, title, body]) => (
+            <div key={title} data-reveal>
+              <span className="tile">
+                <Icon />
+              </span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="tint">
+        <Questions
+          label="Life at RGS"
+          heading="How we work and grow together"
+          items={[
+            [
+              "Collaboration across disciplines",
+              "A designer sits down with a colleague who answers calls. They read the same enquiry, compare what the caller understood with what the page actually said and try a clearer version together.",
+            ],
+            [
+              "Learning on the job",
+              "We value people who can talk through an unfamiliar problem. Pairing a new colleague with someone who handles the work gives both a chance to question the usual way of doing things.",
+            ],
+            [
+              "Respect for different perspectives",
+              "Someone testing a form with a keyboard may find a problem its designer never saw. We want that feedback early enough to change the experience.",
+            ],
+            [
+              "Accountability in difficult moments",
+              "When a deadline is at risk, the useful conversation starts with what changed, who it affects and what is still possible. We want colleagues to feel able to raise that concern early.",
+            ],
+          ]}
+        />
+      </div>
       <section className="wrap section split story">
         <div data-reveal>
           <p className="kicker">Careers in Kochi</p>

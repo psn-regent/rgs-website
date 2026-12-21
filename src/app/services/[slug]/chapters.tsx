@@ -17,15 +17,15 @@ import {
 } from "./demos";
 
 const headings: Record<Service["layout"], [string, string]> = {
-  bpo: ["Education BPO", "How we run a shared queue"],
+  bpo: ["Back-office support", "How we run a shared queue"],
   platforms: ["Systems integration", "Where the systems connect"],
   learning: ["Digital learning", "Inside a teaching term"],
   admissions: ["UK admissions", "From application to offer"],
-  records: ["Registry operations", "A record through the academic year"],
+  records: ["Data management", "From raw data to a reliable report"],
   it: ["IT service desk", "Inside the support desk"],
-  "campus-support": ["Campus services", "What happens after hello?"],
+  "campus-support": ["Customer support", "What happens after hello?"],
   web: ["Web design & development", "From first sketch to launch"],
-  marketing: ["Student recruitment", "Campaigns from brief to review"],
+  marketing: ["Digital marketing", "Campaigns from brief to review"],
 };
 export function Opening({ s }: { s: Service }) {
   const crumb = (
@@ -168,17 +168,17 @@ export function Opening({ s }: { s: Service }) {
               <div className="svc-split">
                 <a className="poster" href="#campaign">
                   <Image
-                    src="/art/story-open-day.webp"
+                    src="/art/launch.webp"
                     priority
                     alt=""
                     unoptimized
-                    width={1024}
-                    height={502}
+                    width={920}
+                    height={920}
                   />
                   <div>
-                    Campus
+                    Product
                     <br />
-                    <em>open day.</em>
+                    <em>launch.</em>
                   </div>
                   <span>
                     Explore the campaign <ArrowUpRight />
@@ -197,7 +197,6 @@ export function Example({ s }: { s: Service }) {
   const images: Record<string, string> = {
     admissions: "story-paperwork",
     records: "story-atrium",
-    "campus-support": "campus",
     web: "story-mobile",
   };
   const withPhoto = !!images[s.layout];
@@ -278,7 +277,7 @@ export function Capabilities({ s }: { s: Service }) {
           </div>
           <div>
             {s.scope.map(([name, body], i) => (
-              <details key={name} open={i === 0}>
+              <details name="page-accordion" key={name} open={i === 0}>
                 <summary>
                   <span className="index">{number(i)}</span>
                   {name}

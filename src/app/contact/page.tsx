@@ -111,11 +111,11 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
             ],
             [
               "The issue crosses departments. Which topic should I pick?",
-              "Choose the place where the student first notices the problem, or use General enquiry. Tell us what happens just before and after that point so we can involve the appropriate teams.",
+              "Choose the place where someone first notices the problem, or use General enquiry. Tell us what happens just before and after that point so we can involve the appropriate teams.",
             ],
             [
               "Can I send an example from a live case?",
-              "Please use fictional data and leave out student numbers, personal documents, account details and screenshots of live systems. If a later review needs access, we’ll discuss the route with your nominated lead.",
+              "Please use fictional data and leave out customer identifiers, personal documents, account details and screenshots of live systems. If a later review needs access, we’ll discuss the route with your nominated lead.",
             ],
             [
               "I’m a student looking for help with a record. Who can help?",

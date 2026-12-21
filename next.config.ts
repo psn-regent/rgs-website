@@ -13,6 +13,8 @@ const config: NextConfig = {
       "/blogs/our-insights": "/insights",
       "/blog": "/insights",
       "/products": "/products/empsure",
+      "/services/student-records": "/services/data-management",
+      "/services/campus-support": "/services/customer-support",
       "/services/bpo": "/services/business-process-outsourcing",
     }).map(([source, destination]) => ({
       source,

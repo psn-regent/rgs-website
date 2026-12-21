@@ -8,6 +8,7 @@ import {
   Database,
   FileCheck2,
   FileSearch,
+  BriefcaseBusiness,
   GraduationCap,
   Headphones,
   ListChecks,
@@ -182,8 +183,8 @@ export function Intake() {
 export function Register() {
   const [after, set] = useState(0);
   const values = after
-    ? ["Active", "Group B", "From 7 October", "Retained"]
-    : ["Break in study", "Unassigned", "Paused", "Retained"];
+    ? ["Verified", "One", "Matched", "Retained"]
+    : ["Review", "Two", "Mismatch", "Retained"];
   return (
     <div className="registry">
       <p className="mini-label">
@@ -191,20 +192,20 @@ export function Register() {
         Sample record
       </p>
       <Choices
-        name="Return to study"
-        items={["Before return", "After return"]}
+        name="Supplier checks"
+        items={["Before review", "After review"]}
         active={after}
         choose={set}
       />
       <dl key={after} aria-live="polite" className="demo-entry">
-        {["Status", "Cohort", "Register", "Past results"].map((key, i) => (
+        {["Status", "Entries", "Tax ID", "Order history"].map((key, i) => (
           <div key={key}>
             <dt>{key}</dt>
             <dd>{values[i]}</dd>
           </div>
         ))}
       </dl>
-      <small>Approved return date · 7 October</small>
+      <small>Example · Supplier register</small>
     </div>
   );
 }
@@ -214,17 +215,17 @@ export function Incident() {
     [
       "One device",
       "Check the account and device",
-      "If classmates are connected, confirm whether this user can sign in on another approved device before escalating.",
+      "If colleagues are connected, confirm whether this user can sign in on another approved device before escalating.",
     ],
     [
       "One room",
       "Compare nearby rooms",
-      "Record the room, time and affected teaching equipment. Ask the campus technician to check the local connection.",
+      "Record the room, time and affected devices. Ask the local technician to check the local connection.",
     ],
     [
       "Several rooms",
       "Coordinate a shared incident",
-      "Link the reports, notify the network lead and give reception a time for the next update so tutors can plan around the interruption.",
+      "Link the reports, notify the network lead and give reception a time for the next update so colleagues can plan around the interruption.",
     ],
   ];
   return (
@@ -264,15 +265,15 @@ export function CallDesk() {
   const [call, set] = useState(0);
   const calls = [
     [
-      "Where is my exam this afternoon?",
-      "Check the latest approved room notice. If two listings conflict, reach the exams team while the caller is still on the line.",
+      "Which entrance should I use for my visit?",
+      "Check the appointment details. If the building has several entrances, confirm the right one with reception while the caller is still on the line.",
     ],
     [
-      "Has my certificate arrived?",
-      "Explain the approved way to check an application. Route personal questions to admissions through the college’s identity checks.",
+      "Has my order been dispatched?",
+      "Explain the approved way to track a delivery. Follow the agreed identity checks before discussing account details.",
     ],
     [
-      "I can’t reach my department.",
+      "I can’t reach your sales team.",
       "Confirm the best callback route, log the question and give the caller the next update time agreed with the department.",
     ],
   ];
@@ -299,7 +300,7 @@ export function CallDesk() {
       </div>
       <Choices
         name="Sample enquiry"
-        items={["Exam day", "Applicant", "Callback"]}
+        items={["Visit", "Order", "Callback"]}
         active={call}
         choose={set}
       />
@@ -322,7 +323,7 @@ export function Preview() {
       <div
         className="device"
         role="group"
-        aria-label="Sample course page width"
+        aria-label="Sample booking page width"
       >
         <button aria-pressed={!mobile} onClick={() => set(false)}>
           <Monitor size={18} />
@@ -349,17 +350,17 @@ export function Preview() {
             alt=""
           />
           <div>
-            <small>Sample course</small>
-            <strong>Design & technology</strong>
-            <p>September · Part-time</p>
-            <span>Applications open</span>
+            <small>Sample booking</small>
+            <strong>Design consultation</strong>
+            <p>Online · 30 minutes</p>
+            <span>Choose a time</span>
           </div>
         </div>
       </div>
       <p aria-live="polite">
         {mobile
-          ? "On a phone, the intake and action stay together in a single column."
-          : "Try the mobile view to see how the same course adapts."}
+          ? "On a phone, the duration and booking link stay together in a single column."
+          : "Try the mobile view to see how the same service adapts."}
       </p>
     </div>
   );
@@ -367,18 +368,18 @@ export function Preview() {
 const outreach = [
   [
     "Attended",
-    "Your course guide is ready",
-    "Send the information promised during the visit and link directly to the relevant course.",
+    "Your product guide is ready",
+    "Send the information promised at the demonstration and offer a conversation with a specialist.",
   ],
   [
     "Missed it",
-    "Find another date to visit",
-    "Offer the next open day and a virtual alternative. Check preferences before contacting anyone.",
+    "Watch the demonstration",
+    "Share a recording and the next live date. Check preferences before contacting anyone.",
   ],
   [
-    "Applied",
-    "Your application is in",
-    "Leave the confirmation to admissions. Stop the invitation to start a second application.",
+    "Booked",
+    "Your call is booked",
+    "Confirm the appointment and stop sending invitations to book a call.",
   ],
 ];
 export function FollowUp() {
@@ -393,7 +394,7 @@ export function FollowUp() {
           <h2>One event. Three different follow-ups.</h2>
           <p>Choose a visitor’s next step to see how the message changes.</p>
           <Choices
-            name="Open day outcome"
+            name="Product demonstration outcome"
             items={outreach.map((o) => o[0])}
             active={choice}
             choose={set}
@@ -417,16 +418,16 @@ export function Queue() {
     [
       "Complete file",
       "Check the required fields, record the evidence and mark the file ready for review.",
-      "Review the recommendation and make the admissions decision.",
+      "Check the order against stock and confirm dispatch.",
     ],
     [
       "Missing item",
-      "Request just the outstanding transcript and set a follow-up date.",
-      "Decide whether to extend the deadline if the transcript arrives late.",
+      "Request just the missing purchase order number and set a follow-up date.",
+      "Decide whether to hold the stock if the reference arrives late.",
     ],
     [
       "Conflicting dates",
-      "Pause the update and flag both dates with their sources for the registry lead.",
+      "Pause the update and flag both dates with their sources for the order manager.",
       "Confirm the correct date and authorise the record change.",
     ],
   ];
@@ -450,8 +451,8 @@ export function Queue() {
           </div>
           <div>
             <dt>
-              <GraduationCap size={22} />
-              Your institution
+              <BriefcaseBusiness size={22} />
+              Your organisation
             </dt>
             <dd>{examples[active][2]}</dd>
           </div>

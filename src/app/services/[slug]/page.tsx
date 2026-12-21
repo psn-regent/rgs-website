@@ -90,7 +90,7 @@ export default async function Detail({
           <section data-reveal>
             <h2>Common questions</h2>
             {s.faq.map(([question, answer]) => (
-              <details key={question}>
+              <details name="page-accordion" key={question}>
                 <summary>
                   {question}
                   <Plus />

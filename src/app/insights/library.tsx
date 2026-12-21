@@ -38,7 +38,9 @@ export function Library({ posts }: { posts: Omit<Article, "body">[] }) {
       {results.length ? (
         <PostGrid posts={results} />
       ) : (
-        <p>Try a shorter search, such as “course”, “intake” or “admissions”.</p>
+        <p>
+          Try a shorter search, such as “support”, “website” or “admissions”.
+        </p>
       )}
     </div>
   );

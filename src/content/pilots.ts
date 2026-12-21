@@ -5,21 +5,8 @@ export type Pilot = {
   priorities: string[];
   guide: string;
 };
-// Examples for discussion with campus leads, never customer results.
+// Examples for discussion with client teams, never customer results.
 export const pilots: Record<string, Pilot> = {
-  "business-process-outsourcing": {
-    title: "One morning’s queue",
-    trial:
-      "Build a small batch of fictional applications, including a duplicate, an incomplete file and one urgent case. Let both teams work through the same checklist before comparing their handovers.",
-    review:
-      "Check whether both teams flagged the same cases and whether the person receiving the list could act without reopening every file.",
-    priorities: [
-      "Prepare a queue for a busy intake",
-      "Agree UK handover times and escalation routes",
-      "Review accuracy and repeat work",
-    ],
-    guide: "admissions-queues",
-  },
   "student-management-systems": {
     title: "A late enrolment, end to end",
     trial:
@@ -59,69 +46,83 @@ export const pilots: Record<string, Pilot> = {
     ],
     guide: "admissions-queues",
   },
-  "student-records": {
-    title: "A register the course team can trust",
+
+  "data-management": {
+    title: "Two lists, one supplier",
     trial:
-      "Compare the module roster with the register for one teaching week. Include a late starter, an approved interruption and a student who moved groups halfway through the week.",
+      "Use sample supplier exports from purchasing and finance. Include a branch office, a changed trading name and a duplicate with a different spelling.",
     review:
-      "An exception list distinguishes a missing mark from a student who was never due to attend. Your registry lead can trace each proposed amendment to an authorised change and sign off the reconciled list.",
+      "Compare the totals and the proposed matches. Check whether a colleague can explain every difference and reverse an incorrect match.",
     priorities: [
-      "Reconcile attendance and enrolments",
-      "Check records before a reporting deadline",
-      "Manage changes of group or study status",
+      "Clean duplicate records",
+      "Reconcile reports across systems",
+      "Prepare a recurring management report",
     ],
-    guide: "programme-transfer",
+    guide: "clean-records",
   },
   "managed-it": {
-    title: "A support desk ready for induction",
+    title: "A branch goes offline",
     trial:
-      "Walk through three first-day requests with the campus team. Try a locked account, a single laptop without Wi-Fi and an entire room offline. Mark where remote support ends and a local technician takes over.",
+      "Rehearse a connectivity fault using a single workstation and then a whole branch. Check the support desk can spot the change in scope.",
     review:
-      "A routing guide shows who responds, what the first contact should record and when to escalate. Review repeat tickets after induction to identify an issue that deserves a wider fix.",
+      "Review the timeline, what the local technician received and which normal business task confirmed recovery.",
     priorities: [
-      "Prepare first-line support for a busy period",
-      "Agree a route for classroom incidents",
-      "Review repeat connectivity and account issues",
+      "Improve front-line IT support",
+      "Coordinate incidents across locations",
+      "Plan account and device changes",
     ],
-    guide: "campus-incident",
+    guide: "service-interruption",
   },
-  "campus-support": {
-    title: "A morning on the virtual switchboard",
+  "customer-support": {
+    title: "A callback before closing time",
     trial:
-      "Rehearse calls for one campus before the first day of teaching. Include a timetable question, a caller asking for personal information and an urgent request when the usual contact is unavailable.",
+      "Try a routine enquiry, a transfer to a busy line and an urgent delivery change. Give the call notes to a colleague who missed the original conversation.",
     review:
-      "Review the call guide, fallback contacts and sample callback log with your campus manager. Check whether every unresolved enquiry has a next action and whether the caller knows when to expect an update.",
+      "Can they call back with the right information before the promised time? Check what they still have to ask the customer to repeat.",
     priorities: [
-      "Cover busy periods on the switchboard",
-      "Improve routing between campus departments",
-      "Track outstanding callbacks through to resolution",
+      "Manage calls during peak hours",
+      "Improve transfers and callbacks",
+      "Reduce repeat enquiries",
     ],
-    guide: "campus-incident",
+    guide: "service-interruption",
   },
   "web-development": {
-    title: "One course page, from search to application",
+    title: "A quote request on a phone",
     trial:
-      "Start at the course page on a phone. Find an intake, compare locations, check fees and begin the correct application. Repeat using only a keyboard and try recovering from a form error.",
+      "Choose one product and build a short journey from search to a sample quote request. Try it on a phone and with a keyboard, including a missing field.",
     review:
-      "Review a working page layout alongside a list of content owners. Agree which information must appear before the first application link and how the team will update it next term.",
+      "Review the confirmation and the sales inbox together. Check the product, location and reply details reach the correct person.",
     priorities: [
-      "Simplify the mobile application journey",
-      "Improve course discovery and search visibility",
-      "Review keyboard access and form errors",
+      "Redesign a website",
+      "Improve a booking or enquiry form",
+      "Connect a website to business software",
     ],
-    guide: "course-page",
+    guide: "campaign-handover",
   },
   "digital-marketing": {
-    title: "A follow-up plan for one open day",
+    title: "One launch, three replies",
     trial:
-      "Choose one course and trace the messages for an attendee, someone who could not attend and someone who applied before the event. Use test contacts to check timing, preferences and links.",
+      "Draft an invitation and a landing page for a product demonstration. Prepare different follow-ups for people who attended, missed the session or already booked a call.",
     review:
-      "A message plan connects each audience to a next step. Compare bookings, attendance and application starts separately so the next campaign can address the point where people stopped.",
+      "Check whether the promise in the invitation survives the entire journey. Agree how the sales team will report the quality of enquiries.",
     priorities: [
-      "Plan an intake or open-day campaign",
-      "Improve enquiry follow-up in the CRM",
-      "Connect campaign reporting to applications",
+      "Plan a product launch",
+      "Create digital campaign assets",
+      "Improve the quality of sales enquiries",
     ],
-    guide: "open-day-follow-up",
+    guide: "campaign-handover",
+  },
+  "business-process-outsourcing": {
+    title: "One morning’s order queue",
+    trial:
+      "Prepare a fictional set of orders, including a duplicate, a missing reference and a disputed date. Have both teams apply the same instructions independently.",
+    review:
+      "Compare exceptions. Check whether a manager can act on the handover without reopening every order.",
+    priorities: [
+      "Prepare for a busy period",
+      "Agree UK handover times",
+      "Review accuracy and repeat work",
+    ],
+    guide: "clean-records",
   },
 };

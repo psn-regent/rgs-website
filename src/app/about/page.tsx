@@ -28,9 +28,10 @@ export default function About() {
             </div>
             <div>
               <p>
-                We’re a team in Kochi, India, working with colleges and
-                universities on the technology and everyday decisions that shape
-                a student’s experience.
+                From Kochi, India, we help organisations across industries run
+                their technology, attract customers and manage the work that
+                follows an enquiry. We also build and support systems for
+                education.
               </p>
               <div className="flex flex-wrap gap-x-6">
                 <a className="text-link" href="#perspective">
@@ -63,27 +64,26 @@ export default function About() {
       <div className="wrap section split story" id="perspective">
         <section data-reveal>
           <p className="kicker">Our perspective</p>
-          <h2>A student sees one college.</h2>
+          <h2>Your customer sees one company.</h2>
           <p>
-            Behind a single login sit admissions officers, registry staff,
-            tutors and an IT team. When a student cannot see a module, they
-            rarely know which team to ask. They shouldn’t have to.
+            The website says a booking has changed. The confirmation email shows
+            the old date. The person who calls to check shouldn’t need to know
+            which team looks after which system.
           </p>
           <p>
-            That is why Regent Global Services (RGS) puts people who build
-            student systems alongside those who run them. A question from the
-            switchboard can lead us to a confusing form. A missing class list
-            can point to the way a course was set up.
+            At Regent Global Services, the colleague who answers that call can
+            work with the developer who built the form and the team that keeps
+            the schedule up to date. That’s how a repeated question becomes a
+            practical fix.
           </p>
         </section>
         <section data-reveal>
           <p className="kicker">Working across borders</p>
           <h2>One process at a time.</h2>
           <p>
-            For a UK college, a good starting point might be the weeks before
-            September enrolment. We agree which tasks our team in Kochi will
-            handle, when our working hours overlap and who on campus can resolve
-            exceptions.
+            For a UK business, a good place to start might be the weeks before a
+            product launch. We agree which tasks our team in Kochi will handle,
+            when our working hours overlap and who can resolve exceptions.
           </p>
           <p>
             We walk through sample cases, agree what a good outcome looks like
@@ -109,10 +109,9 @@ export default function About() {
           <p className="kicker">How we start</p>
           <h2>Show us the last case that got stuck.</h2>
           <p>
-            Imagine a learner has changed course. Their new timetable is
-            correct, yet an automated message says they missed yesterday’s
-            class. Everyone who touched the record followed their instructions.
-            Where did the process break?
+            A supplier has changed its trading name. Purchasing has the new
+            details but finance still uses the old ones. Two entries now appear
+            on the monthly report. Where did the second record come from?
           </p>
           <p>
             In a first workshop we draw that journey with colleagues who use the
@@ -121,19 +120,19 @@ export default function About() {
             never happens.
           </p>
           <p>
-            That gives both teams a practical first test. In this example, we’d
-            try a transfer just before the attendance report runs and check the
-            messages sent afterwards.
+            Our first test would be to run the same change again on a sample
+            record. We check that previous orders stay attached and that the
+            supplier appears once on the next report.
           </p>
-          <Link href="/insights/programme-transfer" className="text-link">
-            Follow a sample transfer <ArrowUpRight size={18} />
+          <Link href="/insights/clean-records" className="text-link">
+            Explore the record checks <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
       <section className="night">
         <div className="wrap section split story">
           <div data-reveal>
-            <p className="kicker">Behind the scenes</p>
+            <p className="kicker">An example from education</p>
             <h2>What a handover looks like.</h2>
             <p>
               Imagine a UK college is about to close applications for an autumn
@@ -179,10 +178,10 @@ export default function About() {
             <span className="tile">
               <MessagesSquare />
             </span>
-            <h3>A student asks once</h3>
+            <h3>A customer asks once</h3>
             <p>
-              We look for cases where a learner had to repeat a question or send
-              a document twice. A clearer first reply can spare someone a second
+              We look for cases where someone had to repeat a question or send a
+              document twice. A clearer first reply can spare someone a second
               call on a deadline day.
             </p>
           </div>
@@ -201,11 +200,11 @@ export default function About() {
             <span className="tile">
               <GraduationCap />
             </span>
-            <h3>The fix reaches the class</h3>
+            <h3>The fix reaches the customer</h3>
             <p>
               A completed import is one checkpoint. We also check whether a
-              learner can find the correct room, join the right session or
-              submit their work before the deadline.
+              customer can see the correct date, find the booking and make the
+              change they need.
             </p>
           </div>
         </div>
@@ -217,7 +216,7 @@ export default function About() {
           items={[
             [
               "Who has the final say?",
-              "The college names the owners of its policies, academic decisions and public information. We agree what our team can complete independently and write down the cases that need a named person on campus.",
+              "Your organisation sets its policies and names the people responsible for approvals. We agree what our team can complete independently and write down the cases that need your nominated lead.",
             ],
             [
               "What does the team need to see?",
@@ -225,11 +224,11 @@ export default function About() {
             ],
             [
               "How will we know the work is useful?",
-              "Choose a measure close to the student’s experience. For admissions that could be repeated requests for the same document. For digital learning it might be how many access cases return after the first reply.",
+              "Choose a measure that reflects someone’s experience. That might be repeat requests for the same document or the number of calls a customer makes before an issue is resolved.",
             ],
             [
               "What happens when the process changes?",
-              "We keep a worked example alongside the instructions. When an intake rule changes, both teams can try the same case, compare answers and update the guidance before the next handover.",
+              "We keep a worked example alongside the instructions. When an approval rule changes, both teams can try the same case, compare answers and update the guidance before the next handover.",
             ],
           ]}
         />
@@ -242,7 +241,7 @@ export default function About() {
             A designer might notice the instruction everyone skips. A colleague
             answering calls might hear the same question five times in one
             morning. Put them in the same conversation and a small edit to a
-            form can change the day for a whole intake.
+            form can change the day for everyone who uses it.
           </p>
           <p>
             If you like following a problem beyond your own desk, explore the

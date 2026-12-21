@@ -54,11 +54,11 @@ const categories = {
   ],
   "digital-learning": [BookOpen, "Course spaces, assessments & access"],
   "admissions-support": [FileCheck2, "Applications, evidence & offers"],
-  "student-records": [Files, "Enrolment, attendance & reporting"],
+  "data-management": [Files, "Record checks, updates & reporting"],
   "managed-it": [Network, "Devices, networks & user support"],
-  "campus-support": [Headset, "Calls, enquiries & student follow-up"],
-  "web-development": [PanelsTopLeft, "Course discovery & accessible journeys"],
-  "digital-marketing": [Megaphone, "Recruitment campaigns, content & design"],
+  "customer-support": [Headset, "Calls, enquiries & follow-up"],
+  "web-development": [PanelsTopLeft, "Accessible websites, portals & forms"],
+  "digital-marketing": [Megaphone, "Brand campaigns, content & design"],
 } as const;
 function HeaderLink({
   href,
@@ -257,7 +257,7 @@ export function Header() {
                     <>
                       <HeaderLink href="/services" className="all-link">
                         <Image
-                          src="/art/lightbook.webp"
+                          src="/art/globe.webp"
                           width={220}
                           height={220}
                           unoptimized

@@ -10,8 +10,8 @@ test("BPO is discoverable from the homepage, finder and catalogue", async ({
   await expect(
     page.locator('.service-band a[href="' + url + '"]'),
   ).toContainText("BPO");
-  await page.getByRole("button", { name: /backlog keeps growing/ }).click();
-  await expect(page.locator(".matches a").first()).toHaveAttribute("href", url);
+  await page.getByRole("button", { name: /Records disagree/ }).click();
+  await expect(page.locator(".matches a").last()).toHaveAttribute("href", url);
   await page.goto("/services");
   await page.locator('main a[href="#' + slug + '"]').click();
   await page.locator("#" + slug + " a").click();
@@ -21,7 +21,7 @@ test("BPO is discoverable from the homepage, finder and catalogue", async ({
   await expect(page.getByLabel("Your topic")).toHaveValue(
     "Business process outsourcing (BPO)",
   );
-  await expect(page.getByLabel("How can we help?")).toHaveValue(/busy intake/);
+  await expect(page.getByLabel("How can we help?")).toHaveValue(/busy period/);
 });
 
 test("Product and company menus support keyboard navigation and a demo enquiry", async ({
@@ -52,6 +52,16 @@ test("Product and company menus support keyboard navigation and a demo enquiry",
     await page.getByRole("button", { name: label, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
+  const destinations = await page
+    .locator('main a[href^="https://empsure.com/"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(destinations).toEqual(
+    expect.arrayContaining([
+      "https://empsure.com/",
+      "https://empsure.com/product/",
+      "https://empsure.com/contact/",
+    ]),
+  );
   await page.getByRole("link", { name: "Request a demo" }).click();
   await expect(page.getByLabel("Your topic")).toHaveValue("EmpSure");
   await expect(
@@ -78,7 +88,7 @@ test("Team and sustainability links, leadership and paper calculations", async (
   const count = page.locator(".paper-tool output");
   await expect(count).toContainText("500 sheets");
   await page
-    .getByRole("slider", { name: "Applicants per intake" })
+    .getByRole("slider", { name: "Requests per month" })
     .press("ArrowRight");
   await expect(count).toContainText("502 sheets");
   await page.getByRole("slider", { name: "Sheets per copy" }).press("Home");

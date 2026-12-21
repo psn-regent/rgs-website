@@ -23,20 +23,20 @@ export default async function Careers() {
           <p className="kicker">Working at RGS</p>
           <h2>See where your work lands.</h2>
           <p>
-            A developer changes an application form. An admissions colleague
-            checks it against the questions they heard yesterday. A designer
-            makes the next step easier to spot on a phone.
+            A developer changes a booking form. A support colleague checks it
+            against the questions they heard yesterday. A designer makes the
+            next step easier to spot on a phone.
           </p>
           <p>
             Our teams bring different skills to the same question. What would
-            make the student’s day easier?
+            make the customer’s day easier?
           </p>
         </section>
         <section>
           <h2 className="mb-6">Open roles</h2>
           {jobs?.length ? (
             jobs.map((j) => (
-              <details key={j.id}>
+              <details name="page-accordion" key={j.id}>
                 <summary>
                   {j.title}
                   <Plus />
@@ -90,7 +90,7 @@ export default async function Careers() {
           ],
           [
             "What if my work is confidential?",
-            "Explain a problem, the choices you made and what changed. A fictional example or a sketch with invented data is enough to start a conversation. Keep client names, student details and internal files private.",
+            "Explain a problem, the choices you made and what changed. A fictional example or a sketch with invented data is enough to start a conversation. Keep client names, personal details and internal files private.",
           ],
           [
             "Can I ask for an adjustment?",

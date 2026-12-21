@@ -3,15 +3,15 @@ import { services } from "../src/content/services";
 import { pilots } from "../src/content/pilots";
 import { articles } from "../src/content/articles";
 
-test("Sticky navigation, student journey, service finder and local times", async ({
+test("Sticky navigation, customer journey, service finder and local times", async ({
   page,
 }) => {
   await page.goto("/");
   const header = page.locator(".header-in");
   const initial = (await header.boundingBox())!;
-  await page.getByRole("button", { name: "Transfer", exact: true }).click();
-  await expect(page.locator(".scene-text")).toContainText("old register");
-  await expect(page.locator(".message")).toContainText("Group B");
+  await page.getByRole("button", { name: "Change", exact: true }).click();
+  await expect(page.locator(".scene-text")).toContainText("change the address");
+  await expect(page.locator(".message")).toContainText("billing details");
   await expect(page.locator("header")).toHaveAttribute("data-compact", "true");
   expect((await header.boundingBox())!.y).toBe(0);
   expect((await header.boundingBox())!.height).toBeLessThan(initial.height);
@@ -23,7 +23,7 @@ test("Sticky navigation, student journey, service finder and local times", async
   await page.getByRole("button", { name: /Records disagree/ }).click();
   await expect(page.locator(".matches a").first()).toHaveAttribute(
     "href",
-    "/services/student-management-systems",
+    "/services/data-management",
   );
   const clock = page.getByRole("slider", { name: "Hours from now" });
   await clock.press("ArrowRight");
@@ -77,7 +77,7 @@ test("Exploring teams, searching guides and navigating section links", async ({
 }) => {
   await page.goto("/careers");
   await page.getByRole("button", { name: /IT support/ }).click();
-  await expect(page.locator(".answer")).toContainText("lecture");
+  await expect(page.locator(".answer")).toContainText("meeting");
   await page.goto("/insights");
   const input = page.getByRole("searchbox");
   await input.fill("absent term");

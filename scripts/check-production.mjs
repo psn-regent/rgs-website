@@ -11,6 +11,8 @@ const routes = [
   ["/insights", "Insights"],
   ["/careers", "Open roles"],
   ["/contact", "hello@rgsin.com"],
+  ["/services/data-management", "Data management"],
+  ["/services/customer-support", "Customer"],
   ["/team", "Chief Executive Officer"],
   ["/sustainability", "Sustainability"],
   ["/products/empsure", "EmpSure"],

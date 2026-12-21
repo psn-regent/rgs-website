@@ -22,9 +22,10 @@ export default function Privacy() {
         </p>
         <h2>Interactive features</h2>
         <p>
-          The service finder, student journey, article search and time
-          comparison run in your browser. The clock uses the time on your
-          device. It displays London and Kochi without requesting your location.
+          The service finder, customer journey, paper calculator, article search
+          and time comparison run in your browser. The clock uses the time on
+          your device. It displays London and Kochi without requesting your
+          location.
         </p>
         <p>
           If you open a brief from a service page, the contact page address
@@ -41,8 +42,8 @@ export default function Privacy() {
         <p>
           For vacancies, follow the application route in the listing. Check the
           destination and its privacy information before sharing documents.
-          Please keep student records and sensitive personal information out of
-          general enquiries.
+          Please keep personal records and sensitive information out of general
+          enquiries.
         </p>
         <h2>Using a shared device</h2>
         <p>

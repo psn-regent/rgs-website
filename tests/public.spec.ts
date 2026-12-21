@@ -114,9 +114,9 @@ test("Keyboard, carousel, mobile menu, preferences and contact handover", async 
   await next.click();
   await expect(page.locator("h1")).toContainText("enrolment");
   await next.click();
-  await expect(page.locator("h1")).toContainText("day one");
+  await expect(page.locator("h1")).toContainText("customer");
   await next.click();
-  await expect(page.locator("h1")).toContainText("education");
+  await expect(page.locator("h1")).toContainText("business");
   await page.getByRole("button", { name: "Reading preferences" }).click();
   await page.getByRole("button", { name: "Reduce motion" }).click();
   await page.keyboard.press("Escape");
@@ -170,4 +170,73 @@ test("EmpSure accepts only approved and unfilled current roles, rejects private 
   expect(parseOpenings({ jobs }, "2027-04-12").map((j) => j.id)).toEqual([1]);
   expect(() => parseOpenings({ jobs, candidates: [] })).toThrow();
   expect(() => parseOpenings({ jobs: [{ ...job, staff: [] }] })).toThrow();
+});
+
+test("All accordion panels close their predecessor with mouse and keyboard", async ({
+  page,
+}) => {
+  for (const path of [
+    "/",
+    "/team",
+    "/sustainability",
+    "/about",
+    "/careers",
+    "/contact",
+    "/products/empsure",
+    ...services.map((s) => "/services/" + s.slug),
+  ]) {
+    await page.goto(path);
+    const items = page.locator("main details");
+    expect(await items.count(), path).toBeGreaterThan(1);
+    const opened = page.locator("main details[open]");
+    expect(await opened.count()).toBeLessThanOrEqual(1);
+    for (let index = 0; index < (await items.count()); index++) {
+      const item = items.nth(index);
+      if ((await item.getAttribute("open")) === null) {
+        const toggle = item.locator("summary");
+        if (index % 2 === 0) await toggle.click();
+        else await toggle.press("Space");
+      }
+      await expect(item).toHaveJSProperty("open", true);
+      await expect(opened, path).toHaveCount(1);
+    }
+  }
+});
+test("Service visitors reach industry-neutral pages from old URLs", async ({
+  page,
+  request,
+}) => {
+  for (const [oldUrl, newUrl] of [
+    ["student-records", "data-management"],
+    ["campus-support", "customer-support"],
+  ]) {
+    const redirect = await request.get("/services/" + oldUrl, {
+      maxRedirects: 0,
+    });
+    expect(redirect.status()).toBe(308);
+    expect(redirect.headers().location).toContain("/services/" + newUrl);
+  }
+  await page.goto("/");
+  await page.locator(".services-nav button").click();
+  const widths = await page
+    .locator(".mega-item")
+    .evaluateAll((items) =>
+      items.map((n) => Math.round(n.getBoundingClientRect().width)),
+    );
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+  const general = services.filter(
+    (s) =>
+      ![
+        "student-management-systems",
+        "digital-learning",
+        "admissions-support",
+      ].includes(s.slug),
+  );
+  expect(general).toHaveLength(6);
+  for (const service of general) {
+    await page.goto("/services/" + service.slug);
+    expect(await page.locator("main").textContent(), service.name).not.toMatch(
+      /\b(student|college|campus|university|admissions|teaching|tuition|classroom|enrolment|tutor)s?\b/i,
+    );
+  }
 });

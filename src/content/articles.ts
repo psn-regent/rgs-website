@@ -8,6 +8,87 @@ export type Article = {
 };
 export const articles: Article[] = [
   {
+    slug: "campaign-handover",
+    title: "What happens after someone asks for a quote?",
+    category: "Web & marketing",
+    image: "story-mobile",
+    description:
+      "Trace a single enquiry from an advert to a sales conversation, including the details that often go missing along the way.",
+    body: `A buyer finds the exact part they need, taps “Request a quote” and reaches an empty contact form. By the time someone calls back, the buyer has to find the part number again. The campaign report calls this a conversion. The buyer is still waiting for a price.
+
+## Start with the original promise
+
+Pick an advert that names a product, location or service. Open it on a phone and follow the link as a new visitor. Write down the question that made you click. How far do you have to go before the page answers it?
+
+If someone searched for installation in a particular area, show how to check availability before asking for a phone number. A visitor outside your service area should be able to find that out quickly.
+
+## Follow the information
+
+Submit a fictional request in a test environment. Compare the product, quantity and preferred contact method on the form with what the sales colleague receives. Check what happens when the visitor goes back and changes one of those choices.
+
+Give the sales colleague only the new enquiry. Ask them to draft the first reply. Every question they have to repeat is a clue about what the form or the handover has missed.
+
+## Check the response
+
+Look at the confirmation from the buyer’s point of view. Does it say who will be in touch and when? If that promise depends on opening hours, try submitting the form just before the weekend.
+
+Review a small sample a week later. Count enquiries that reached the right team first time and note why the others moved. That gives marketing, web and sales a specific change to test together.`,
+  },
+  {
+    slug: "clean-records",
+    title: "When two supplier records look like one",
+    category: "Data & operations",
+    image: "story-paperwork",
+    description:
+      "A practical way to investigate duplicate entries without losing order history or combining two different businesses.",
+    body: `A supplier changes its trading name. One branch edits the existing entry, another creates a new one, and the monthly report now shows two suppliers. Deleting the older row might also remove the easiest route to a year of orders.
+
+## Agree what a row means
+
+Start with the report owner. Are they counting legal entities, branches, delivery addresses or active accounts? A single supplier can have several legitimate records. Agree which question the total needs to answer before changing the data.
+
+## Separate candidates from confirmed matches
+
+Use a copy of the data approved for review. Compare stable identifiers and the sources behind them. Similar names or a shared postcode are useful reasons to investigate a possible match. On their own they can be misleading.
+
+Set aside cases where an identifier conflicts with the name or address. Give the reviewer both sources, the relevant dates and one precise question. A clear decision is easier to reuse when the next batch arrives.
+
+## Rehearse the update
+
+Use a small test batch. Record the original identifiers, the proposed link and the expected change in totals. Check recent orders, older invoices and open requests against the result. Decide how to undo the change before applying it more widely.
+
+## Close the loop
+
+Ask the branch that created the second entry to repeat the original task. If their search still cannot find the supplier by its former trading name, the next duplicate is only a matter of time. Add the old name as a search term where the system allows it.`,
+  },
+  {
+    slug: "service-interruption",
+    title: "What to tell customers during a service interruption",
+    category: "IT & customer support",
+    image: "story-network",
+    description:
+      "Give the support desk a useful first response while the technical team is still finding the cause.",
+    body: `A customer calls because a booking will not go through. A second caller reports the same symptom from another town. The support desk needs something useful to say while the technical team works out whether the reports are connected.
+
+## Record the task that failed
+
+Capture what the person was trying to do, the time and the last step that worked. A message such as “the date picker opens, but confirmation never arrives” gives the next colleague a way to compare cases.
+
+Ask whether other tasks are available. A single broken confirmation step calls for different advice from an outage affecting every account.
+
+## Agree the next update
+
+Give one person responsibility for the next message. Set a time the team can meet even if the investigation is still open. A useful update describes what is affected, what action is safe to take and when the next check will happen.
+
+For example, “We’re checking booking confirmations sent since 10 am. Please keep your reference and avoid making a second booking. We’ll update this page at 11 am.”
+
+## Verify the result with the caller in mind
+
+When the service returns, try the original task with a test account. Check whether earlier requests were saved, rejected or queued for later. The answer determines who needs a follow-up.
+
+Read the last few support notes alongside the incident timeline. If the same question kept coming back, add the missing information to the first response for next time.`,
+  },
+  {
     slug: "first-week-access",
     title: "Why a registered student can still miss their first class",
     category: "Digital learning",

@@ -8,7 +8,7 @@ import { services } from "@/content/services";
 import { Art, Enquire } from "@/components/ui";
 import { Hero } from "@/components/hero";
 import { meta } from "@/lib/seo";
-export const metadata = meta("/", home, "lightbook");
+export const metadata = meta("/", home, home.slides[0].image);
 export default function Home() {
   return (
     <>
@@ -60,20 +60,20 @@ export default function Home() {
       </section>
       <div className="border-t border-[#c8d9e5]">
         <Questions
-          label="Before we start"
-          heading="Questions from campus teams"
+          label="Common questions"
+          heading="Before we work together"
           items={[
             [
-              "Can we start with a single intake?",
-              "Yes. Choose one programme, a start date and the work that takes the most time. For example, we can agree a document checklist, practise a few cases and review a small queue with your admissions lead.",
+              "Do you work outside education?",
+              "Yes. Our IT, web development, marketing, data management, customer support and outsourcing services are available across industries. We also specialise in student management systems, learning platforms and admissions for education providers.",
             ],
             [
-              "Who makes decisions about students?",
-              "Your institution sets the rules and retains academic and admissions decisions. We can prepare a file, identify what is missing and route an exception to the person you nominate.",
+              "Can we start with one task?",
+              "Choose one part of the customer journey, such as a quote request. We’ll follow it through your website, inbox and first reply, then agree the smallest change worth testing.",
             ],
             [
               "How would a UK team work with Kochi?",
-              "We plan around your teaching day, time zone and cut-off times. A shared handover can show what moved, what needs a decision and when the applicant or student expects to hear back.",
+              "We agree an overlap in UK local time and a daily cut-off for decisions. Your contact sees completed work, open questions and anything due before the next handover.",
             ],
             [
               "Do we have to change our systems?",
@@ -81,7 +81,7 @@ export default function Home() {
             ],
             [
               "What should we share for a first conversation?",
-              "A public course link, a blank checklist or an invented example is enough. Please leave personal records, account details and live documents out of the enquiry.",
+              "A public web page, a blank checklist or an invented example is enough. Please leave personal records, account details and live documents out of the enquiry.",
             ],
           ]}
         />

@@ -268,7 +268,11 @@
 .product-line em {
   display: block;
 }
-.product-grid .pill {
+.product-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.55rem;
   margin-top: 2rem;
 }
 .product-frame {

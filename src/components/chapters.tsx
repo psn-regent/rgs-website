@@ -40,7 +40,7 @@ const steps = [
   [
     GitBranch,
     "Map the handover",
-    "Walk us through a case that gets stuck. Together we identify what can move to Kochi, which decisions stay on campus and when a student needs a reply.",
+    "Walk us through a case that gets stuck. Together we identify what can move to Kochi, which decisions stay with you and when someone needs a reply.",
   ],
   [
     MessagesSquare,
@@ -50,7 +50,7 @@ const steps = [
   [
     CheckCheck,
     "Review the exceptions",
-    "Start with a single course or queue. Review reopened cases, repeated requests and waiting times together before deciding whether to extend the work.",
+    "Start with a single project or queue. Review reopened cases, repeated requests and waiting times together before deciding whether to extend the work.",
   ],
 ] as const;
 export function Approach() {
@@ -59,9 +59,9 @@ export function Approach() {
       <div className="wrap section">
         <div className="section-top" data-reveal>
           <div>
-            <p className="kicker">Working with UK colleges</p>
+            <p className="kicker">Working across time zones</p>
             <h2>
-              From Kochi to <em className="editorial">your campus.</em>
+              From Kochi to <em className="editorial">your team.</em>
             </h2>
           </div>
           <Link className="text-link" href="/about">
@@ -100,7 +100,7 @@ export function Questions({
       </div>
       <div>
         {items.map(([q, a]) => (
-          <details key={q}>
+          <details name="page-accordion" key={q}>
             <summary>
               {q}
               <Plus />

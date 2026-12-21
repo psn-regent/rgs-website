@@ -37,8 +37,10 @@ test("The header follows the section on scroll, backtracking and route changes",
     await page.locator(".header .logo").click();
     await page.goto("/about");
     await checkBar(page, "light");
-    await page.getByRole("button", { name: "Creative & recruitment" }).click();
-    await expect(page.locator(".team-profile")).toContainText("evening study");
+    await page.getByRole("button", { name: "Creative & digital" }).click();
+    await expect(page.locator(".team-profile")).toContainText(
+      "evening appointment",
+    );
     await scrollTo(page, ".night", "dark");
     await scrollTo(page, ".quality", "light");
     await page.goto("/contact");
@@ -52,16 +54,16 @@ test("Each service has its own working example", async ({ page }) => {
     ["student-management-systems", "Missing module", "Review needed"],
     ["digital-learning", "Tutor view", "Check the Group B link"],
     ["admissions-support", "Missing evidence", "Ask for one item"],
-    ["student-records", "After return", "From 7 October"],
+    ["data-management", "After review", "Matched"],
     ["managed-it", "Several rooms", "Coordinate a shared incident"],
-    ["campus-support", "Callback", "Confirm the best callback route"],
-    ["web-development", "Mobile", "On a phone, the intake"],
+    ["customer-support", "Callback", "Confirm the best callback route"],
+    ["web-development", "Mobile", "On a phone, the duration"],
     [
       "business-process-outsourcing",
       "Conflicting dates",
       "authorise the record change",
     ],
-    ["digital-marketing", "Applied", "Your application is in"],
+    ["digital-marketing", "Booked", "Your call is booked"],
   ];
   for (const [slug, label, result] of cases) {
     await page.goto("/services/" + slug);

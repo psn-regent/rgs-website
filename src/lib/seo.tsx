@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 export function meta(
   path: string,
   { title, description }: { title: string; description: string },
-  image = "book",
+  image = "globe",
   type: "website" | "article" = "website",
 ): Metadata {
   const url = site.origin + path;

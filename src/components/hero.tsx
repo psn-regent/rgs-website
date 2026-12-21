@@ -28,7 +28,7 @@ export function Hero() {
   return (
     <section
       className="hero"
-      aria-label="Education services"
+      aria-label="Featured services"
       aria-roledescription="carousel"
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== "mouse") return;

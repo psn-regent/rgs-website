@@ -2,21 +2,21 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 export function PaperEstimate() {
-  const [people, setPeople] = useState(250);
+  const [requests, setRequests] = useState(250);
   const [sheets, setSheets] = useState(2);
   return (
     <div className="paper-tool">
       <label>
         <span>
-          Applicants per intake{" "}
-          <b aria-hidden="true">{people.toLocaleString("en-GB")}</b>
+          Requests per month{" "}
+          <b aria-hidden="true">{requests.toLocaleString("en-GB")}</b>
         </span>
         <input
           type="range"
           min={1}
           max={5000}
-          value={people}
-          onChange={(e) => setPeople(e.target.valueAsNumber)}
+          value={requests}
+          onChange={(e) => setRequests(e.target.valueAsNumber)}
         />
       </label>
       <label>
@@ -32,15 +32,15 @@ export function PaperEstimate() {
         />
       </label>
       <output aria-live="polite" aria-atomic="true">
-        <strong>{(people * sheets).toLocaleString("en-GB")}</strong>{" "}
-        {people * sheets === 1 ? "sheet" : "sheets"} potentially saved per
-        intake
+        <strong>{(requests * sheets).toLocaleString("en-GB")}</strong>{" "}
+        {requests * sheets === 1 ? "sheet" : "sheets"} potentially saved per
+        month
       </output>
       <button
         type="button"
         className="text-link"
         onClick={() => {
-          setPeople(250);
+          setRequests(250);
           setSheets(2);
         }}
       >

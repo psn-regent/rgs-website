@@ -84,7 +84,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
         <span className="text-sm">{body.length} / 500</span>
       </div>
       <p id="message-note">
-        Please leave out personal records and staff or student details.
+        Please leave out personal records, customer data and staff details.
       </p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-5">
         <a

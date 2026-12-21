@@ -22,7 +22,9 @@ export default function Accessibility() {
           <p>
             Press Tab to reach the skip link, menus and page controls. Use Enter
             to follow a link and Escape to close a menu or reading preferences.
-            Homepage slides only change when you ask them to.
+            Use Enter or Space on an accordion heading to show or hide its
+            contents. Opening another heading closes the previous one. Homepage
+            slides only change when you ask them to.
           </p>
           <p>
             Use the reading preferences button in the header to change the

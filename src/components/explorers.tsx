@@ -33,16 +33,16 @@ export function Journey() {
       aria-labelledby="journey-heading"
     >
       <div data-reveal>
-        <p className="kicker">The student journey</p>
+        <p className="kicker">The customer journey</p>
         <h2 id="journey-heading">
-          One student.
-          <br /> <em className="editorial">Four turning points.</em>
+          One booking.
+          <br /> <em className="editorial">Four teams.</em>
         </h2>
         <p className="lead">
-          Follow a student from application to a change of course. Choose a
-          moment to see what happens behind each message.
+          Follow a service visit from the first search to the call on the day.
+          Choose a step to see the work behind each message.
         </p>
-        <div className="switches" role="group" aria-label="Stage of study">
+        <div className="switches" role="group" aria-label="Stage of booking">
           {journey.map(({ stage }, i) => (
             <button
               key={stage}
@@ -63,7 +63,7 @@ export function Journey() {
       </div>
       <div className="campus-shot" data-reveal>
         <Image
-          src="/art/campus.webp"
+          src="/art/workshop.webp"
           alt=""
           width={1536}
           height={1024}
@@ -73,7 +73,7 @@ export function Journey() {
         <div className="message" key={index}>
           <div>
             <Bell size={17} />
-            Example student message<span>{number(index)} / 04</span>
+            Customer message<span>{number(index)} / 04</span>
           </div>
           <p>{current.note}</p>
         </div>

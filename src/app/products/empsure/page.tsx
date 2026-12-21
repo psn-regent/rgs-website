@@ -1,11 +1,44 @@
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  Plus,
+  UsersRound,
+  CalendarDays,
+  ReceiptText,
+} from "lucide-react";
 import { Crumbs } from "@/components/ui";
 import { pages, site, number } from "@/content/site";
 import { meta, provider, Schema } from "@/lib/seo";
 import { Preview } from "./preview";
 
 const path = "/products/empsure";
+const productSite = "https://empsure.com/";
+const perspectives = [
+  {
+    icon: UsersRound,
+    title: "For employees",
+    description:
+      "Check a leave balance, request time away and follow the decision. When a payslip raises a question, the employee can refer to the dates and hours behind it.",
+    path: "product/leave/",
+    link: "Explore leave and holidays",
+  },
+  {
+    icon: CalendarDays,
+    title: "For managers",
+    description:
+      "See which roles are open, where candidates are in the hiring process and what has to happen before a new colleague joins the team.",
+    path: "product/recruitment/",
+    link: "Explore hiring and planning",
+  },
+  {
+    icon: ReceiptText,
+    title: "For HR and payroll",
+    description:
+      "Review the attendance records and approved changes that affect a pay period. Resolve discrepancies before releasing payslips and keep a record of the adjustment.",
+    path: "product/payroll/",
+    link: "Explore payroll and payslips",
+  },
+];
 const page = pages["products/empsure"];
 export const metadata = meta(path, page, "platforms");
 const areas = [
@@ -44,6 +77,7 @@ export default function EmpSure() {
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
           publisher: provider,
+          sameAs: productSite,
           url: site.origin + path,
           description: page.description,
         }}
@@ -63,11 +97,80 @@ export default function EmpSure() {
                 platform. Give employees a place to ask for what they need and
                 managers the context to respond.
               </p>
-              <Link href="/contact?product=EmpSure" className="pill">
-                Request a demo <ArrowUpRight size={19} />
-              </Link>
+              <div className="product-links">
+                <a className="pill" href={productSite}>
+                  Visit EmpSure <ArrowUpRight size={19} />
+                </a>
+                <Link href="/contact?product=EmpSure" className="text-link">
+                  Request a demo <ArrowUpRight size={19} />
+                </Link>
+              </div>
             </div>
             <Preview />
+          </div>
+        </div>
+      </section>
+      <section className="wrap section">
+        <div className="section-top" data-reveal>
+          <div>
+            <p className="kicker">Who uses EmpSure</p>
+            <h2>
+              One workplace, <em className="editorial">different needs.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="steps priorities">
+          {perspectives.map(
+            ({ icon: Icon, title, description, path, link }) => (
+              <div key={path} data-reveal>
+                <span className="tile">
+                  <Icon />
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <a className="text-link" href={productSite + path}>
+                  {link}
+                  <ArrowUpRight size={18} />
+                </a>
+              </div>
+            ),
+          )}
+        </div>
+      </section>
+      <section className="night">
+        <div className="wrap section team-journey">
+          <div data-reveal>
+            <p className="kicker">An example from a service team</p>
+            <h2>A new branch opens in June.</h2>
+            <p className="lead">
+              The manager needs cover for the first weekend. HR is preparing
+              offers. Payroll needs the right start dates. Follow the decisions
+              that connect them.
+            </p>
+          </div>
+          <div>
+            {[
+              [
+                "Before the first shift",
+                "The manager opens a support role and follows applicants through interviews and selection. Once the offer is accepted, HR can prepare the joining documents and assign induction tasks.",
+              ],
+              [
+                "When the plan changes",
+                "A starter asks to join a week later. The manager checks who can cover the shift while HR updates the start date and reviews the tasks that depend on it.",
+              ],
+              [
+                "At the first pay run",
+                "Payroll checks the effective date, actual hours and approved overtime. If a shift is missing, the team can raise the question with the manager before the pay period closes.",
+              ],
+            ].map(([title, body], i) => (
+              <div key={title} className="team-entry" data-reveal>
+                <span aria-hidden>{number(i)}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -79,10 +182,13 @@ export default function EmpSure() {
             A change of role can affect reporting lines, shift patterns and pay.
             Explore the work that connects HR, managers and finance.
           </p>
+          <a className="text-link mt-5" href={productSite + "product/"}>
+            Browse the EmpSure product guide <ArrowUpRight size={18} />
+          </a>
         </div>
         <div data-reveal>
           {areas.map(([title, body], i) => (
-            <details key={title} open={i === 0}>
+            <details name="page-accordion" key={title} open={i === 0}>
               <summary>
                 <span className="index">{number(i)}</span>
                 {title}
@@ -101,18 +207,23 @@ export default function EmpSure() {
           </div>
           <div data-reveal>
             <p>
-              What happens if a new starter changes their joining date after the
-              first rota has been published? Pick a situation your team knows
-              well. We can walk through it with sample records, from the
-              employee’s view to the manager’s next step.
+              How does a leave request move between two managers when an
+              employee changes teams? Pick a situation your team knows well. We
+              can walk through it with sample records, from the employee’s view
+              to the manager’s next step.
             </p>
             <p>
               Tell us which process you want to see and roughly how many people
               it involves. Please leave employee details out of your message.
             </p>
-            <Link href="/contact?product=EmpSure" className="text-link">
-              Talk to us about EmpSure <ArrowUpRight size={18} />
-            </Link>
+            <div className="flex flex-wrap gap-x-6">
+              <a href={productSite + "contact/"} className="text-link">
+                Contact the EmpSure team <ArrowUpRight size={18} />
+              </a>
+              <a className="text-link" href={productSite + "pricing/"}>
+                View India pricing <ArrowUpRight size={18} />
+              </a>
+            </div>
           </div>
         </div>
       </section>

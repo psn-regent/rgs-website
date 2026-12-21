@@ -7,18 +7,18 @@ export const site = {
 };
 
 export const home = {
-  title: "Education Technology & Operations",
+  title: "Technology, Digital Marketing & Business Operations",
   description:
-    "Regent Global Services supports colleges and universities with student systems, digital learning, admissions, records, IT and student recruitment.",
+    "Regent Global Services provides managed IT, web development, digital marketing, data and customer support across industries, plus specialist education services.",
   slides: [
     {
-      label: "Education technology & operations",
-      h1: ["The engine", "behind better", "education."],
+      label: "Technology, digital & operations",
+      h1: ["The engine", "behind your", "business."],
       description:
-        "Regent Global Services helps colleges and universities run the systems and services students rely on every day.",
+        "Regent Global Services brings IT, web, marketing and operations together for organisations across industries, with specialist support for education.",
       action: "Explore our services",
       href: "#services",
-      image: "lightbook",
+      image: "globe",
     },
     {
       label: "Student admissions",
@@ -27,16 +27,16 @@ export const home = {
         "Give applicants a clear next step. We help admissions teams check documents, follow up on missing details and prepare offers.",
       action: "Explore admissions",
       href: "/services/admissions-support",
-      image: "admissions",
+      image: "lightbook",
     },
     {
-      label: "Digital learning",
-      h1: ["Every course", "ready for", "day one."],
+      label: "Website design & development",
+      h1: ["From first", "click to new", "customer."],
       description:
-        "We connect enrolments, course materials and assessments so students can start learning as soon as they sign in.",
-      action: "Explore digital learning",
-      href: "/services/digital-learning",
-      image: "learning",
+        "Help people find the right service, ask a question and book a call on any device. We connect your website to the people who respond.",
+      action: "Explore web development",
+      href: "/services/web-development",
+      image: "web",
     },
   ],
   servicesHeading: "Nine ways we can help.",
@@ -44,28 +44,28 @@ export const home = {
 
 export const pages = {
   services: {
-    title: "Services for Colleges & Universities",
+    title: "Technology, Digital & Business Support Services",
     h1: "Our services",
     description:
-      "Explore nine ways we support higher education teams, from student systems and admissions to IT, marketing and business process outsourcing.",
+      "Explore our services for organisations in any sector, alongside specialist student management systems, learning platforms and admissions support.",
   },
   about: {
     title: "About RGS",
     h1: "The people behind the systems.",
     description:
-      "Meet Regent Global Services, a team in Kochi bringing education technology and day-to-day student services together.",
+      "Meet the people in Kochi who connect IT, web development, digital marketing and operations for clients across industries.",
   },
   team: {
     title: "Our Team & Leadership",
     h1: "Meet the team.",
     description:
-      "Meet the people behind Regent Global Services in Kochi and see how our education, technology and creative teams work together.",
+      "Get to know the leadership, departments, values and culture behind Regent Global Services in Kochi, India.",
   },
   sustainability: {
-    title: "Sustainability in Education Operations",
-    h1: "Small changes, every intake.",
+    title: "Sustainability & Responsible Business",
+    h1: "Everyday choices, lasting impact.",
     description:
-      "Explore how education teams can cut repeat printing, design lighter digital services and keep essential information accessible to students.",
+      "Explore how RGS approaches environmental responsibility, accessible technology, workplace culture and partnerships in the community.",
   },
   "products/empsure": {
     title: "EmpSure HR & People Management Software",
@@ -74,22 +74,22 @@ export const pages = {
       "Explore EmpSure, the people management platform from Regent Global Services for hiring, onboarding, attendance, leave and payroll.",
   },
   insights: {
-    title: "Education Insights",
+    title: "Technology, Business & Education Insights",
     h1: "Insights",
     description:
-      "Practical guides for the people who run student systems, manage admissions and look after digital learning.",
+      "Practical guides to technology, customer service, business operations and the systems behind education.",
   },
   careers: {
     title: "Careers at RGS",
     h1: "Work with us.",
     description:
-      "Explore opportunities at Regent Global Services in Kochi across software development, education operations, IT and creative services.",
+      "Explore opportunities at Regent Global Services in Kochi across software development, business operations, IT and creative services.",
   },
   contact: {
     title: "Contact RGS",
     h1: "Let’s talk.",
     description:
-      "Tell us where your team needs support. We can start with a single process, a platform issue or a busy intake.",
+      "Tell us where your team needs support. We can start with a single process, a platform issue or a busy season.",
   },
   accessibility: {
     title: "Accessibility & Reading Preferences",

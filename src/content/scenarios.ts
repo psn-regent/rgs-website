@@ -1,115 +1,121 @@
 export const journey = [
   {
-    stage: "Apply",
-    title: "Which document is missing?",
-    note: "We’ve received your results. Please upload the certificate showing your award date.",
+    stage: "Discover",
+    title: "Is this available near me?",
+    note: "We cover your postcode. Choose a time for a visit.",
     behind:
-      "An admissions colleague checks the file against the entry checklist and asks for the one piece of evidence still needed. The applicant can act on a single message.",
-    service: "admissions-support",
+      "A search advert promises a local service. Our campaign team checks that the landing page names the same area and takes people straight to the availability check.",
+    service: "digital-marketing",
   },
   {
-    stage: "Enrol",
-    title: "Has my place been confirmed?",
-    note: "Your registration is complete. Your timetable is ready to view.",
+    stage: "Book",
+    title: "Did the booking go through?",
+    note: "Your visit is booked for Tuesday, 10 to 11 am.",
     behind:
-      "Registry confirms the start date and teaching group. We check the same student identifier reaches the timetable and learning platform before pointing the student to their first session.",
-    service: "student-records",
+      "A visitor chooses a slot on a phone. We carry the location into the booking form, check the time is still free and show a confirmation the customer can keep.",
+    service: "web-development",
   },
   {
-    stage: "Learn",
-    title: "Where do I join my seminar?",
-    note: "Your Tuesday seminar is now in your course space. Open Week 1 to join.",
+    stage: "Change",
+    title: "Can I change the address?",
+    note: "We’ve updated the visit address. Your billing details are unchanged.",
     behind:
-      "A tutor can see the link while a new student cannot. We check group membership, release dates and the view from a learner account, then confirm the link works on a phone.",
-    service: "digital-learning",
+      "The customer wants a different delivery address for this visit only. We check which fields belong to the booking and which belong to the account, then confirm the change reaches the schedule.",
+    service: "data-management",
   },
   {
-    stage: "Transfer",
-    title: "Am I still on the old register?",
-    note: "Your course change is complete. Your next class is with Group B.",
+    stage: "Follow up",
+    title: "When will the engineer arrive?",
+    note: "Your engineer is on the way. We’ll call if the time changes.",
     behind:
-      "We trace one approved change through the student record, timetable and attendance register. The old group stops issuing reminders while earlier attendance stays on record.",
-    service: "student-management-systems",
+      "The colleague answering the call can see the revised address and the agreed time. They check the latest update with dispatch and take responsibility for the next call.",
+    service: "customer-support",
   },
 ];
 
 export const situations = [
   {
-    label: "The intake is growing",
-    action: "Prepare for a larger intake",
+    label: "Enquiries go quiet",
+    action: "Follow the promise in the advert",
     intro:
-      "Applications arrive in bursts. Before the first deadline, separate the files waiting for evidence from those ready for an academic decision. Agree where a caller can get an update without starting a second enquiry.",
-    recommendation: ["admissions-support", "campus-support"],
-    check: "Can two colleagues open the same case and agree who acts next?",
+      "Trace the journey from a search result to the first reply. Check that the service, location and price match at every step, then find out who receives the request.",
+    recommendation: ["digital-marketing", "web-development"],
+    check:
+      "Would a customer know when to expect an answer after pressing submit?",
   },
   {
     label: "Records disagree",
     action: "Follow one change across systems",
     intro:
-      "Pick a transfer with a future start date. Compare when the new course appears on the student record, the timetable and the next register. Name the person who can correct a mismatch in each system.",
-    recommendation: ["student-management-systems", "student-records"],
-    check:
-      "Which date should determine where the student appears on Monday morning?",
+      "Pick an order with a new delivery date. Compare the time of the change with the warehouse schedule and the confirmation email. Identify which team can resolve any difference.",
+    recommendation: ["data-management", "business-process-outsourcing"],
+    check: "Which date should the dispatch team use on Monday morning?",
   },
   {
-    label: "Students can’t get online",
+    label: "A branch is offline",
     action: "Find the first point of failure",
     intro:
-      "Start with a test account. Can it sign in, open the course space and see the right group? Separate a network or account problem from a missing enrolment so the first support request reaches the right team.",
-    recommendation: ["managed-it", "digital-learning"],
-    check:
-      "Does an affected learner see no courses at all or just one missing module?",
+      "Check whether the problem affects one employee, a whole branch or everyone using the same service. Give the people answering calls a time for the next update.",
+    recommendation: ["managed-it", "customer-support"],
+    check: "Who can confirm that the branch can serve customers again?",
   },
   {
-    label: "Enquiries go quiet",
-    action: "Follow the promise in the advert",
+    label: "The intake is growing",
+    action: "Prepare for a larger intake",
     intro:
-      "Trace a prospective student’s path from a course advert to the first reply. Match the campus, start date and study mode on each screen, then check who receives a request for a call.",
-    recommendation: ["digital-marketing", "web-development"],
-    check:
-      "Could a prospective student explain what will happen after pressing submit?",
+      "Applications arrive in bursts. Separate files waiting on evidence from those ready for a decision. Agree how each decision reaches the student record.",
+    recommendation: ["admissions-support", "student-management-systems"],
+    check: "Can two colleagues look at the same case and agree who acts next?",
   },
   {
-    label: "The backlog keeps growing",
-    action: "Separate routine checks from decisions",
+    label: "Students can’t see a course",
+    action: "Trace one enrolment",
     intro:
-      "Take one day’s incoming work and group it by the next action. Which items could a colleague finish with a checklist, and which need a decision from someone on campus?",
-    recommendation: ["business-process-outsourcing", "admissions-support"],
-    check: "Could your team pick up the exceptions from a single handover?",
+      "Use a test account to compare the student record with the online classroom. Check the teaching group, start date and release settings.",
+    recommendation: ["digital-learning", "student-management-systems"],
+    check: "Does the learner see no courses at all or just one missing module?",
   },
 ];
 
 export const teams = [
   {
     label: "Engineering",
-    action: "A timetable changes overnight",
+    action: "A booking changes overnight",
     intro:
-      "Recreate a course move with fictional records and trace the data between systems. Work with a registry colleague to test both the new class and the one the student left.",
+      "Recreate a date change with a sample order. Check the website, dispatch schedule and customer notification all show the same time.",
     check:
-      "Show how you found a fault that only appeared when two systems exchanged data.",
+      "Show how you found a fault that appeared when two systems exchanged data.",
   },
   {
-    label: "Education operations",
+    label: "Operations",
     action: "Two files, one decision",
     intro:
-      "Review a sample application against a checklist. A qualification is listed under an unfamiliar name. Write a handover that explains what you could verify and what needs an admissions officer’s judgement.",
+      "Review a sample supplier application against a checklist. The company name differs between documents. Explain which details you could verify and what needs a decision.",
     check:
       "Bring an example of explaining a complicated next step in plain English.",
   },
   {
     label: "IT support",
-    action: "The lecture starts in ten minutes",
+    action: "The meeting starts in ten minutes",
     intro:
-      "A room loses its connection before a hybrid class. Check the extent of the problem, help the tutor find a fallback and capture enough detail for the local team to investigate.",
+      "A room loses its connection before a client presentation. Check the extent of the problem, help the presenter find a fallback and capture enough detail for the local team to investigate.",
     check:
       "Explain how you kept someone informed while working through a technical issue.",
   },
   {
     label: "Design & marketing",
-    action: "An open day on a small screen",
+    action: "A product launch on a small screen",
     intro:
-      "Take a campaign from an advert to a booking confirmation. Work with admissions to keep the time, venue and accessibility information consistent through the whole journey.",
+      "Take a campaign from an advert to a demo booking. Work with sales to keep the time, venue and accessibility information consistent through the whole journey.",
     check:
       "Walk us through a piece of work you changed after watching someone use it.",
+  },
+  {
+    label: "Education services",
+    action: "An applicant is missing one document",
+    intro:
+      "Look at an admissions checklist and draft a message asking for the one piece of evidence still outstanding. Show how you would flag an unfamiliar qualification for review.",
+    check:
+      "Describe how you helped someone meet a deadline when the instructions were unclear.",
   },
 ];

@@ -76,13 +76,13 @@ export const services: Service[] = [
         "Your team defines the return, reporting date and sign-off rules. We can prepare extracts, run agreed checks and return exceptions for review. Your institution approves and submits the figures.",
       ],
     ],
-    related: "student-records",
+    related: "data-management",
   },
   {
     slug: "digital-learning",
     layout: "learning",
     image: "learning",
-    name: "Digital learning platforms",
+    name: "Learning management systems (LMS)",
     title: "LMS & Virtual Learning Environment Support",
     description:
       "Get practical learning platform support for UK colleges and universities, from course setup and enrolment to assessments, gradebooks and staff training.",
@@ -178,208 +178,208 @@ export const services: Service[] = [
         "Before live processing, we agree which records and actions staff need, who approves access and how concerns are escalated. Your team reviews data handling arrangements and grants access through approved systems.",
       ],
     ],
-    related: "student-records",
+    related: "data-management",
   },
   {
-    slug: "student-records",
+    slug: "data-management",
     layout: "records",
     image: "records",
-    name: "Student records & registry",
-    title: "Student Records & Registry Support",
+    name: "Data management & reporting",
+    title: "Business Data Management & Reporting Services",
     description:
-      "Support registration, programme changes, module records and reporting with a remote registry team working to your institution’s rules.",
+      "Get help cleaning records, reconciling spreadsheets and preparing management reports across teams, branches and business systems.",
     summary:
-      "Keep enrolment, attendance and progression records accurate as students move through their course.",
+      "Keep customer and supplier records consistent and give managers reports they can trace back to source.",
     overview:
-      "We support registry teams with registration, changes of status and data checks ahead of reporting deadlines. Each update follows your approval process and includes a record of what changed.",
-    h1: "Student records and registry support",
+      "We compare the records your teams use, check for duplicates and prepare updates for approval. From a supplier list to a monthly sales report, we help you see which figures agree, where they differ and what needs a closer look.",
+    h1: "Data management & reporting",
     intro:
-      "A student takes a break from study. Their attendance, module access and next registration date all need to reflect that decision. We help registry teams keep those details together.",
+      "Sales sees two customers. Finance sees one. Before a business review, someone has to explain the gap. We trace each figure back to the record that produced it and help your teams agree what to count.",
     example: [
-      "A return from a break in study",
-      "A returning student may belong to a different cohort with a revised module list. We check the approved return date, compare the new programme structure against the record and refer uncertain module choices to the academic team before updating enrolments.",
+      "One supplier, two trading names",
+      "A purchasing team receives the same supplier’s new details from two branches. We compare identifiers, mark possible duplicates for review and check outstanding orders before an approved change. The next report shows a single supplier and preserves the order history.",
     ],
     scope: [
       [
-        "Registration and re-registration",
-        "Check required details, identify missing fields and process approved registration changes. Bring unresolved discrepancies back to the team responsible for the source information.",
+        "Agree the source",
+        "Identify who owns each field, how often it changes and which system takes precedence when two versions disagree.",
       ],
       [
-        "Changes during study",
-        "Record programme transfers, deferrals, withdrawals and module changes. Match updates to the effective date and check the impact on attendance lists.",
+        "Check the records",
+        "Flag missing identifiers, inconsistent formats and possible duplicates. Separate exact matches from cases that need someone’s judgement.",
       ],
       [
-        "Results and progression",
-        "Enter authorised results, prepare records for progression checks and flag inconsistencies for review. Academic judgements stay with your institution.",
+        "Prepare updates",
+        "Apply authorised changes in a test batch. Reconcile row counts and review rejected entries before repeating the process at scale.",
       ],
       [
-        "Reporting preparation",
-        "Prepare permitted extracts, compare totals and track corrections. Help registry teams investigate why a record appears in one report and is missing from another.",
+        "Explain the numbers",
+        "Create regular summaries with agreed definitions, cut-off dates and a short list of exceptions. Trace a sample of totals to their underlying transactions.",
       ],
     ],
     handover:
-      "Select one recurring task and describe the evidence needed to authorise a change. We’ll agree a checking process and an exception report with your registry lead.",
+      "Bring two blank report templates and one fictional row that would appear differently in each. We’ll map the fields and agree how to verify a correction.",
     faq: [
       [
-        "Can you work around an assessment board?",
-        "We can plan an agreed period for results entry and record checks around your board dates, with a named route for urgent corrections.",
+        "Can we keep our existing software?",
+        "We can start with an agreed export and document what each field means. Where your software supports it, we can also scope a repeatable import.",
       ],
       [
-        "Can you work with our existing software?",
-        "We review your system, role permissions and written procedures first. Where a task needs an internal approval, it remains in your queue until that approval is recorded.",
+        "Do you merge duplicate entries automatically?",
+        "We agree which matches are safe to process. If the evidence is incomplete, the two records stay separate until your nominated owner decides.",
       ],
     ],
-    related: "admissions-support",
+    related: "customer-support",
   },
   {
     slug: "managed-it",
     layout: "it",
     image: "it",
     name: "Managed IT & infrastructure",
-    title: "Remote IT Support & Infrastructure Services",
+    title: "Managed IT Support, Networks & Infrastructure",
     description:
-      "Extend your campus IT team with remote troubleshooting, user account support, network monitoring, server maintenance and planned upgrades.",
+      "Support people in the office, at branches and working remotely with IT helpdesk, device, account, network and infrastructure services.",
     summary:
-      "Help staff and students get connected, and keep the systems they depend on running.",
+      "Keep people connected with help for devices, accounts, networks and the systems your organisation runs on.",
     overview:
-      "We take on agreed service desk work and more complex incidents, from account problems to network outages. We also support planned changes to servers, hosting and student platforms with your local IT team.",
-    h1: "Remote IT support and infrastructure services",
+      "We help your staff get back to work when a device fails or a shared service goes offline. Your local team gets a clear record of the checks completed, the impact on users and the next step for each incident.",
+    h1: "Managed IT & infrastructure",
     intro:
-      "When a whole class cannot sign in, the difference between an account issue and a wider outage matters. We help your service desk spot the pattern and get the right team involved.",
+      "The first person to report a connection problem may be the only one affected, or the first of fifty. We help your team tell the difference and coordinate the response across locations.",
     example: [
-      "One incident, several classrooms",
-      "Three tickets arrive about missing Wi-Fi. We compare locations, check the network status and record the affected rooms. If a physical repair is needed, your campus technician receives one incident history with the tests already completed.",
+      "When a branch loses its connection",
+      "A branch reports failed logins while other locations are working normally. We group the tickets, check the affected services and pass the local team a focused list of checks. Once access returns, someone at the branch confirms that a normal transaction goes through.",
     ],
     scope: [
       [
-        "Remote service desk",
-        "Troubleshoot approved devices, applications, printers and connections. Take escalated cases from your first-line team and record both the resolution and follow-up work.",
+        "Helpdesk & triage",
+        "Log requests, confirm who is affected and agree priority around business impact. Keep users informed through to resolution.",
       ],
       [
-        "Identity and access",
-        "Support account setup and removal, access changes, password resets and sign-in verification problems through your approved identity checks.",
+        "Devices & accounts",
+        "Prepare account changes, troubleshoot everyday software and coordinate device setup for new starters, moves and departures.",
       ],
       [
-        "Networks, servers and hosting",
-        "Monitor agreed network equipment and server health, check backup reports and storage, and coordinate hosting, domain record and certificate changes.",
+        "Networks & shared services",
+        "Check connectivity across sites and remote teams. Escalate faults to the right on-site colleague or supplier with a record of the investigation.",
       ],
       [
-        "Planned maintenance",
-        "Prepare patch and upgrade steps, agree a maintenance window and test critical functions afterwards. Coordinate with suppliers when an incident needs specialist help.",
+        "Maintenance & review",
+        "Plan routine checks around operating hours. Review recurring issues and agree which fixes to test before a wider rollout.",
       ],
     ],
     handover:
-      "Start with a breakdown of ticket categories and the hours your local team covers. We’ll agree a support boundary, escalation contacts and the checks required before each type of change.",
+      "Tell us which systems your people rely on, where they work and what happens when one of those systems is unavailable. Leave credentials and network details out of your enquiry.",
     faq: [
       [
-        "Do you replace our on-site support?",
-        "We can work alongside campus technicians. Hardware repairs and physical access stay with local staff or suppliers, with remote investigation and coordination from us.",
+        "Can you work alongside an internal IT team?",
+        "Yes. We can handle the agreed first response while your own specialists manage infrastructure decisions, changes and escalations.",
       ],
       [
-        "What response times can we expect?",
-        "We agree hours, priority levels and escalation times with you before service starts. Teaching interruptions and routine requests can follow different paths.",
+        "What if someone needs to be on site?",
+        "Before support starts, we identify your local contacts and suppliers. We record what has already been checked and coordinate the next visit with them.",
       ],
     ],
-    related: "campus-support",
+    related: "customer-support",
   },
   {
-    slug: "campus-support",
+    slug: "customer-support",
     layout: "campus-support",
     image: "campus-support",
-    name: "Campus & switchboard support",
-    title: "Virtual Switchboard & Campus Administration",
+    name: "Customer & switchboard support",
+    title: "Customer Service & Switchboard Support",
     description:
-      "Route student enquiries, log calls and coordinate follow-up across campus teams with remote switchboard and administrative support.",
+      "Give customers a clear next step with call handling, switchboard routing, enquiry management and follow-up support across business locations.",
     summary:
-      "Give callers a clear answer or a direct route to the campus team that can help.",
+      "Answer calls, route enquiries and follow up so customers know what happens next.",
     overview:
-      "We operate your digital switchboard using agreed guidance, record outcomes and coordinate follow-up between admissions, finance, student support, facilities and other campus teams.",
-    h1: "Virtual switchboard and campus administration",
+      "We handle first contact using your approved information and tone of voice. Whether a caller is chasing a delivery or booking a visit, we can answer routine questions, organise a callback and keep a record for the next colleague.",
+    h1: "Customer & switchboard support",
     intro:
-      "A caller should not need to understand your organisation chart to get help. We make the first conversation count by recording what they need and finding the right person to act.",
+      "A customer has already explained the problem once. When the right colleague calls back, they should know the question, what’s been tried and what the caller was promised.",
     example: [
-      "An urgent call before an exam",
-      "A student calls about a room change just before an assessment. We check the approved information, follow the urgent contact path if the answer is unclear and log the outcome. Repeated calls about the same room can highlight a notice that needs updating.",
+      "A rescheduled delivery",
+      "A customer needs an order before a site visit. We check the latest approved delivery update, log the deadline and send the question to dispatch. If the delivery time changes, the colleague making the callback has the original request and the new information together.",
     ],
     scope: [
       [
-        "Incoming calls and messages",
-        "Answer routine questions using current scripts, log requests in your system and check what can be shared before discussing an individual case.",
+        "Call answering & routing",
+        "Agree greetings, opening hours and a directory for each location. Check where the call belongs before transferring it.",
       ],
       [
-        "Department handovers",
-        "Route each enquiry with a short summary and a clear action. Follow agreed steps if a department is unavailable or the matter is urgent.",
+        "Routine enquiries",
+        "Use current service information for pricing queries, availability and appointments. Flag gaps where the guidance leaves a question unanswered.",
       ],
       [
-        "Administrative coordination",
-        "Log facilities and procurement tasks, update shared records and track internal requests across departments.",
+        "Callbacks & escalations",
+        "Capture the reason for the call and the promised response time. Route sensitive requests through your agreed verification process.",
       ],
       [
         "Service reviews",
-        "Summarise call reasons, unresolved cases and recurring questions. Feed gaps in scripts and public information back to your service owner.",
+        "Look at missed callbacks, repeat contacts and common questions. Feed the findings back to the people who own the process or website.",
       ],
     ],
     handover:
-      "Bring a sample call guide, office hours and a directory of department contacts. We’ll rehearse common calls and exceptions together before taking live enquiries.",
+      "Bring a typical call, a difficult one and a short list of teams that receive transfers. We’ll sketch how each conversation should end.",
     faq: [
       [
-        "Can we begin with one department?",
-        "Yes. A single queue such as admissions can establish the scripts, handover process and cover needed before you extend the service.",
+        "Can you cover just the busy periods?",
+        "We can scope overflow calls around a campaign, holiday or change in opening hours. Agree the trigger and the return to your normal service in advance.",
       ],
       [
-        "What if a caller needs specialist advice?",
-        "We document the question and refer it to your designated specialist. We only give information that you have approved for the switchboard.",
+        "What happens when the answer is unclear?",
+        "The colleague checks the approved guidance, records the unresolved point and refers it to the person you nominate. The caller gets a realistic time for the next update.",
       ],
     ],
-    related: "managed-it",
+    related: "data-management",
   },
   {
     slug: "web-development",
     layout: "web",
     image: "web",
     name: "Website design & development",
-    title: "Education Website Design & Development",
+    title: "Website Design, Development & Web Applications",
     description:
-      "Plan, design, build and maintain responsive education websites, campaign pages and course directories with clear routes to enquiry and application.",
+      "Build accessible websites, customer portals and online forms that connect to your business systems and help people find, book or buy a service.",
     summary:
-      "Turn a course search into a clear path from the first visit to a completed application.",
+      "Turn a visit into an enquiry, a booking or a purchase with websites and portals designed around real tasks.",
     overview:
-      "We design and build websites around what visitors need to do. We plan the structure, create reusable page layouts, prepare search metadata and keep information current as programmes and intakes change.",
-    h1: "Website design and development for education",
+      "We plan the pages, design the interactions and build the connections behind a website. A service business might need bookings to reach the right branch. A supplier might need customers to request a quote for a specific product range.",
+    h1: "Website design & development",
     intro:
-      "Prospective students often land on a course page before they see your homepage. We help that page answer their first questions and make the next step easy to find.",
+      "Your visitor has found the right service on a phone between meetings. Can they see where it’s available, what to expect and how to book without scrolling back to the top?",
     example: [
-      "One course, three different start dates",
-      "A campaign, course page and application form can drift out of step. We trace the journey from search result to form, identify who owns the dates and design a repeatable way to update them before each intake.",
+      "A quote request that arrives with context",
+      "A parts supplier receives enquiries with no model number. We add a quote action to the product page, carry the selected model into the form and route it to the relevant sales team. A confirmation tells the buyer when to expect a reply.",
     ],
     scope: [
       [
-        "Planning the journey",
-        "Map the routes students, applicants and partners take. Organise navigation and agree what belongs on each course, campus and campaign page.",
+        "Research & structure",
+        "Map the routes people take from a search, referral or advert. Agree page headings, content ownership and the tasks that matter most.",
       ],
       [
-        "Design and build",
-        "Create responsive layouts, accessible navigation and reusable content sections in your brand. Connect calls to action to the agreed enquiry or application route.",
+        "Design & accessibility",
+        "Prototype layouts for keyboards, touchscreens and smaller displays. Test labels, error messages and reading order before the build is complete.",
       ],
       [
-        "Search and launch",
-        "Write clear page titles and descriptions, map old links to new destinations, and check forms and links on different devices before release.",
+        "Development & integrations",
+        "Build responsive pages, portals and forms. Connect suitable customer, booking and payment tools and plan what happens when a connection fails.",
       ],
       [
-        "Ongoing publishing",
-        "Prepare new pages, fix broken layouts, update course information and publish signed-off campaigns. Review how visitors move through the site and suggest changes.",
+        "Launch & improvement",
+        "Map redirects from the old site, test key journeys and check search metadata. Review where visitors hesitate or abandon a task after launch.",
       ],
     ],
     handover:
-      "Choose one high-priority journey and share the public links. We’ll identify points of confusion, sketch a revised page structure and agree what to test with prospective students.",
+      "Share one public page, one action you want a visitor to complete and the destination for the enquiry. We’ll outline a first prototype and the checks needed before launch.",
     faq: [
       [
-        "Can you work on our current website?",
-        "We can review the platform and start with maintenance, content or individual landing pages where access and templates allow.",
+        "Can you improve one part of our current site?",
+        "A booking form, product finder or landing page can be a starting point. We check how it fits your current platform and how people reach it.",
       ],
       [
-        "How do we keep control of content?",
-        "We agree who writes, checks and publishes each type of page. Course facts and institutional statements go to your nominated owners for approval.",
+        "Can our team maintain the content?",
+        "We plan which fields editors need to change, how publishing should work and what should remain consistent across pages.",
       ],
     ],
     related: "digital-marketing",
@@ -389,48 +389,48 @@ export const services: Service[] = [
     layout: "marketing",
     image: "marketing",
     name: "Digital marketing & creative",
-    title: "Education Marketing, CRM & Creative Services",
+    title: "Digital Marketing, Brand Design & Creative Services",
     description:
-      "Plan student recruitment campaigns with creative design, email, social media, contact management and reporting across the applicant journey.",
+      "Plan search, social and email campaigns with brand design, content, landing pages and reporting connected to enquiries and customer outcomes.",
     summary:
-      "Connect creative work, campaigns and follow-up so each message fits the applicant’s next step.",
+      "Connect brand design, search, social and email campaigns to the conversations your sales team wants to have.",
     overview:
-      "We bring campaign design, contact management and reporting into one workflow. Your team sets the recruitment priorities and approves the message. We prepare the assets, organise audiences and track what happens next.",
-    h1: "Digital marketing and creative services",
+      "We work from the audience and the decision you want them to make. For a product launch, that could mean a search campaign, a live demonstration, a short guide and a follow-up that changes once a visitor has booked a call.",
+    h1: "Digital marketing & creative services",
     intro:
-      "Someone who has already applied needs a different email from someone still comparing courses. We help recruitment teams recognise the difference and plan the next conversation.",
+      "The advert worked. The visitor clicked. Now the landing page has to answer the question that earned that click. We plan the campaign, creative work and follow-up together.",
     example: [
-      "After an open day",
-      "An attendee wants the course guide. Another visitor has already started an application. We organise the approved contact list, prepare the two follow-ups and check where each link lands. The report separates visits to the guide from progress towards applying.",
+      "A better question for a launch review",
+      "A sales team has plenty of enquiries for a new product, yet few suitable buyers. We compare the advert with the sales team’s first questions. Adding the intended use and service area to the landing page gives visitors a chance to decide whether the product fits.",
     ],
     scope: [
       [
-        "Campaign operations",
-        "Prepare email journeys, social schedules and landing page content. Check dates, links, audiences and approvals together before publication.",
+        "Audience & positioning",
+        "Identify who the campaign is for, what they need to decide and which evidence will help them choose.",
       ],
       [
-        "Contact management",
-        "Organise contacts and audience groups in your customer relationship management (CRM) system. Apply your contact preferences and exclusion rules when building lists.",
+        "Brand & creative work",
+        "Develop visual concepts, digital ads, landing page copy and sales materials with a clear review and approval process.",
       ],
       [
-        "Creative and brand design",
-        "Design digital and print-ready course guides, event materials, newsletters and social assets. Build templates that internal teams can use consistently.",
+        "Campaign delivery",
+        "Coordinate search, social and email activity around a launch, event or ongoing service. Match each audience to an appropriate landing page.",
       ],
       [
-        "Search and reporting",
-        "Improve page structure and search descriptions. Review performance by channel and trace the steps between a campaign visit, an enquiry and an application where data allows.",
+        "Reporting & refinement",
+        "Follow traffic through to enquiries, bookings and sales where data is available. Review quality with the people handling the leads.",
       ],
     ],
     handover:
-      "Share one campaign brief, key dates and the action you want people to take. We’ll build a sample journey with the messages, sign-offs and reporting points it needs.",
+      "Bring a campaign brief or a public example and one question your sales team hears frequently. We’ll trace it from first impression to follow-up.",
     faq: [
       [
-        "Can our team keep creative direction?",
-        "Yes. We can work from existing guidelines and prepare options for review, with your team retaining final approval.",
+        "Can we use our existing brand guidelines?",
+        "Yes. We work with your existing identity, tone and approval process, including any rules for local or partner campaigns.",
       ],
       [
-        "Can we start with design work alone?",
-        "A single guide, event kit or set of templates can be scoped separately. We agree formats and handover files before design begins.",
+        "Can we start with creative work alone?",
+        "A launch kit, a landing page or a set of campaign templates can be scoped independently. We agree formats and handover files before design begins.",
       ],
     ],
     related: "web-development",
@@ -440,59 +440,51 @@ export const services: Service[] = [
     layout: "bpo",
     image: "bpo",
     name: "Business process outsourcing (BPO)",
-    title: "Business Process Outsourcing (BPO) for Education",
+    title: "Business Process Outsourcing & Back-office Support",
     description:
-      "Outsource document checks, data entry, enquiry follow-up and reporting to a team in Kochi that works around UK college and university deadlines.",
+      "Outsource routine document checks, order updates, data entry and follow-up work to a team in Kochi that works around your business hours.",
     summary:
-      "Hand over a recurring queue of checks, updates or follow-ups and keep decisions with your team.",
+      "Hand over recurring document checks, order updates and follow-ups while your team handles exceptions.",
     overview:
-      "We run an agreed part of your back office from Kochi. Start with an admissions inbox, a weekly records check or a follow-up list. Your team sets the rules and receives a handover showing completed work, exceptions and approaching deadlines.",
-    h1: "Business process outsourcing for education",
+      "We take on a defined part of your back office. That could be a daily order queue, a supplier onboarding checklist or a batch of service requests. You set the rules and receive a handover of completed work, exceptions and deadlines.",
+    h1: "Business process outsourcing",
     intro:
-      "It’s Monday morning and the weekend’s applications are waiting. What if your first task was to review the few that need your judgement? Our team can check the files, update the queue and flag the decisions for you.",
+      "A new order arrives with a delivery date that differs from the purchase order. Who checks the paperwork, and who can agree a change? We handle the routine steps and flag the decisions that need your authority.",
     example: [
-      "One inbox, two different deadlines",
-      "Suppose a UK college needs to confirm places on Friday while next term’s enquiries are still coming in. We sort the inbox by intake, check the urgent files first and send agreed reminders. At the London handover, the admissions lead sees which files are ready and which need a decision before Friday.",
+      "One inbox, two deadlines",
+      "A UK distributor needs to release orders before the afternoon collection. Our team in Kochi can sort incoming requests by dispatch time, check the documents and prepare routine updates. The UK lead receives the exceptions while there is still time to resolve them.",
     ],
     scope: [
       [
-        "Define the queue",
-        "Choose a process with a clear start and finish. Agree which cases belong in the queue, who assigns them and what makes an item urgent.",
+        "Define the work",
+        "Agree which cases belong in the queue, where each item starts and ends, and how a colleague can recognise an urgent request.",
       ],
       [
         "Check and update",
-        "Use your checklist to review documents, enter agreed fields and reconcile totals with the source. Record the action against the case so the next colleague can pick it up.",
+        "Review documents against a checklist, enter agreed fields and reconcile totals with the source. Record each completed action.",
       ],
       [
         "Follow up on gaps",
-        "Send an approved message for missing information. Route conflicting evidence, sensitive enquiries and policy questions to your named lead.",
+        "Send approved requests for missing information. Refer conflicting instructions and policy decisions to the appropriate person.",
       ],
       [
         "Review the handover",
-        "Track completed cases, the age of open items and the reasons work comes back. Review a sample together and adjust the checklist before widening the scope.",
+        "Compare turnaround times, outstanding items and the reasons work comes back. Review a sample together and update the instructions.",
       ],
     ],
     handover:
-      "Bring a blank checklist, a typical weekly volume and the date of your next peak. We’ll map a handover around your working hours and identify the decisions only your team can make.",
+      "Bring a blank checklist, a typical weekly volume and the deadline for a busy day. We’ll map the work around your hours and identify where a decision needs to stay with you.",
     faq: [
       [
-        "How does a Kochi team cover UK hours?",
-        "We agree a daily overlap in UK local time, including what happens when the clocks change. A named contact on each side reviews urgent cases before the agreed cut-off.",
+        "How do you cover UK working hours?",
+        "We agree an overlap in UK local time, including clock changes, and a named contact for urgent decisions before each cut-off.",
       ],
       [
-        "Can we outsource just the intake peak?",
-        "Yes. We can plan a time-limited queue with a start date, a daily review and a closing handover for any cases still waiting on a response.",
-      ],
-      [
-        "What access would RGS need?",
-        "We first walk through invented cases. Before any live work, we agree which fields and systems are necessary, who can use them, how issues are reported and when access ends. Your team reviews the proposed data handling arrangements.",
-      ],
-      [
-        "How would we check quality?",
-        "Select a sample and have both teams assess it independently. Compare the outcomes, resolve differences and agree what to measure, such as turnaround time and the share of files returned for correction.",
+        "Can we trial one process?",
+        "Yes. Start with fictional cases, agree the access needed and review a small batch together before committing to a wider scope.",
       ],
     ],
-    related: "admissions-support",
+    related: "data-management",
   },
 ];
 export const serviceBySlug = (slug: string) =>
