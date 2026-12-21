@@ -49,6 +49,58 @@ test("The header follows the section on scroll, backtracking and route changes",
     await scrollTo(page, ".questions", "light");
   }
 });
+test("Returning to the homepage top covers the header slot on the very first frame", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const header = page.locator("header");
+  await expect(header).toHaveAttribute("data-compact", "false");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 830 });
+    for (const selector of [".hero", "#journey"]) {
+      await page
+        .locator(selector)
+        .first()
+        .evaluate((section) =>
+          window.scrollTo({
+            top: scrollY + section.getBoundingClientRect().top + 90,
+            behavior: "instant",
+          }),
+        );
+      await expect(header).toHaveAttribute("data-compact", "true");
+      await expect(header).toHaveAttribute(
+        "data-tone",
+        selector === ".hero" ? "dark" : "light",
+      );
+      const frames = await page.evaluate(async () => {
+        const bar = document.querySelector(".header-in")!;
+        const hero = document.querySelector(".hero")!;
+        const samples = [];
+        window.scrollTo({ top: 0, behavior: "instant" });
+        for (let i = 0; i < 5; i++) {
+          await new Promise(requestAnimationFrame);
+          samples.push({
+            gap:
+              hero.getBoundingClientRect().top -
+              bar.getBoundingClientRect().bottom,
+            red: Number(
+              getComputedStyle(bar, "::before").backgroundColor.match(
+                /\d+/,
+              )![0],
+            ),
+          });
+        }
+        return samples;
+      });
+      for (const { gap, red } of frames) {
+        expect(gap).toBeLessThanOrEqual(0);
+        expect(red).toBeLessThan(30);
+      }
+    }
+  }
+});
+
 test("Each service has its own working example", async ({ page }) => {
   const cases = [
     ["student-management-systems", "Missing module", "Review needed"],
