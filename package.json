@@ -1,0 +1,40 @@
+{
+  "name": "rgs-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3210",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 3210",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "staff": "node scripts/staff.mjs",
+    "format": "prettier --write src tests"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@axe-core/playwright": "^4.10.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

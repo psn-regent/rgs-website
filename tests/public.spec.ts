@@ -1,0 +1,173 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { services } from "../src/content/services";
+import { pages, site } from "../src/content/site";
+import { articles } from "../src/content/articles";
+import { parseOpenings } from "../src/lib/vacancies";
+const paths = [
+  "/",
+  ...Object.keys(pages).map((k) => "/" + k),
+  ...services.map((s) => "/services/" + s.slug),
+  ...articles.map((a) => "/insights/" + a.slug),
+];
+
+test("Public pages, canonical metadata, links and WCAG rules", async ({
+  page,
+  request,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const titles = new Set<string>();
+  for (const path of [...paths, "/studio"]) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const title = await page.title();
+    expect(titles.has(title), title).toBeFalsy();
+    titles.add(title);
+    if (path !== "/studio") {
+      expect(xml).toContain("<loc>" + site.origin + path + "</loc>");
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      expect(
+        new URL(
+          (await page.locator('link[rel="canonical"]').getAttribute("href"))!,
+        ).href,
+      ).toBe(site.origin + path);
+      expect(
+        (await page.locator('meta[name="description"]').getAttribute("content"))
+          ?.length,
+      ).toBeGreaterThan(40);
+    } else expect(xml).not.toContain("/studio");
+    const broken = await page.evaluate(
+      (paths) =>
+        Array.from(document.links)
+          .map((a) => new URL(a.href))
+          .filter(
+            (a) =>
+              a.origin === location.origin &&
+              (!paths.includes(a.pathname) ||
+                (a.hash && !document.getElementById(a.hash.slice(1)))),
+          )
+          .map((a) => a.href),
+      [...paths, "/studio"],
+    );
+    expect.soft(broken, path).toEqual([]);
+    const axe = await new AxeBuilder({ page })
+      .withTags([
+        "wcag2a",
+        "wcag2aa",
+        "wcag2aaa",
+        "wcag21a",
+        "wcag21aa",
+        "wcag22aa",
+      ])
+      .analyze();
+    for (const rule of axe.violations)
+      errors.push(
+        path +
+          " " +
+          rule.id +
+          " " +
+          rule.nodes
+            .slice(0, 3)
+            .map((n) => n.target.join(",") + " " + n.failureSummary)
+            .join(" "),
+      );
+  }
+  expect(errors).toEqual([]);
+});
+
+test("320px reflow and text spacing", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  for (const path of [...paths, "/studio"]) {
+    await page.goto(path);
+    for (const zoom of [false, true]) {
+      const issue = await page.evaluate((zoom) => {
+        for (const c of ["large", "spacious", "contrast"])
+          document.documentElement.classList.toggle(c, zoom);
+        return document.documentElement.scrollWidth > window.innerWidth
+          ? Array.from(document.querySelectorAll("main *,header *,footer *"))
+              .filter(
+                (e) =>
+                  e.getBoundingClientRect().right > innerWidth + 1 &&
+                  !e.closest(".scene"),
+              )
+              .map((e) => e.tagName + "." + e.className)
+              .slice(0, 4)
+          : [];
+      }, zoom);
+      expect.soft(issue, path + " enlarged " + zoom).toEqual([]);
+    }
+  }
+});
+test("Keyboard, carousel, mobile menu, preferences and contact handover", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByText("Skip to content")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  const next = page.getByRole("button", { name: "Next slide" });
+  await next.click();
+  await expect(page.locator("h1")).toContainText("enrolment");
+  await next.click();
+  await expect(page.locator("h1")).toContainText("day one");
+  await next.click();
+  await expect(page.locator("h1")).toContainText("education");
+  await page.getByRole("button", { name: "Reading preferences" }).click();
+  await page.getByRole("button", { name: "Reduce motion" }).click();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/still/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.getByRole("button", { name: "Open menu" });
+  await toggle.click();
+  const servicesMenu = page.getByRole("button", {
+    name: "Services",
+    exact: true,
+  });
+  await servicesMenu.click();
+  await page.keyboard.press("Escape");
+  await expect(servicesMenu).toBeFocused();
+  await servicesMenu.click();
+  await page.locator("#service-list").getByText("Admissions support").click();
+  await page.getByText("Can we keep admissions decisions in-house?").click();
+  await expect(page.locator("details[open]")).toHaveCount(1);
+  await page.getByText("Talk to our team").click();
+  await expect(page.getByLabel("Your topic")).toHaveValue("Admissions support");
+  await page.getByLabel("How can we help?").fill("Two intakes & one team");
+  await expect(page.getByText("Open email app")).toHaveAttribute(
+    "href",
+    /body=Two%20intakes%20%26%20one%20team/,
+  );
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByText("Copy draft").click();
+  await expect(page.getByRole("status")).toContainText("Draft copied");
+});
+test("EmpSure accepts only approved and unfilled current roles, rejects private payloads", () => {
+  const job = {
+    id: 1,
+    title: "Sample",
+    location: "Kochi",
+    description: "Example",
+    closing: "2027-04-12",
+    places: 2,
+    filled: 1,
+    status: "Open",
+    published: true,
+  };
+  const jobs = [
+    job,
+    { ...job, id: 2, published: false },
+    { ...job, id: 3, filled: 2 },
+    { ...job, id: 4, status: "Paused" },
+    { ...job, id: 5, closing: "2027-04-11" },
+    { ...job, id: 6, status: "Closed" },
+  ];
+  expect(parseOpenings({ jobs }, "2027-04-12").map((j) => j.id)).toEqual([1]);
+  expect(() => parseOpenings({ jobs, candidates: [] })).toThrow();
+  expect(() => parseOpenings({ jobs: [{ ...job, staff: [] }] })).toThrow();
+});

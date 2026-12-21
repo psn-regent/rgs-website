@@ -1,0 +1,17 @@
+node_modules/
+.next/
+tmp/
+test-results/
+playwright-report/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.vercel/
+*.sqlite*
+*.db*
+*.pem
+*.key
+*.pfx
+*.pdf

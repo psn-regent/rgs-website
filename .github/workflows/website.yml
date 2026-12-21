@@ -1,0 +1,79 @@
+name: Website CI and production
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    name: Check and test website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm test
+
+  deploy:
+    name: Release current main to Vercel
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'psn-regent/rgs-website'
+    concurrency:
+      group: rgs-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ steps.publish.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --global vercel@69.6.0
+      - name: Deploy the tested revision
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
+          PRODUCTION_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
+        run: |
+          set -euo pipefail
+          : "${VERCEL_ORG_ID:?Missing team ID}"
+          : "${VERCEL_PROJECT_ID:?Missing project ID}"
+          : "${VERCEL_TEAM_SLUG:?Missing team slug}"
+          : "${VERCEL_TOKEN:?Create the project-scoped VERCEL_TOKEN repository secret and rerun this job}"
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this revision." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          url="$(vercel deploy --prod --yes --scope "$VERCEL_TEAM_SLUG" --token "$VERCEL_TOKEN" --build-env RGS_REVISION="$GITHUB_SHA" --meta githubCommitSha="$GITHUB_SHA")"
+          [[ "$url" =~ ^https://[a-z0-9-]+\.vercel\.app$ ]]
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Released $GITHUB_SHA to $url" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$PRODUCTION_URL" ]]; then
+            node scripts/check-production.mjs "$PRODUCTION_URL" "$GITHUB_SHA"
+          fi

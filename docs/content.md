@@ -1,0 +1,28 @@
+# Editing content and search results
+
+For a change request, give the page URL, content type and replacement copy. For example, “On /services/admissions-support, replace the H1 with ‘Admissions processing for UK colleges’. Keep the search title unchanged.”
+
+| Page | File | Fields |
+| --- | --- | --- |
+| Homepage | src/content/site.ts | home.title and home.description for search, slides[0].h1 for the opening heading, label for the short line above, description for body text, action and href for the button |
+| Homepage service bands | src/content/services.ts | name for the H3 and navigation, summary for one short paragraph |
+| Service directory | src/content/services.ts | name for the H2, overview for the fuller description, scope for the capability list |
+| Service detail | src/content/services.ts | slug, title, description, h1, intro, example, scope, handover, faq and related |
+| Other public pages | src/content/site.ts and src/app/<page>/page.tsx | pages contains title, h1 and description. Longer sections and their H2s are in the route file. |
+| Starter articles | src/content/articles.ts | title, category, description, image, body |
+| Additional articles and vacancies | /studio | Approved staff accounts can save drafts, publish, edit and withdraw posts. |
+| Address, domain and phone | src/content/site.ts | site object |
+| Search and sharing | src/lib/seo.tsx and src/app/layout.tsx | metadata, canonical URLs, Open Graph, social cards and structured data |
+| Navigation to new URLs | next.config.ts | redirects for previous main landing pages |
+
+The detail pages use the first part of each example as an H2. The scope pairs are H3s and supporting paragraphs. Service descriptions for search are independent of the words shown in the hero. Keep URLs stable. If a slug changes, add an old-to-new redirect, update related links and test the sitemap.
+
+The current /sitemap.xml includes public routes and published articles. Staff screens and unpublished items stay out. Keep the first homepage slide as the primary search landing message. Public job summaries are listed together on /careers. JobPosting structured data is deliberately omitted while there are no individual vacancy URLs.
+
+## Before switching the domain
+
+1. Confirm the address, telephone, email and enquiry routing against company records. The first draft uses the [current contact page](https://www.rgsin.com/contact/contact-us).
+2. Have service leads check the scope, terminology and UK-facing examples. Treat the stories as illustrations. Add named work only when publication rights are clear.
+3. Compare the legacy URL inventory, including indexed blog and career detail pages, with the new sitemap. Map priority links to relevant destinations and decide which old posts should be kept.
+4. Verify the final host, redirects, social image previews and the privacy disclosures for the actual deployment. If adding analytics or a contact backend, revisit privacy information and access controls.
+5. Confirm the accessibility assessment and perform a final review with actual editors and readers.

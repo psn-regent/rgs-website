@@ -1,0 +1,2 @@
+# Serve this project through Next.js only. Never expose the source tree via Apache.
+Require all denied

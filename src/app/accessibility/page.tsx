@@ -1,0 +1,52 @@
+import { Options } from "@/components/experience";
+import { PageHead } from "@/components/ui";
+import { meta } from "@/lib/seo";
+import { pages, site } from "@/content/site";
+export const metadata = meta("/accessibility", pages.accessibility);
+export default function Accessibility() {
+  return (
+    <>
+      <PageHead
+        path="/accessibility"
+        label="Accessibility"
+        {...pages.accessibility}
+      />
+      <div className="wrap section communication">
+        <section className="article">
+          <h2>Our accessibility goal</h2>
+          <p>
+            We are working towards the Web Content Accessibility Guidelines
+            (WCAG) 2.2 at Level AAA. A full assessment is still pending.
+          </p>
+          <h2>Using this site</h2>
+          <p>
+            Press Tab to reach the skip link, menus and page controls. Use Enter
+            to follow a link and Escape to close a menu or reading preferences.
+            Homepage slides only change when you ask them to.
+          </p>
+          <p>
+            Use the reading preferences button in the header to change the
+            display on any page. Where your browser allows it, this site
+            remembers those choices on this device.
+          </p>
+          <h2>Let us know what got in the way</h2>
+          <p>
+            Email{" "}
+            <a
+              href={"mailto:" + site.email + "?subject=Website%20accessibility"}
+            >
+              {site.email}
+            </a>{" "}
+            or call <a href="tel:+914842982150">{site.phone}</a>. Please include
+            the page and what you were trying to do. You can also ask for
+            information in another format.
+          </p>
+        </section>
+        <section className="sheet">
+          <h2>Reading preferences</h2>
+          <Options />
+        </section>
+      </div>
+    </>
+  );
+}
