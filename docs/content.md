@@ -5,7 +5,7 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Page | File | Fields |
 | --- | --- | --- |
 | Homepage | src/content/site.ts | home.title and home.description for search, slides[0].h1 for the opening heading, label for the short line above, description for body text, action and href for the button |
-| Student journey, service finder and career examples | src/content/scenarios.ts | journey for the stages, situations for the finder recommendations, teams for role examples |
+| Client journey, service finder and career examples | src/content/scenarios.ts | journey for the stages, situations for the finder recommendations, teams for role examples |
 | Homepage sections | src/app/page.tsx and src/components/chapters.tsx | Questions, UK partnership steps and featured guides. The first three articles in articles.ts are featured. |
 | Service page layout and examples | src/content/services.ts and src/app/services/[slug] | layout selects the opening, scope and story treatments in chapters.tsx. The sample activities and their copy live in demos.tsx. The image field is independent of layout. |
 | About | src/app/about/page.tsx and src/app/about/disciplines.tsx | Company sections and interactive team profiles. Each profile links to two service slugs. |

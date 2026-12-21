@@ -8,7 +8,7 @@ Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the s
 
 GitHub Actions uses a project-specific `VERCEL_TOKEN` secret and the repository variables `VERCEL_ORG_ID`, `VERCEL_TEAM_SLUG`, `VERCEL_PROJECT_ID` and `VERCEL_PRODUCTION_URL`. Keep the token private. Rotate it in Vercel and update the Actions secret before it expires. Git-based automatic deployments in Vercel are disabled to keep the release behind the GitHub checks. The production job sends the tested source revision to Vercel for a clean build and verifies public pages against the revision header.
 
-The Vercel build serves the public site, including the articles in source control and any configured public vacancy feed. The local SQLite staff editor and its login link are disabled on Vercel. Publishing staff-managed content there will require persistent shared storage. Never upload a local database. The intended canonical domain remains www.rgsin.com. Attach it separately when ready.
+On Vercel, staff sign-in and publishing are enabled only when the server has a dedicated `RGS_DATABASE_URL`. Built-in articles and the optional EmpSure feed also work without this database. Follow the [production publishing guide](docs/publishing.md) to initialise storage before deploying. Never upload a local database. The intended canonical domain remains www.rgsin.com. Attach it separately when ready.
 
 ## Local preview
 
@@ -30,11 +30,11 @@ npm.cmd test
 npm.cmd start
 ```
 
-The browser tests expect Chrome, a production build and a free loopback port 3240. They use a disposable database under the ignored tmp directory, isolated from the real editor. They check page metadata, navigation, WCAG rules, responsive behaviour, reading preferences, job feed filtering and role-specific publishing.
+The default browser tests expect Chrome, a production build and a free loopback port 3240. They use a disposable database under the ignored tmp directory, isolated from the real editor. They check page metadata, navigation, WCAG rules, responsive behaviour, reading preferences, job feed filtering and role-specific publishing. CI repeats the staff workflow against a disposable PostgreSQL 16 service. The test runner ignores the production connection. The only supported `RGS_TEST_DATABASE_URL` points to a disposable loopback database named `rgs_qa`.
 
 ## Publishing
 
-Staff sign in to [/studio](http://127.0.0.1:3210/studio). No built-in account, shared password or public registration is provided. A site administrator creates accounts from a private terminal on the server. Substitute the real work address before using these examples.
+On production use the Staff login link in the footer. Locally staff sign in to [/studio](http://127.0.0.1:3210/studio). No built-in account, shared password or public registration is provided. A site administrator creates accounts from a private terminal on the server. Substitute the real work address before using these examples.
 
 ```powershell
 npm.cmd run staff -- create writer@example.org marketing
@@ -60,4 +60,4 @@ For production run the server behind HTTPS on the official domain. Use a reverse
 - [Accessibility review guide](docs/accessibility.md)
 - [Original artwork and prompts](docs/artwork.md)
 
-The initial content is in source control. Publishing creates additional entries in private storage. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Pull the latest main branch in the other folder after pushing changes.
+The initial content is in source control. Publishing creates additional entries in private storage. Staff articles appear on Insights, their own URLs and the sitemap. The homepage features a curated selection from source control. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Pull the latest main branch in the other folder after pushing changes.

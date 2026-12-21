@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ArrowUp, ChevronRight } from "lucide-react";
 import { Schema } from "@/lib/seo";
-import { isVercel } from "@/lib/hosting";
+import { studioEnabled } from "@/lib/hosting";
 import { site } from "@/content/site";
 import { menuServices } from "@/content/services";
 
@@ -220,7 +220,7 @@ export function Footer() {
           </small>
           <Link href="/privacy">Privacy</Link>
           <Link href="/accessibility">Accessibility</Link>
-          {!isVercel && <Link href="/studio">Staff login</Link>}
+          {studioEnabled && <Link href="/studio">Staff login</Link>}
           <a href="#top" aria-label="Back to top" className="circle">
             <ArrowUp size={18} />
           </a>

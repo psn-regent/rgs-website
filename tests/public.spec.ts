@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { services } from "../src/content/services";
 import { pages, site } from "../src/content/site";
 import { articles } from "../src/content/articles";
-import { parseOpenings } from "../src/lib/vacancies";
+import { parseOpenings, readEmpSure } from "../src/lib/vacancies";
 const paths = [
   "/",
   ...Object.keys(pages).map((k) => "/" + k),
@@ -168,6 +168,7 @@ test("EmpSure accepts only approved and unfilled current roles, rejects private 
     { ...job, id: 6, status: "Closed" },
   ];
   expect(parseOpenings({ jobs }, "2027-04-12").map((j) => j.id)).toEqual([1]);
+  expect(() => parseOpenings({ jobs: [job, job] })).toThrow();
   expect(() => parseOpenings({ jobs, candidates: [] })).toThrow();
   expect(() => parseOpenings({ jobs: [{ ...job, staff: [] }] })).toThrow();
 });
@@ -238,5 +239,57 @@ test("Service visitors reach industry-neutral pages from old URLs", async ({
     expect(await page.locator("main").textContent(), service.name).not.toMatch(
       /\b(student|college|campus|university|admissions|teaching|tuition|classroom|enrolment|tutor)s?\b/i,
     );
+  }
+});
+
+test("EmpSure requests a fresh snapshot and removes a role as soon as the portal closes it", async () => {
+  const url = "https://portal.example/api/public/rgs-vacancies";
+  const job = {
+    id: 12,
+    title: "Writer",
+    location: "Remote",
+    description: "Public description",
+    closing: null,
+    places: 1,
+    filled: 0,
+    status: "Open",
+    published: true,
+  };
+  const request: typeof fetch = async (_url, init) => {
+    expect(init?.cache).toBe("no-store");
+    expect(init?.redirect).toBe("error");
+    expect(new Headers(init?.headers).get("authorization")).toBe(
+      "Bearer example",
+    );
+    return Response.json({ jobs: [job] });
+  };
+  const read = () => readEmpSure(url, "example", request);
+  expect(await read()).toEqual([
+    {
+      id: 12,
+      title: job.title,
+      location: job.location,
+      description: job.description,
+      closing: null,
+    },
+  ]);
+  job.status = "Closed";
+  expect(await read()).toEqual([]);
+  job.status = "Open";
+  job.published = false;
+  expect(await read()).toEqual([]);
+  const failed: typeof fetch = async () => new Response(null, { status: 503 });
+  expect(await readEmpSure(url, undefined, failed)).toBeNull();
+  expect(
+    await readEmpSure(url, "example", async () =>
+      Response.json({ jobs: [{ ...job, privateNotes: "Internal only" }] }),
+    ),
+  ).toBeNull();
+  for (const endpoint of [
+    "http://portal.example",
+    "https://user:password@portal.example",
+    url + "?token=no",
+  ]) {
+    expect(await readEmpSure(endpoint, "example", request)).toBeNull();
   }
 });

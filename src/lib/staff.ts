@@ -8,11 +8,11 @@ type Member = { email: string; role: "editor" | "marketing" | "hr" };
 export async function current() {
   const token = (await cookies()).get(cookieName)?.value;
   if (!token) return;
-  return database()
-    ?.prepare(
-      "SELECT staff.role,staff.email FROM sessions JOIN staff USING(email) WHERE token=? AND expires>?",
-    )
-    .get(digest(token), Date.now()) as Member | undefined;
+  return database()?.get<Member>(
+    "SELECT staff.role,staff.email FROM sessions JOIN staff USING(email) WHERE token=? AND expires>?",
+    digest(token),
+    Date.now(),
+  );
 }
 export function permits(member: Member, kind: "article" | "job") {
   if (kind === "job" && process.env.EMPSURE_PUBLIC_JOBS_URL) return false;

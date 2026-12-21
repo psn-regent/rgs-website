@@ -1,17 +1,16 @@
-# Vacancy publishing
+# Publishing vacancies from EmpSure
 
-The website works independently in local publishing mode. It can switch to a server-side feed when a dedicated endpoint has been implemented and approved in EmpSure. It never needs employee login credentials or access to the recruitment workspace.
+The RGS website reads a fresh list each time the server renders Careers. The portal owns the approval decision. No sync worker, job import or shared user database is required.
 
-## Portal change required before switching
+## Portal implementation and rollout
 
-Use a separate read-only route with explicit approval per vacancy. Keep the internal hiring endpoint private. Its result contains candidate, interview and employee information. Do not pass it to this application.
+The expected endpoint is `GET /api/public/rgs-vacancies` on the deployed EmpSure API. Confirm this endpoint is available before enabling the feed. Keep the authenticated recruitment workspace private. It includes applicant, interviewer and employee information.
 
-1. Give HR a website publication switch, off by default. Store an approved public job description, location and contact or application instructions separately from internal notes.
-2. Return only openings approved for publication, with status Open, a future or current closing day or no closing date, and remaining places. Derive filled from completed hires. Exclude withdrawn postings immediately.
-3. Use HTTPS and a narrowly scoped server credential where needed. Confirm that an unauthorised or misconfigured caller cannot retrieve internal recruitment data.
-4. Test with synthetic jobs in staging. Compare jobs in both systems at publication, pause, expiry, final hire and closure.
+1. Give users who can already manage openings a **Publish on RGS website** checkbox. Leave it off for all existing and new openings. Require a location and separate public description with application instructions when checked. Never prefill it from internal notes.
+2. Return only approved open roles with remaining places. Count completed hires on the server. Omit expired roles after their closing day in India, and omit closed, paused, filled or withdrawn roles immediately. Turn approval off on closure, pause or final hire. Require fresh approval to reopen.
+3. Require a dedicated random bearer credential of at least 32 characters in the API's `RGS_JOBS_FEED_TOKEN` and return `401` if unset or invalid. Use TLS and `Cache-Control: private, no-store`. Return at most 200 unique jobs with the exact fields below. Use an ISO calendar date or `null` for no closing date. No internal notes or candidate records belong in this feed.
 
-The expected JSON is shown below. This example is test data.
+This example is synthetic.
 
 ```json
 {
@@ -31,10 +30,10 @@ The expected JSON is shown below. This example is test data.
 }
 ```
 
-## Configuration
+## Website configuration
 
-Set the server environment variable `EMPSURE_PUBLIC_JOBS_URL` to the HTTPS endpoint. If it needs a bearer token, set `EMPSURE_FEED_TOKEN` on the server only. Restart Next.js. No secrets belong in public environment variables or the repository.
+Test in isolation before switching production. Set `EMPSURE_PUBLIC_JOBS_URL` to the exact HTTPS URL with no redirects, query strings, fragments or embedded credentials. Set the server-only `EMPSURE_FEED_TOKEN` to the matching value through the secret manager. Run `npm run jobs:check` with these process variables to validate the response. This reports only the count of eligible roles. Verify one synthetic listing through publication, withdrawal, expiry, pause, closure and final hire. Remove test data before enabling the live endpoint.
 
-[src/lib/vacancies.ts](../src/lib/vacancies.ts) checks the response shape, publication flag, date in Asia/Kolkata, status and remaining places. It rejects unexpected fields and redirects. Each server render requests current data. A failed response shows a contact option and never reintroduces stored jobs from the other mode.
+Review and withdraw any old site-managed vacancies before switching. Set the two website variables in Vercel production and redeploy. With the URL configured, site-managed vacancies and job editing are hidden for every role, including editors. Blogs remain independent. The [reader](../src/lib/vacancies.ts) checks the fields again and returns only title, location, public description, closing date and ID to Careers. Visitors see changes on their next page request. If the feed fails, Careers offers a contact option and does not republish old vacancies.
 
-Configuring the feed disables local vacancy publishing and hides local vacancies. Article publishing continues independently. Before rolling back, review any previously published local records. Unset the URL and token and restart the server to resume local mode.
+A rollback to website-managed vacancies requires removing both variables and redeploying. Review the old listings first, as any published ones that have not expired would become visible again.

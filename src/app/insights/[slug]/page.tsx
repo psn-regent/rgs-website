@@ -10,7 +10,7 @@ import { Crumbs, Art, Enquire } from "@/components/ui";
 import { meta, provider, Schema } from "@/lib/seo";
 async function read(params: Promise<{ slug: string }>) {
   await connection();
-  return publicArticle((await params).slug) ?? notFound();
+  return (await publicArticle((await params).slug)) ?? notFound();
 }
 export async function generateMetadata({
   params,

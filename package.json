@@ -12,6 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test",
     "staff": "node scripts/staff.mjs",
+    "jobs:check": "node scripts/check-jobs.mjs",
     "format": "prettier --write src tests"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "gsap": "^3.15.1",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.0.0"
@@ -30,6 +32,7 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.35",

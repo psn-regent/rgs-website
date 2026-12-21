@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
-  serverExternalPackages: ["node:sqlite"],
+  serverExternalPackages: ["node:sqlite", "pg"],
   async redirects() {
     return Object.entries({
       "/discover/about-us": "/about",

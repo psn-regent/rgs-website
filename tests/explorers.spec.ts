@@ -9,9 +9,21 @@ test("Sticky navigation, customer journey, service finder and local times", asyn
   await page.goto("/");
   const header = page.locator(".header-in");
   const initial = (await header.boundingBox())!;
-  await page.getByRole("button", { name: "Change", exact: true }).click();
-  await expect(page.locator(".scene-text")).toContainText("change the address");
-  await expect(page.locator(".message")).toContainText("billing details");
+  const journey = page.locator("#journey");
+  for (const [stage, text, message] of [
+    ["The brief", "first call", "paying for search ads"],
+    ["Trace", "old inbox", "no record"],
+    ["Fix", "assigning each request", "reply deadline"],
+    ["Review", "colleague receives it", "who will follow up"],
+  ]) {
+    await journey.getByRole("button", { name: stage, exact: true }).click();
+    await expect(journey.locator('[aria-pressed="true"]')).toHaveText(stage);
+    await expect(journey.locator(".scene-text")).toContainText(text);
+    await expect(journey.locator(".message")).toContainText(message);
+  }
+  await expect(
+    journey.getByRole("link", { name: "Tell us about your challenge" }),
+  ).toHaveAttribute("href", "/contact");
   await expect(page.locator("header")).toHaveAttribute("data-compact", "true");
   expect((await header.boundingBox())!.y).toBe(0);
   expect((await header.boundingBox())!.height).toBeLessThan(initial.height);

@@ -6,7 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ArrowDownRight,
-  Bell,
+  MessageSquareText,
   Compass,
 } from "lucide-react";
 import { menuServices } from "@/content/services";
@@ -33,17 +33,21 @@ export function Journey() {
       aria-labelledby="journey-heading"
     >
       <div data-reveal>
-        <p className="kicker">The customer journey</p>
+        <p className="kicker">Working with RGS</p>
         <h2 id="journey-heading">
-          One booking.
-          <br /> <em className="editorial">Four teams.</em>
+          Where do leads
+          <br /> <em className="editorial">go missing?</em>
         </h2>
         <p className="lead">
-          Imagine a customer booking an engineer’s visit. Choose a step to see
-          what the customer receives and how RGS supports the company behind the
-          booking.
+          In this example, a UK business asks RGS why some quote requests go
+          unanswered. Follow the investigation from the first call to the fix
+          and the follow-up.
         </p>
-        <div className="switches" role="group" aria-label="Stage of booking">
+        <div
+          className="switches"
+          role="group"
+          aria-label="Stages of the client project"
+        >
           {journey.map(({ stage }, i) => (
             <button
               key={stage}
@@ -58,7 +62,13 @@ export function Journey() {
           <div className="scene-text" key={current.stage}>
             <h3>{current.title}</h3>
             <p>{current.behind}</p>
-            <ServiceLink slug={current.service} />
+            {!current.service ? (
+              <Link href="/contact" className="text-link">
+                Tell us about your challenge <ArrowUpRight size={18} />
+              </Link>
+            ) : (
+              <ServiceLink slug={current.service} />
+            )}
           </div>
         </div>
       </div>
@@ -71,12 +81,15 @@ export function Journey() {
           unoptimized
           className="photo"
         />
-        <div className="message" key={index}>
+        <div className="message" aria-live="polite" aria-atomic="true">
           <div>
-            <Bell size={17} />
-            Customer message<span>{number(index)} / 04</span>
+            <MessageSquareText size={17} aria-hidden="true" />
+            {current.label}
+            <span>
+              {number(index)} / {String(journey.length).padStart(2, "0")}
+            </span>
           </div>
-          <p>{current.note}</p>
+          <p key={index}>{current.note}</p>
         </div>
       </div>
     </section>

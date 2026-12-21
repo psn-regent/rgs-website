@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isVercel } from "@/lib/hosting";
+import { studioEnabled } from "@/lib/hosting";
+import { today } from "@/lib/vacancies";
 import { current, permits } from "@/lib/staff";
 import { database } from "@/lib/database.mts";
 import { services } from "@/content/services";
@@ -12,7 +13,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 export default async function Studio({ searchParams }: PageProps<"/studio">) {
-  if (isVercel) notFound();
+  if (!studioEnabled) notFound();
   const query = await searchParams;
   const member = await current();
   if (!member)
@@ -63,17 +64,22 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
   );
   const kind = allowed.find((k) => query.new === k);
   const selected =
-    query.edit && typeof query.edit === "string"
-      ? (db.prepare("SELECT * FROM entries WHERE id=?").get(query.edit) as
-          Entry | undefined)
+    typeof query.edit === "string" &&
+    /^[1-9]\d{0,9}$/.test(query.edit) &&
+    Number(query.edit) <= 2147483647
+      ? await db.get<Entry>(
+          "SELECT * FROM entries WHERE id=?",
+          Number(query.edit),
+        )
       : undefined;
   const list = (
-    db
-      .prepare(
-        "SELECT id,kind,title,published FROM entries ORDER BY modified DESC,id DESC",
-      )
-      .all() as Entry[]
+    await db.all<
+      Pick<Entry, "id" | "kind" | "title" | "published" | "closing">
+    >(
+      "SELECT id,kind,title,published,closing FROM entries ORDER BY modified DESC,id DESC",
+    )
   ).filter((e) => allowed.includes(e.kind));
+  const day = today();
   return (
     <div className="wrap section prose-page">
       <div className="flex justify-between items-center flex-wrap gap-3">
@@ -122,7 +128,11 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
               {row.title}
               <span>
                 {row.kind === "job" ? "Vacancy" : "Article"} ·{" "}
-                {row.published ? "Published" : "Draft"}
+                {!row.published
+                  ? "Draft"
+                  : row.kind === "job" && row.closing < day
+                    ? "Closed"
+                    : "Published"}
               </span>
             </Link>
           ))}

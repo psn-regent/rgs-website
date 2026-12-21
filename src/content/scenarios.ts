@@ -1,35 +1,38 @@
 export const journey = [
   {
-    stage: "Discover",
-    title: "Is this available near me?",
-    note: "We cover your postcode. Choose a time for a visit.",
+    stage: "The brief",
+    label: "The client asks",
+    title: "Start with a missed enquiry",
+    note: "We’re paying for search ads. Why are people calling to chase a reply?",
     behind:
-      "A search advert promises a local service. Our campaign team checks that the landing page names the same area and takes people straight to the availability check.",
+      "On our first call, we ask the sales team to walk us through one missed quote request. We agree on a simple goal. Every request should reach someone who can reply.",
+    service: "customer-support",
+  },
+  {
+    stage: "Trace",
+    label: "What we find",
+    title: "Follow a test request",
+    note: "The customer sees a confirmation, but the sales team has no record of the request.",
+    behind:
+      "We follow the advert to the quote form and submit a test enquiry. The form sends it to an old inbox. The advertising report counts a lead, but nobody in sales gets an alert.",
     service: "digital-marketing",
   },
   {
-    stage: "Book",
-    title: "Did the booking go through?",
-    note: "Your visit is booked for Tuesday, 10 to 11 am.",
+    stage: "Fix",
+    label: "What changes",
+    title: "Give each request an owner",
+    note: "A new request now goes straight to the sales queue with a name and a reply deadline.",
     behind:
-      "A visitor chooses a slot on a phone. We carry the location into the booking form, check the time is still free and show a confirmation the customer can keep.",
+      "We connect the form to the client’s sales system. Together we set a rule for assigning each request and agree who picks it up if the usual contact is away.",
     service: "web-development",
   },
   {
-    stage: "Change",
-    title: "Can I change the address?",
-    note: "We’ve updated the visit address. Your billing details are unchanged.",
+    stage: "Review",
+    label: "The outcome",
+    title: "Check that the customer gets a reply",
+    note: "The team can see which requests still need a reply and who will follow up.",
     behind:
-      "The customer wants the engineer to visit a different address this time. We check which fields belong to the booking and which belong to the account, then confirm the change reaches the schedule.",
-    service: "data-management",
-  },
-  {
-    stage: "Follow up",
-    title: "When will the engineer arrive?",
-    note: "Your engineer is on the way. We’ll call if the time changes.",
-    behind:
-      "The colleague answering the call can see the revised address and the agreed time. They check the latest update with dispatch and take responsibility for the next call.",
-    service: "customer-support",
+      "We try the same enquiry again with the usual contact away. A colleague receives it instead. At the first review, we compare submissions with replies and show the client how to spot a missed request.",
   },
 ];
 

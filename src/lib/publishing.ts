@@ -7,14 +7,25 @@ export type Entry = Article & {
   closing: string;
   revision: number;
 };
-export function publishedArticles(): Article[] {
-  const saved = database()
-    ?.prepare(
+export async function publishedArticles(): Promise<Article[]> {
+  const saved = await database()
+    ?.all<Article>(
       "SELECT slug,title,category,description,body,image FROM entries WHERE kind='article' AND published=1 ORDER BY modified DESC,id DESC",
     )
-    .all() as Article[] | undefined;
+    .catch(() => {
+      console.error(
+        "Unable to load staff articles. Serving the built-in guides.",
+      );
+      return [];
+    });
   return [...(saved ?? []), ...articles];
 }
-export function publicArticle(slug: string) {
-  return publishedArticles().find((a) => a.slug === slug);
+export async function publicArticle(slug: string) {
+  return (
+    articles.find((article) => article.slug === slug) ??
+    database()?.get<Article>(
+      "SELECT slug,title,category,description,body,image FROM entries WHERE kind='article' AND published=1 AND slug=?",
+      slug,
+    )
+  );
 }

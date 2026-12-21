@@ -12,7 +12,12 @@ const opening = z.strictObject({
   places: z.number().int().positive(),
   filled: z.number().int().nonnegative(),
 });
-const feed = z.strictObject({ jobs: z.array(opening).max(200) });
+const feed = z.strictObject({
+  jobs: z
+    .array(opening)
+    .max(200)
+    .refine((jobs) => new Set(jobs.map((j) => j.id)).size === jobs.length),
+});
 export type Vacancy = {
   id: number;
   title: string;
@@ -45,28 +50,52 @@ export function parseOpenings(input: unknown, date = today()): Vacancy[] {
 }
 export async function vacancies(): Promise<Vacancy[] | null> {
   const url = process.env.EMPSURE_PUBLIC_JOBS_URL;
-  if (!url)
-    return (database()
-      ?.prepare(
-        "SELECT id,title,category AS location,body AS description,closing FROM entries WHERE kind='job' AND published=1 AND closing>=? ORDER BY closing",
-      )
-      .all(today()) ?? []) as Vacancy[];
+  if (!url) {
+    try {
+      return (
+        (await database()?.all<Vacancy>(
+          "SELECT id,title,category AS location,body AS description,closing FROM entries WHERE kind='job' AND published=1 AND closing>=? ORDER BY closing",
+          today(),
+        )) ?? []
+      );
+    } catch {
+      console.error("Unable to load published vacancies.");
+      return null;
+    }
+  }
+  return readEmpSure(url, process.env.EMPSURE_FEED_TOKEN);
+}
+
+// Server-side snapshot. A failed feed must never revive withdrawn website jobs.
+export async function readEmpSure(
+  url: string,
+  token?: string,
+  request: typeof fetch = fetch,
+): Promise<Vacancy[] | null> {
   try {
     const endpoint = new URL(url);
     if (
       endpoint.protocol !== "https:" ||
       endpoint.username ||
-      endpoint.password
+      endpoint.password ||
+      endpoint.search ||
+      endpoint.hash
     )
       return null;
-    const token = process.env.EMPSURE_FEED_TOKEN;
-    const response = await fetch(endpoint, {
+    const response = await request(endpoint, {
       redirect: "error",
       cache: "no-store",
       signal: AbortSignal.timeout(4000),
       headers: token ? { Authorization: "Bearer " + token } : {},
     });
-    if (!response.ok) return null;
+    if (
+      !response.ok ||
+      !response.headers
+        .get("content-type")
+        ?.toLowerCase()
+        .startsWith("application/json")
+    )
+      return null;
     return parseOpenings(await response.json());
   } catch {
     return null;

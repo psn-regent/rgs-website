@@ -22,7 +22,7 @@ async function PublishedLibrary() {
   await connection();
   return (
     <Library
-      posts={publishedArticles().map(
+      posts={(await publishedArticles()).map(
         ({ slug, title, description, category, image }) => ({
           slug,
           title,

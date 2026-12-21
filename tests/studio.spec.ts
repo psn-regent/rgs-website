@@ -77,3 +77,26 @@ test("HR can publish and withdraw vacancies but cannot add articles", async ({
     "Example vacancy",
   );
 });
+
+test("Reset and removal invalidate active sessions", async ({ page }) => {
+  await login(page, "editor");
+  await expect(page.getByText("New article")).toBeVisible();
+  await expect(page.getByText("New vacancy")).toBeVisible();
+  const account = "editor@rgs.example";
+  const password = execFileSync(
+    process.execPath,
+    ["scripts/staff.mjs", "reset", account],
+    { encoding: "utf8" },
+  )
+    .trim()
+    .split(/\r?\n/)
+    .at(-1)!;
+  await page.goto("/studio");
+  await page.getByLabel("Work email").fill(account);
+  await page.getByLabel("Password").fill(password);
+  await page.getByText("Sign in", { exact: true }).click();
+  await expect(page.getByText("Sign out")).toBeVisible();
+  execFileSync(process.execPath, ["scripts/staff.mjs", "remove", account]);
+  await page.goto("/studio");
+  await expect(page.getByLabel("Work email")).toBeVisible();
+});

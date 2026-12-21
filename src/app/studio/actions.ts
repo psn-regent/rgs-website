@@ -16,9 +16,11 @@ export async function signIn(data: FormData) {
   const password = String(data.get("password"));
   const fail = "/studio?notice=login";
   if (!db || email.length > 254 || password.length > 256) redirect(fail);
-  const row = db
-    .prepare("SELECT salt,hash,retry FROM staff WHERE email=?")
-    .get(email);
+  const row = await db.get<{
+    salt: string;
+    hash: string;
+    retry: string | number;
+  }>("SELECT salt,hash,retry FROM staff WHERE email=?", email);
   if (row && Number(row.retry) > Date.now()) redirect(fail);
   const key = await keyFor(
     password,
@@ -26,21 +28,30 @@ export async function signIn(data: FormData) {
   );
   if (!row || !timingSafeEqual(key, Buffer.from(String(row.hash), "hex"))) {
     if (row)
-      db.prepare(
+      await db.run(
         "UPDATE staff SET failures=(failures+1)%5,retry=CASE WHEN failures>=4 THEN ? ELSE retry END WHERE email=?",
-      ).run(Date.now() + 300000, email);
+        Date.now() + 300000,
+        email,
+      );
     redirect(fail);
   }
   const token = randomBytes(32).toString("hex"),
     lifetime = 8 * 3600;
-  db.prepare("DELETE FROM sessions WHERE expires<=?").run(Date.now());
-  db.prepare("UPDATE staff SET failures=0,retry=0 WHERE email=?").run(email);
-  const created = db
-    .prepare(
-      "INSERT INTO sessions SELECT ?,email,? FROM staff WHERE email=? AND hash=?",
-    )
-    .run(digest(token), Date.now() + lifetime * 1000, email, row.hash);
-  if (!created.changes) redirect(fail);
+  await db.run("DELETE FROM sessions WHERE expires<=?", Date.now());
+  const created = await db.run(
+    "INSERT INTO sessions(token,email,expires) SELECT ?,email,? FROM staff WHERE email=? AND hash=? AND retry<=?",
+    digest(token),
+    Date.now() + lifetime * 1000,
+    email,
+    row.hash,
+    Date.now(),
+  );
+  if (!created) redirect(fail);
+  await db.run(
+    "UPDATE staff SET failures=0,retry=0 WHERE email=? AND hash=?",
+    email,
+    row.hash,
+  );
   (await cookies()).set(cookieName, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -54,17 +65,15 @@ export async function signOut() {
   const store = await cookies();
   const token = store.get(cookieName)?.value;
   if (token)
-    database()
-      ?.prepare("DELETE FROM sessions WHERE token=?")
-      .run(digest(token));
+    await database()?.run("DELETE FROM sessions WHERE token=?", digest(token));
   store.delete({ name: cookieName, path: "/studio" });
   redirect("/studio");
 }
 
 const schema = z.object({
   kind: z.enum(["article", "job"]),
-  id: z.coerce.number().int().nonnegative(),
-  revision: z.coerce.number().int().nonnegative(),
+  id: z.coerce.number().int().nonnegative().max(2147483647),
+  revision: z.coerce.number().int().nonnegative().max(2147483647),
   title: z.string().trim().min(1).max(120),
   category: z.string().trim().min(1).max(120),
   slug: z
@@ -110,7 +119,7 @@ export async function save(_prev: string, data: FormData) {
   if (
     !slug ||
     articles.some((a) => a.slug === slug) ||
-    db.prepare("SELECT id FROM entries WHERE slug=? AND id<>?").get(slug, id)
+    (await db.get("SELECT id FROM entries WHERE slug=? AND id<>?", slug, id))
   )
     return "Choose a different web address. This one is already in use.";
   if (
@@ -128,17 +137,25 @@ export async function save(_prev: string, data: FormData) {
     published,
   ];
   if (id) {
-    const changed = db
-      .prepare(
-        "UPDATE entries SET title=?,category=?,description=?,body=?,image=?,closing=?,published=?,revision=revision+1,modified=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND kind=? AND (kind='job' OR slug=?)",
-      )
-      .run(...fields, id, revision, kind, slug);
-    if (!changed.changes)
+    const changed = await db.run(
+      "UPDATE entries SET title=?,category=?,description=?,body=?,image=?,closing=?,published=?,revision=revision+1,modified=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND kind=? AND (kind='job' OR slug=?)",
+      ...fields,
+      id,
+      revision,
+      kind,
+      slug,
+    );
+    if (!changed)
       return "This version is out of date. Copy your text and reopen the latest entry.";
   } else {
-    db.prepare(
-      "INSERT INTO entries(title,category,description,body,image,closing,published,kind,slug) VALUES(?,?,?,?,?,?,?,?,?)",
-    ).run(...fields, kind, slug);
+    const added = await db.run(
+      "INSERT INTO entries(title,category,description,body,image,closing,published,kind,slug) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(slug) DO NOTHING",
+      ...fields,
+      kind,
+      slug,
+    );
+    if (!added)
+      return "Choose a different web address. This one is already in use.";
   }
   revalidatePath(kind === "job" ? "/careers" : "/insights");
   if (kind === "article") revalidatePath("/insights/" + slug);

@@ -1,7 +1,19 @@
 import { randomBytes } from "node:crypto";
-import { database, keyFor } from "../src/lib/database.mts";
+import { administer, keyFor } from "../src/lib/database.mts";
 const [command, input = "", role] = process.argv.slice(2);
 const email = input.trim().toLowerCase();
+if (command === "init") {
+  if (!process.env.RGS_DATABASE_URL)
+    throw Error(
+      "Set RGS_DATABASE_URL to the website database before cloud setup.",
+    );
+  await administer(async (db) => {
+    await db.get("SELECT id,revision FROM entries LIMIT 1");
+    await db.get("SELECT role FROM staff JOIN sessions USING(email) LIMIT 1");
+  });
+  console.log("Website PostgreSQL storage verified.");
+  process.exit(0);
+}
 if (
   !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
   email.length > 254 ||
@@ -13,34 +25,36 @@ if (
   );
   process.exit(1);
 }
-const db = database(true);
 const password = randomBytes(24).toString("base64url"),
   salt = randomBytes(16).toString("hex");
 const hash = (await keyFor(password, salt)).toString("hex");
-db.exec("BEGIN IMMEDIATE");
-const exists = Boolean(
-  db.prepare("SELECT 1 FROM staff WHERE email=?").get(email),
-);
-if (exists === (command === "create")) {
-  db.exec("ROLLBACK");
-  throw Error(exists ? "Account already exists." : "Unknown account.");
-}
-if (command === "remove")
-  db.prepare("DELETE FROM staff WHERE email=?").run(email);
-if (command === "create")
-  db.prepare("INSERT INTO staff(email,role,salt,hash) VALUES(?,?,?,?)").run(
-    email,
-    role,
-    salt,
-    hash,
+await administer(async (db) => {
+  const exists = Boolean(
+    await db.get("SELECT 1 FROM staff WHERE email=?", email),
   );
-if (command === "reset") {
-  db.prepare(
-    "UPDATE staff SET salt=?, hash=?,failures=0,retry=0 WHERE email=?",
-  ).run(salt, hash, email);
-  db.prepare("DELETE FROM sessions WHERE email=?").run(email);
-}
-db.exec("COMMIT");
+  if (exists === (command === "create")) {
+    throw Error(exists ? "Account already exists." : "Unknown account.");
+  }
+  if (command === "remove")
+    await db.run("DELETE FROM staff WHERE email=?", email);
+  if (command === "create")
+    await db.run(
+      "INSERT INTO staff(email,role,salt,hash) VALUES(?,?,?,?)",
+      email,
+      role,
+      salt,
+      hash,
+    );
+  if (command === "reset") {
+    await db.run(
+      "UPDATE staff SET salt=?,hash=?,failures=0,retry=0 WHERE email=?",
+      salt,
+      hash,
+      email,
+    );
+    await db.run("DELETE FROM sessions WHERE email=?", email);
+  }
+});
 if (command !== "remove")
   console.log(
     "Save this generated password in a password manager. It is displayed only once.\n" +

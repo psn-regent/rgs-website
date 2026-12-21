@@ -187,7 +187,7 @@
   min-height: 13em;
 }
 .scene-text,
-.message,
+.message p,
 .answer > div,
 details[open] p {
   animation: enter 0.45s both;
