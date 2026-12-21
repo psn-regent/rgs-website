@@ -1,0 +1,83 @@
+/* A single reflection travels across the rim. The text colour follows the
+   button's fill, including selected controls and the changing header theme. */
+@keyframes edge-gleam {
+  from {
+    background-position: -112px 50%;
+  }
+  to {
+    background-position: calc(100% + 112px) 50%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not(.still, .contrast) {
+    :where(button, .footer-up, .case-stops button > span, .scroll-link) {
+      position: relative;
+    }
+
+    /* Leave the existing fills, underlines and selection markers intact. */
+    :where(button, .pill, .footer-up):not(
+        :disabled,
+        .circle,
+        .footer-copy button,
+        .navlink,
+        .text-link,
+        .case-stops button,
+        .explore-grid button
+      ):hover::after,
+    .case-stops button:hover > span::after,
+    :where(
+        .text-link,
+        .navlink,
+        .scroll-link,
+        .explore-grid button
+      ):hover::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      mask:
+        linear-gradient(black 0 0) content-box exclude,
+        linear-gradient(black 0 0);
+      --glint: color-mix(in srgb, currentColor 62%, #0cdadb);
+      background: linear-gradient(
+          112deg,
+          transparent 10%,
+          var(--glint) 41%,
+          #fff 49% 53%,
+          var(--glint) 60%,
+          transparent 83%
+        )
+        no-repeat -112px 50% / 112px 100%;
+      animation: edge-gleam 0.6s cubic-bezier(0.28, 0.55, 0.53, 0.9) both;
+    }
+
+    /* Flat controls already have a single edge. Trace only that edge. */
+    :where(
+        .navlink,
+        .text-link,
+        .scroll-link,
+        .explore-grid button
+      ):hover::before,
+    :is(.options, .workbench [role="group"]) button:hover::after,
+    .team-grid button[aria-pressed="false"]:hover::after {
+      inset: auto 0 0;
+      height: 2px;
+      padding: 0;
+      mask: none;
+    }
+    .explore-grid button:hover::before,
+    .options button:hover::after {
+      inset: -1px 0 auto;
+    }
+    .text-link:hover::before {
+      bottom: 6px;
+    }
+    :is(.text-link, .navlink):hover::before {
+      --glint: #b9ffff;
+    }
+  }
+}

@@ -8,6 +8,7 @@
 @import "./currents.css";
 @import "./interactions.css";
 @import "./showcase.css";
+@import "./gleam.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;

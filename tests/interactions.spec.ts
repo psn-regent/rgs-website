@@ -91,6 +91,75 @@ test("About hero arrows move in the direction they point", async ({ page }) => {
   }
 });
 
+test("The pointer ring softens over controls and clears on scroll", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  const ring = page.locator(".pointer-light");
+  await expect(ring).toBeAttached();
+  await page.mouse.move(40, 220);
+  await expect(ring).toHaveCSS("opacity", "0.76");
+  await expect(ring).toHaveCSS("border-radius", "50%");
+  await expect(ring).toHaveCSS("pointer-events", "none");
+  await expect
+    .poll(() => ring.boundingBox())
+    .toEqual({
+      x: 23,
+      y: 203,
+      width: 34,
+      height: 34,
+    });
+  const link = page.getByRole("link", { name: "Get to know us" });
+  await link.hover();
+  await expect(ring).toHaveCSS("opacity", "0.32");
+  expect(await ring.boundingBox()).toMatchObject({ width: 34, height: 34 });
+  await page.mouse.wheel(0, 250);
+  await expect(ring).toHaveCSS("opacity", "0");
+});
+
+test("Text buttons reflect light once along their edge and respect motion settings", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const hero = page.locator(".hero .pill");
+  const header = page.locator(".header .pill");
+  const colours = new Set<string>();
+  for (const button of [header, hero]) {
+    await button.hover();
+    const rim = await button.evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      return {
+        name: style.animationName,
+        passes: style.animationIterationCount,
+        mask: style.maskComposite,
+        gradient: style.backgroundImage,
+      };
+    });
+    expect(rim.name).toBe("edge-gleam");
+    expect(rim.passes).toBe("1");
+    expect(rim.mask).toContain("exclude");
+    colours.add(rim.gradient);
+  }
+  expect(colours.size).toBe(2);
+
+  const link = page.locator(".hero .text-link");
+  await link.hover();
+  const [reflection, underline] = await link.evaluate((el) =>
+    ["::before", "::after"].map((part) => {
+      const style = getComputedStyle(el, part);
+      return [style.bottom, style.height];
+    }),
+  );
+  expect(reflection).toEqual(underline);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await hero.hover();
+  expect(
+    await hero.evaluate((el) => getComputedStyle(el, "::after").content),
+  ).toBe("none");
+});
+
 test("The mouse light and drifting dots respect keyboard use and motion preferences", async ({
   page,
 }) => {
@@ -105,10 +174,15 @@ test("The mouse light and drifting dots respect keyboard use and motion preferen
       e.scrollIntoView({ block: "center", behavior: "instant" }),
     );
   await expect(dust).toHaveCSS("animation-play-state", "running");
-  await page.locator(".worked-example summary").first().hover();
+  const summary = page.locator(".worked-example summary").first();
+  // Scrolling dismisses the ring, so finish scrolling before moving the mouse.
+  await summary.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await expect(summary).toBeInViewport({ ratio: 1 });
+  await summary.hover();
   await expect(orbit).toHaveAttribute("data-over", "");
   await expect(orbit).toHaveAttribute("data-visible", "");
-  await expect(orbit).toHaveCSS("pointer-events", "none");
   await page.keyboard.press("Tab");
   await expect(orbit).not.toHaveAttribute("data-visible", "");
   await page.emulateMedia({ reducedMotion: "reduce" });

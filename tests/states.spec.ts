@@ -47,6 +47,7 @@ test("Pointer movement respects the reader’s motion preference", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  await expect(page.locator(".pointer-light")).toBeAttached();
   await page.mouse.move(800, 400);
   await page.mouse.move(1200, 100, { steps: 8 });
   await expect

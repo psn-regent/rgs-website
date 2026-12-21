@@ -1,32 +1,23 @@
-/* A light companion to the native pointer. */
+/* Keep the ring centred and the same size as it fades over controls. */
 .pointer-light {
   position: fixed;
-  left: -12px;
-  top: -12px;
-  width: 24px;
-  height: 24px;
+  left: -17px;
+  top: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #249db070;
+  box-shadow: 0 0 32px 10px #50c2bb10;
   pointer-events: none;
   z-index: 1000;
   opacity: 0;
-  transition: opacity 0.32s;
+  transition: opacity 0.24s;
 }
 .pointer-light[data-visible] {
-  opacity: 0.52;
+  opacity: 0.76;
 }
-.pointer-light span {
-  position: absolute;
-  inset: 0;
-  border: 1px solid transparent;
-  border-inline-color: #208fa2;
-  border-radius: 50%;
-  rotate: -35deg;
-  transition:
-    scale 0.25s ease,
-    border-color 0.25s ease;
-}
-.pointer-light[data-over] span {
-  scale: 1.14;
-  border-block-color: #268e9a3d;
+.pointer-light[data-over] {
+  opacity: 0.32;
 }
 @media (forced-colors: active), (prefers-reduced-motion: reduce), print {
   .pointer-light {

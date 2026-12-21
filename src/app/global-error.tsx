@@ -1,4 +1,6 @@
 "use client";
+import "./gleam.css";
+
 export default function GlobalError({ retry }: { retry: () => void }) {
   return (
     <html lang="en-GB">

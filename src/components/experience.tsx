@@ -149,55 +149,57 @@ function PointerLight() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const ring = ref.current!;
-    const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
-    const x = gsap.quickTo(ring, "x", { duration: 0.15, ease: "power3.out" });
-    const y = gsap.quickTo(ring, "y", { duration: 0.15, ease: "power3.out" });
-    let timer = 0;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    const x = gsap.quickTo(ring, "x", { duration: 0.32, ease: "power3.out" });
+    const y = gsap.quickTo(ring, "y", { duration: 0.32, ease: "power3.out" });
+    let frame = 0;
     function hide() {
+      cancelAnimationFrame(frame);
       ring.removeAttribute("data-visible");
-      clearTimeout(timer);
+      ring.removeAttribute("data-over");
     }
-    function move(event: PointerEvent) {
-      const el = event.target;
+    function move({ target, pointerType, clientX, clientY }: PointerEvent) {
       if (
         !fine.matches ||
-        event.pointerType !== "mouse" ||
-        !(el instanceof Element) ||
-        el.closest("input,textarea,select,[contenteditable],dialog") ||
-        event.buttons
+        pointerType !== "mouse" ||
+        !(target instanceof Element)
       ) {
         hide();
         return;
       }
-      const first = !ring.hasAttribute("data-visible");
-      x(event.clientX, first ? event.clientX : undefined);
-      y(event.clientY, first ? event.clientY : undefined);
-      ring.toggleAttribute("data-over", !!el.closest("a,button,summary,label"));
-      ring.setAttribute("data-visible", "");
-      clearTimeout(timer);
-      timer = window.setTimeout(hide, 900);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!ring.hasAttribute("data-visible")) {
+          gsap.set(ring, { x: clientX, y: clientY });
+          ring.setAttribute("data-visible", "");
+        }
+        x(clientX);
+        y(clientY);
+        ring.toggleAttribute(
+          "data-over",
+          !!target.closest("a,button,summary,label,input,textarea,select"),
+        );
+      });
     }
-    document.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", hide);
-    document.addEventListener("pointerdown", hide);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+    fine.addEventListener("change", hide);
     document.addEventListener("keydown", hide);
     window.addEventListener("blur", hide);
     return () => {
       hide();
       x.tween.kill();
       y.tween.kill();
-      document.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", hide);
-      document.removeEventListener("pointerdown", hide);
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      window.removeEventListener("scroll", hide);
+      fine.removeEventListener("change", hide);
       document.removeEventListener("keydown", hide);
       window.removeEventListener("blur", hide);
     };
   }, []);
-  return (
-    <div ref={ref} className="pointer-light" aria-hidden="true">
-      <span />
-    </div>
-  );
+  return <div ref={ref} className="pointer-light" aria-hidden="true" />;
 }
 
 export function Options() {
