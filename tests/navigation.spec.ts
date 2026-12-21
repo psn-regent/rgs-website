@@ -154,6 +154,10 @@ for (const width of [1366, 390]) {
       await expect(page.locator("h1")).toHaveCount(1);
       await expectPageStart(page, "/studio");
     }
+    // Restoration can run after pageshow on a fast reload with cached scripts.
+    await expect
+      .poll(() => page.evaluate(() => history.scrollRestoration))
+      .toBe("manual");
     await page.evaluate(() =>
       window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
     );
@@ -174,5 +178,10 @@ for (const width of [1366, 390]) {
     await expect(
       page.getByText(/contact your RGS website administrator/),
     ).toBeVisible();
+    await page.locator("header a.logo").click();
+    await expectPageStart(page, "/");
+    await expect
+      .poll(() => page.evaluate(() => history.scrollRestoration))
+      .toBe("auto");
   });
 }

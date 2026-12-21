@@ -22,7 +22,9 @@ export function StudioLogin({ notice }: { notice?: string }) {
   const [visible, setVisible] = useState(false);
   const { reduce } = usePreferences();
   useLayoutEffect(() => {
-    // On reload the browser can restore the footer position after the first render.
+    // Chrome can restore the previous footer position even after pageshow.
+    // Set this on the login entry before the user reloads it.
+    history.scrollRestoration = "manual";
     function start() {
       if (
         window.location.hash ||
@@ -33,7 +35,10 @@ export function StudioLogin({ notice }: { notice?: string }) {
     }
     start();
     window.addEventListener("pageshow", start);
-    return () => window.removeEventListener("pageshow", start);
+    return () => {
+      window.removeEventListener("pageshow", start);
+      history.scrollRestoration = "auto";
+    };
   }, [notice]);
 
   function follow(event: PointerEvent<HTMLDivElement>) {
