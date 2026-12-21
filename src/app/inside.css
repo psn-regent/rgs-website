@@ -40,51 +40,6 @@
 .sheet > p:not(.kicker) {
   margin-top: 1rem;
 }
-.sheet label {
-  display: block;
-  margin-top: 1.3rem;
-  font-size: 1rem;
-  font-weight: 630;
-  letter-spacing: 0;
-}
-.sheet label + p,
-.sheet [role="status"] {
-  font-size: 0.94rem;
-}
-.sheet input,
-.sheet textarea,
-.sheet select {
-  display: block;
-  width: 100%;
-  background: white;
-  border: 1px solid #577189;
-  border-radius: 0.6rem;
-  margin-top: 0.45rem;
-  padding: 0.9rem 1rem;
-  font-size: 1rem;
-  font-weight: 460;
-  color: var(--ink);
-  min-height: 48px;
-}
-.sheet select {
-  appearance: auto;
-  padding-right: 0.5rem;
-}
-.entry {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 1.3rem 0;
-  font-weight: 620;
-  border-top: 1px solid var(--rule);
-}
-.entry span {
-  font-weight: 450;
-}
-.entry:hover {
-  text-decoration: underline;
-}
 .post-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

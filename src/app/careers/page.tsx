@@ -1,6 +1,5 @@
 import { Explorer } from "@/components/explorers";
 import { Questions } from "@/components/chapters";
-import { connection } from "next/server";
 import { Plus, ArrowUpRight } from "lucide-react";
 import { vacancies } from "@/lib/vacancies";
 import { PageHead } from "@/components/ui";
@@ -8,7 +7,6 @@ import { pages, site } from "@/content/site";
 import { meta } from "@/lib/seo";
 export const metadata = meta("/careers", pages.careers, "admissions");
 export default async function Careers() {
-  await connection();
   const jobs = await vacancies();
   return (
     <>

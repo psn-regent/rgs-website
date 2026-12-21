@@ -16,17 +16,6 @@ jobs:
     name: Check and test website
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_DB: rgs_qa
-          POSTGRES_PASSWORD: ci-only
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d rgs_qa"
-          --health-interval 5s --health-timeout 4s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,12 +29,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm test
-      - name: Test the publishing workflow with disposable PostgreSQL
-        env:
-          RGS_TEST_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/rgs_qa
-        run: |
-          RGS_DATABASE_URL="$RGS_TEST_DATABASE_URL" npm run staff -- init
-          npm test -- tests/studio.spec.ts
 
   deploy:
     name: Release current main to Vercel

@@ -1,8 +1,27 @@
 "use client";
+import { useSearchParams } from "next/navigation";
+import { pilots } from "@/content/pilots";
 import { useState } from "react";
 import { ArrowUpRight, Copy, Send, ChevronDown, Wand2 } from "lucide-react";
 import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
+export function Enquiry() {
+  const query = useSearchParams();
+  const service = menuServices.find((s) => s.name === query.get("service"));
+  const topic = query.get("product") === "EmpSure" ? "EmpSure" : service?.name;
+  const items = query.getAll("item");
+  const selected =
+    topic !== "EmpSure" && service
+      ? pilots[service.slug].priorities.filter((_, i) =>
+          items.includes(String(i)),
+        )
+      : [];
+  const initial = selected.length
+    ? "We’d like to discuss the following priorities with your team.\n\n" +
+      selected.map((item) => "• " + item).join("\n")
+    : "";
+  return <Draft key={topic + initial} topic={topic} initial={initial} />;
+}
 export function Draft({ topic, initial }: { topic?: string; initial: string }) {
   const [subject, setSubject] = useState(topic ?? "General enquiry");
   const [body, setBody] = useState(initial);

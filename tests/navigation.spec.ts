@@ -131,57 +131,21 @@ test("About us has one toggle for its label and chevron", async ({ page }) => {
   }
 });
 
-for (const width of [1366, 390]) {
-  test(`Studio login opens at the top after navigation, repeat visits and reload at ${width}px`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
-    await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto("/");
-    const login = page.locator('footer a[href="/studio"]');
-    for (let visit = 0; visit < 2; visit++) {
-      await page.evaluate(() =>
-        window.scrollTo({
-          top: document.body.scrollHeight,
-          behavior: "instant",
-        }),
-      );
-      await expect(page.locator("header")).toHaveAttribute(
-        "data-compact",
-        "true",
-      );
-      await Promise.all([page.waitForEvent("load"), login.click()]);
-      await expect(page.locator("h1")).toHaveCount(1);
-      await expectPageStart(page, "/studio");
-    }
-    // Restoration can run after pageshow on a fast reload with cached scripts.
-    await expect
-      .poll(() => page.evaluate(() => history.scrollRestoration))
-      .toBe("manual");
-    await page.evaluate(() =>
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
-    );
-    await expect(page.locator("header")).toHaveAttribute(
-      "data-compact",
-      "true",
-    );
-    await page.reload({ waitUntil: "networkidle" });
-    await expectPageStart(page, "/studio");
-    const secret = page.getByLabel("Password", { exact: true });
-    await secret.fill("sample only");
-    await page.getByRole("button", { name: "Show password" }).click();
-    await expect(secret).toHaveAttribute("type", "text");
-    await page.getByRole("button", { name: "Hide password" }).press("Enter");
-    await expect(secret).toHaveAttribute("type", "password");
-    await expect(secret).toHaveValue("sample only");
-    await page.getByText("Need help signing in?").click();
-    await expect(
-      page.getByText(/contact your RGS website administrator/),
-    ).toBeVisible();
-    await page.locator("header a.logo").click();
-    await expectPageStart(page, "/");
-    await expect
-      .poll(() => page.evaluate(() => history.scrollRestoration))
-      .toBe("auto");
-  });
-}
+test("Retired staff and editor links return 404 and the site has no sign-in entry", async ({
+  page,
+  request,
+}) => {
+  for (const path of [
+    "/studio",
+    "/studio?new=article",
+    "/studio?access=manage",
+    "/studio?edit=1",
+  ]) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(404);
+    expect(res.headers()["set-cookie"]).toBeUndefined();
+  }
+  await page.goto("/");
+  await expect(page.locator('a[href^="/studio"]')).toHaveCount(0);
+  await expect(page.getByText("Staff login", { exact: true })).toHaveCount(0);
+});

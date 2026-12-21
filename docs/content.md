@@ -17,14 +17,13 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Service detail | src/content/services.ts | slug, title, description, h1, intro, example, scope, handover, faq and related |
 | Other public pages | src/content/site.ts and src/app/<page>/page.tsx | pages contains title, h1 and description. Longer sections and their H2s are in the route file. |
 | Built-in guides | src/content/articles.ts | title, category, description, image, body |
-| Studio articles | /studio | Approved staff accounts can save drafts, publish, edit and withdraw posts. |
 | Address, domain and phone | src/content/site.ts | site object |
 | Search and sharing | src/lib/seo.tsx and src/app/layout.tsx | metadata, canonical URLs, Open Graph, social cards and structured data |
 | Navigation to new URLs | next.config.ts | redirects for previous main landing pages |
 
-The detail pages use the first part of each example as an H2. The scope pairs are H3s and supporting paragraphs. Service descriptions for search are independent of the words shown in the hero. Guide images with the story- prefix use a photo layout. For built-in guides, prefix a heading paragraph with ## and a space. In Studio use the H2 toolbar button. Both populate the contents automatically. Studio also supports separate search titles and meta descriptions, with the visible headline and summary as defaults. The article layout lives in src/components/story.tsx. Keep URLs stable. If a slug changes, add an old-to-new redirect, update related links and test the sitemap.
+The detail pages use the first part of each example as an H2. The scope pairs are H3s and supporting paragraphs. Service descriptions for search are independent of the words shown in the hero. Guide images with the story- prefix use a photo layout. In article source, prefix a heading paragraph with ## and a space to include it in the contents. The public guide layout lives in src/components/story.tsx. Keep URLs stable. If a slug changes, add an old-to-new redirect, update related links and test the sitemap.
 
-The current /sitemap.xml includes public routes and published articles. Staff screens and unpublished items stay out. Keep the first homepage slide as the primary search landing message. Public job summaries are listed together on /careers. JobPosting structured data is deliberately omitted while there are no individual vacancy URLs.
+The current /sitemap.xml includes public routes and built-in guides. Keep the first homepage slide as the primary search landing message. Public job summaries are listed together on /careers. JobPosting structured data is deliberately omitted while there are no individual vacancy URLs.
 
 ## Header colours
 

@@ -8,7 +8,7 @@ Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the s
 
 GitHub Actions uses a project-specific `VERCEL_TOKEN` secret and the repository variables `VERCEL_ORG_ID`, `VERCEL_TEAM_SLUG`, `VERCEL_PROJECT_ID` and `VERCEL_PRODUCTION_URL`. Keep the token private. Rotate it in Vercel and update the Actions secret before it expires. Git-based automatic deployments in Vercel are disabled to keep the release behind the GitHub checks. The production job sends the tested source revision to Vercel for a clean build and verifies public pages against the revision header.
 
-On Vercel, staff sign-in and publishing are enabled only when the server has a dedicated `RGS_DATABASE_URL`. Built-in articles and the optional EmpSure feed also work without this database. Follow the [production publishing guide](docs/publishing.md) to initialise storage before deploying. Never upload a local database. The intended canonical domain remains www.rgsin.com. Attach it separately when ready.
+The website has no staff sign-in, publishing service or database. Public pages are pre-rendered with the current configuration. EmpSure owns staff permissions and future publishing. Keep feeds disconnected until deployment and review. The intended canonical domain remains www.rgsin.com.
 
 ## Local preview
 
@@ -30,27 +30,13 @@ npm.cmd test
 npm.cmd start
 ```
 
-The default browser tests expect Chrome, a production build and a free loopback port 3240. They use a disposable database under the ignored tmp directory, isolated from the real editor. They check page metadata, navigation, WCAG rules, responsive behaviour, reading preferences, job feed filtering and role-specific publishing. CI repeats the staff workflow against a disposable PostgreSQL 16 service. The test runner ignores the production connection. The only supported `RGS_TEST_DATABASE_URL` points to a disposable loopback database named `rgs_qa`.
+The default browser tests expect Chrome, a production build and a free loopback port 3240. They cover search metadata, navigation, accessibility, responsive layouts, enquiry drafts and read-only job feed validation. CI also checks that the retired staff area returns 404.
 
-## Publishing
+## Public content
 
-On production use the Staff login link in the footer. Locally staff sign in to [/studio](http://127.0.0.1:3210/studio). No built-in account, shared password or public registration is provided. The super admin can create accounts and assign publishing permissions under **Manage users**. The CLI also supports private administration. Substitute the real work address before using these examples.
+Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The enquiry form uses the browser and the visitor’s mail app. The website does not send mail or receive applications.
 
-```powershell
-npm.cmd run staff -- create writer@example.org marketing
-npm.cmd run staff -- reset writer@example.org
-npm.cmd run staff -- remove recruiter@example.org
-```
-
-The marketing and editor roles can both manage articles. Create and reset display a generated password once. Save it privately and use an approved password manager to share it. Reset and removal invalidate existing sessions. Five successive failed attempts pause login to that account for five minutes. Sessions last eight hours.
-
-Choose **New article** to write an Insight, save a draft, preview it and publish. The [publishing guide](docs/publishing.md) explains the template, SEO fields and withdrawal process. Studio does not manage vacancies. Careers displays open roles only when the [EmpSure feed](docs/empsure.md) is configured.
-
-## Local editor storage and self-hosting
-
-To use the SQLite staff editor, run a single Node.js application with persistent local storage. It uses Node's built-in SQLite module, with a database created by the first staff account command. The default location is `.rgs-website/editor.sqlite` inside the current operating system user's home. Set `RGS_DATA_DIR` to an absolute private directory for both the application and the staff command when these run as different users. Set it in the process environment, since the standalone account command does not load Next.js environment files. Restrict access to this directory and back it up. Do not use an ephemeral serverless filesystem for this setup.
-
-For production run the server behind HTTPS on the official domain. Use a reverse proxy with request rate limits, especially on /studio. Confirm backups and restore, restricted account access, secure cookies and hosting log retention. Review published contact details, recruitment instructions, privacy disclosures and accessibility before switching domains. The contact page opens the visitor’s own email app or copies a draft. No email is sent by the website.
+Future integrations with EmpSure must expose only approved public content. Never put a portal credential in browser code. See the [handoff](docs/empsure.md).
 
 ## Editing and launch
 
@@ -59,4 +45,4 @@ For production run the server behind HTTPS on the official domain. Use a reverse
 - [Accessibility review guide](docs/accessibility.md)
 - [Original artwork and prompts](docs/artwork.md)
 
-The initial content is in source control. Publishing creates additional entries in private storage. Staff articles appear on Insights, their own URLs and the sitemap. The homepage features a curated selection from source control. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Pull the latest main branch in the other folder after pushing changes.
+The homepage features a curated selection from source control. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Pull the latest main branch in the other folder after pushing changes.

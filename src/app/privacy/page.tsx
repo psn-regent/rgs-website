@@ -17,15 +17,7 @@ export default function Privacy() {
         <p>
           The site has no advertising trackers. It saves reading preferences in
           your browser when you change them. You can reset them with the reading
-          controls or by clearing site data. Staff sign-in uses a separate
-          session cookie that expires after eight hours.
-        </p>
-        <h2>Staff publishing</h2>
-        <p>
-          We store staff work email addresses, roles, password hashes and
-          session records in the website database. Authorised staff can save
-          private drafts there. Only entries they publish appear on the public
-          site. The website does not collect candidate files or interview notes.
+          controls or by clearing site data.
         </p>
         <h2>Interactive features</h2>
         <p>

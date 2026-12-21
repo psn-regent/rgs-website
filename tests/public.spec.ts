@@ -18,27 +18,28 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).not.toContain("/studio");
   const titles = new Set<string>();
-  for (const path of [...paths, "/studio"]) {
+  for (const path of paths) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     const title = await page.title();
     expect(titles.has(title), title).toBeFalsy();
     titles.add(title);
-    if (path !== "/studio") {
-      expect(xml).toContain("<loc>" + site.origin + path + "</loc>");
-      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-      expect(
-        new URL(
-          (await page.locator('link[rel="canonical"]').getAttribute("href"))!,
-        ).href,
-      ).toBe(site.origin + path);
-      expect(
-        (await page.locator('meta[name="description"]').getAttribute("content"))
-          ?.length,
-      ).toBeGreaterThan(40);
-    } else expect(xml).not.toContain("/studio");
+
+    expect(xml).toContain("<loc>" + site.origin + path + "</loc>");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+    expect(
+      new URL(
+        (await page.locator('link[rel="canonical"]').getAttribute("href"))!,
+      ).href,
+    ).toBe(site.origin + path);
+    expect(
+      (await page.locator('meta[name="description"]').getAttribute("content"))
+        ?.length,
+    ).toBeGreaterThan(40);
+
     const broken = await page.evaluate(
       (paths) =>
         Array.from(document.links)
@@ -50,7 +51,7 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
                 (a.hash && !document.getElementById(a.hash.slice(1)))),
           )
           .map((a) => a.href),
-      [...paths, "/studio"],
+      paths,
     );
     expect.soft(broken, path).toEqual([]);
     const axe = await new AxeBuilder({ page })
@@ -80,7 +81,7 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
 
 test("320px reflow and text spacing", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  for (const path of [...paths, "/studio"]) {
+  for (const path of paths) {
     await page.goto(path);
     for (const zoom of [false, true]) {
       const issue = await page.evaluate((zoom) => {
