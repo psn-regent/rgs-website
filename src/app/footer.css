@@ -344,6 +344,33 @@ footer .logo {
 .footer-up:is(:hover, :focus-visible) svg {
   transform: translateY(-36px);
 }
+@media (min-width: 1171px) {
+  .footer-brand,
+  .footer-grid nav {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-brand {
+    gap: 1.6rem;
+  }
+  .footer-brand address {
+    margin-top: 0;
+    border-top: 1px solid #94bdd640;
+    padding-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .footer-grid nav ul {
+    display: grid;
+    flex: 1;
+  }
+  .footer-company li {
+    display: flex;
+    align-items: center;
+  }
+}
 @media (max-width: 1170px) {
   .footer-grid {
     grid-template-columns: minmax(0, 0.83fr) minmax(0, 2.7fr);

@@ -213,6 +213,7 @@
   color: var(--blue);
 }
 .compose {
+  container-type: inline-size;
   min-width: 0;
   isolation: isolate;
   position: relative;
@@ -263,6 +264,21 @@
   color: #d8eafa;
   margin-top: 0.7rem;
 }
+.compose fieldset,
+.compose label {
+  min-width: 0;
+}
+.compose-sender {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  column-gap: 1rem;
+}
+.compose input {
+  margin-top: 0.55rem;
+}
+.compose :is(input, select, textarea):focus {
+  border-color: var(--mint);
+}
 .compose label {
   display: block;
   font-size: 1rem;
@@ -285,7 +301,7 @@
   font-size: 1rem;
 }
 .compose textarea {
-  margin-top: 0.55rem;
+  margin-top: 0.3rem;
   resize: vertical;
 }
 .compose select {
@@ -312,29 +328,116 @@
   pointer-events: none;
   color: var(--mint);
 }
-.compose .pill {
+.compose .pill.light:not(:hover) {
   background: var(--mint);
 }
-.compose .text-link {
-  color: var(--mint);
+.compose-message {
+  margin-top: 1rem;
 }
-.compose .compose-tools {
+.compose-tools,
+.compose-actions {
   display: flex;
   align-items: center;
   gap: 0.4rem 1rem;
   flex-wrap: wrap;
+}
+.compose-tools {
+  justify-content: space-between;
+}
+.compose-tools label {
+  margin: 0;
+}
+.compose .text-link {
+  color: var(--mint);
+  font-size: 0.92rem;
   min-height: 44px;
 }
-.compose-tools span {
+.compose .text-link[aria-expanded="true"] svg {
+  transform: rotate(-12deg);
+}
+.compose-note {
+  padding-top: 0.6rem;
+  align-items: baseline;
+}
+.compose-note span {
   margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.compose-note,
+.compose-note p,
+#starters p,
+.compose-actions span {
   color: #d6e4f7;
+  font-size: 0.91rem;
+  margin-block: 0;
 }
-.compose-tools .text-link,
-.compose #message-note {
-  font-size: 0.9rem;
+#starters {
+  margin-bottom: 0.9rem;
 }
-.compose #message-note {
-  margin-top: 0.05rem;
+.starter-list {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.starter-list button {
+  border: 1px solid #7594ae;
+  background: #144255;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: left;
+  font-size: 0.95rem;
+  min-height: 48px;
+}
+.starter-list button:is(:hover, :focus-visible) {
+  background: #105063;
+  border-color: var(--mint);
+}
+.starter-list button svg {
+  color: var(--mint);
+}
+.starter-list button:hover svg {
+  transform: translate(2px, 2px);
+}
+.compose-actions {
+  gap: 0.9rem 1.4rem;
+  margin-top: 1.4rem;
+}
+.compose-actions span {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.compose-actions span svg,
+.compose-offline strong {
+  color: var(--mint);
+}
+.compose .pill:disabled {
+  cursor: wait;
+}
+.compose [role="status"]:not(:empty) {
+  border-left: 2px solid var(--mint);
+  padding-left: 0.8rem;
+  margin-top: 1rem;
+}
+@container (max-width: 26rem) {
+  .compose-sender,
+  .starter-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compose-message {
+    margin-top: 1.4rem;
+  }
+  .compose-message .compose-tools {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
 }
 .compose [role="status"]:empty {
   margin: 0;

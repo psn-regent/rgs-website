@@ -30,11 +30,11 @@ npm.cmd test
 npm.cmd start
 ```
 
-The default browser tests expect Chrome, a production build and a free loopback port 3240. They cover search metadata, navigation, accessibility, responsive layouts, enquiry drafts and read-only job feed validation. CI also checks that the retired staff area returns 404.
+The default browser tests expect Chrome, a production build and a free loopback port 3240. They cover search metadata, navigation, accessibility, responsive layouts, contact form validation, delivery states and read-only job feed validation. CI also checks that the retired staff area returns 404.
 
 ## Public content
 
-Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The enquiry form uses the browser and the visitor’s mail app. The website does not send mail or receive applications.
+Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The contact form uses a Next.js server endpoint at `/api/contact` for authenticated SMTP delivery. It falls back to copying the message until configured. See [SMTP setup and spam controls](docs/contact.md). The website does not receive job applications.
 
 Future integrations with EmpSure must expose only approved public content. Never put a portal credential in browser code. See the [handoff](docs/empsure.md).
 

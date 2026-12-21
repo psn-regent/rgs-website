@@ -104,8 +104,19 @@ test("320px reflow and text spacing", async ({ page }) => {
 });
 test("Keyboard, carousel, mobile menu, preferences and contact handover", async ({
   page,
-  context,
 }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          document.documentElement.dataset.copied = text;
+        },
+      },
+    });
+  });
+  await page.route("**/api/contact", (route) =>
+    route.fulfill({ json: { available: false } }),
+  );
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByText("Skip to content")).toBeFocused();
@@ -140,14 +151,17 @@ test("Keyboard, carousel, mobile menu, preferences and contact handover", async 
   await page.getByText("Talk to our team").click();
   await expect(page.getByLabel("Your topic")).toHaveValue("Admissions support");
   await page.getByLabel("How can we help?").fill("Two intakes & one team");
-  await expect(page.getByText("Open email app")).toHaveAttribute(
-    "href",
-    /body=Two%20intakes%20%26%20one%20team/,
-  );
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.getByText("Copy draft").click();
+  await expect(
+    page.getByText(/Direct sending is temporarily unavailable/),
+  ).toBeVisible();
+  await expect(page.locator(".compose a[href^='mailto:']")).toHaveCount(0);
+  await page.getByText("Copy message").click();
   await expect(page.getByRole("main").getByRole("status")).toContainText(
-    "Draft copied",
+    "Message copied",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-copied",
+    /Admissions support[\s\S]*Two intakes & one team/,
   );
 });
 test("EmpSure accepts only approved and unfilled current roles, rejects private payloads", () => {

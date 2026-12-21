@@ -144,6 +144,15 @@ test("Footer contact shortcuts and services work without changing the system cli
   });
   await page.goto("/");
   const footer = page.locator("footer");
+  for (const width of [1171, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    const bottoms = await footer
+      .locator(".footer-location, .footer-company ul, .footer-services ul")
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().bottom));
+    expect(bottoms).toHaveLength(3);
+    expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThan(2);
+  }
   await expect(
     footer.locator(".footer-services a[href^='/services/']"),
   ).toHaveCount(9);

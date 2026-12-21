@@ -65,9 +65,14 @@ test("Product and company menus support keyboard navigation and a demo enquiry",
   );
   await page.getByRole("link", { name: "Request a demo" }).click();
   await expect(page.getByLabel("Your topic")).toHaveValue("EmpSure");
-  await expect(
-    page.getByRole("link", { name: "Open email app" }),
-  ).toHaveAttribute("href", /subject=EmpSure/);
+  await expect(page.locator(".compose input[name='name']")).toHaveAttribute(
+    "required",
+    "",
+  );
+  await expect(page.locator(".compose input[name='email']")).toHaveAttribute(
+    "type",
+    "email",
+  );
 });
 
 test("Team and sustainability links, leadership and paper calculations", async ({

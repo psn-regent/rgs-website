@@ -34,9 +34,17 @@ export default function Privacy() {
         </p>
         <h2>Enquiries and job openings</h2>
         <p>
-          The contact page prepares a draft on your device. You choose whether
-          to send it from your email app. If you email us, we receive your email
-          address and the information you send so we can respond.
+          When you select Send message, we use your name, email address, topic
+          and message to respond to your enquiry. We send these details to our
+          shared inbox. We keep the correspondence in our email system. The
+          website has no database of enquiries.
+        </p>
+        <p>
+          When direct sending is available, Vercel BotID checks technical
+          signals from your browser to help prevent spam. We temporarily count
+          attempts by internet address. We also check the mail settings of your
+          email domain through a DNS lookup. This lookup uses only the part
+          after the @ sign.
         </p>
         <p>
           For vacancies, follow the application route in the listing. Check the
@@ -46,10 +54,9 @@ export default function Privacy() {
         </p>
         <h2>Using a shared device</h2>
         <p>
-          Copy draft places the enquiry on your clipboard. Opening your email
-          app hands the message to that app, which may save its own draft. If
-          you use a shared computer, clear the clipboard and check for saved
-          drafts when you finish.
+          Copy message puts your enquiry and any contact details you entered on
+          your clipboard. On a shared computer, clear the clipboard and remove
+          any saved drafts when you finish.
         </p>
         <h2>Questions about your information</h2>
         <p>

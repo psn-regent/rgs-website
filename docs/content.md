@@ -9,7 +9,7 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Homepage sections | src/app/page.tsx and src/components/chapters.tsx | Questions, UK partnership steps and featured guides. The first three articles in articles.ts are featured. |
 | Service page layout and examples | src/content/services.ts and src/app/services/[slug] | layout selects the opening, scope and story treatments in chapters.tsx. The sample activities and their copy live in demos.tsx. The image field is independent of layout. |
 | About | src/app/about/page.tsx and src/app/about/disciplines.tsx | Company sections and interactive team profiles. Each profile links to two service slugs. |
-| Contact | src/app/contact/page.tsx and src/app/contact/draft.tsx | Contact details come from site.ts. The form prepares a draft on the device. Use the office address for the map link. |
+| Contact | src/app/contact/page.tsx and src/app/contact/draft.tsx | Contact details come from site.ts. Edit starter templates and topics in src/content/enquiries.ts. See [SMTP setup](contact.md) for delivery. Use the office address for the map link. |
 | Example projects and brief builder | src/content/pilots.ts | title, trial, review, priorities, guide. Use the existing service slug as the key. The order of the priorities determines the option numbers in contact links. |
 | Mega menu | src/components/header.tsx | categories maps each service slug to an icon and short caption |
 | Homepage service bands | src/content/services.ts | name for the H3 and navigation, summary for one short paragraph |
@@ -34,5 +34,5 @@ Use a light background for the top section of internal pages. The homepage opens
 1. Confirm the address, telephone, email and enquiry routing against company records. The first draft uses the [current contact page](https://www.rgsin.com/contact/contact-us).
 2. Have service leads check the scope, terminology and UK-facing examples. Treat the stories as illustrations. Add named work only when publication rights are clear.
 3. Compare the legacy URL inventory, including indexed blog and career detail pages, with the new sitemap. Map priority links to relevant destinations and decide which old posts should be kept.
-4. Verify the final host, redirects, social image previews and the privacy disclosures for the actual deployment. If adding analytics or a contact backend, revisit privacy information and access controls.
+4. Verify the final host, redirects, social image previews and the privacy disclosures for the actual deployment. If changing analytics or enquiry handling, revisit privacy information and access controls.
 5. Confirm the accessibility assessment and perform a final review with actual editors and readers.

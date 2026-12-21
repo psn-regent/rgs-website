@@ -75,13 +75,20 @@ test("Building a brief on mobile and editing it before sending", async ({
   await expect(body).not.toHaveValue(/backlog/);
   await body.fill("Sample text for an admissions team");
   expect(page.url()).not.toContain("Sample");
-  await expect(page.getByText("Open email app")).toHaveAttribute(
-    "href",
-    /Sample%20text/,
-  );
-  await body.clear();
   await page.getByRole("button", { name: "Use a starter template" }).click();
-  await expect(body).toHaveValue(/deadline/);
+  await expect(body).toHaveValue("Sample text for an admissions team");
+  await page.getByRole("button", { name: "Arrange a call" }).click();
+  await expect(body).toHaveValue(
+    /Sample text for an admissions team\n\nCould we arrange a call/,
+  );
+  await expect(body).toBeFocused();
+  await page.getByRole("button", { name: "Change template" }).click();
+  await page.getByRole("button", { name: "Request a quote" }).click();
+  await expect(body).toHaveValue(/estimate the cost/);
+  await expect(body).not.toHaveValue(/arrange a call/);
+  await page.getByRole("button", { name: "Change template" }).click();
+  await page.getByRole("button", { name: "Remove template" }).click();
+  await expect(body).toHaveValue("Sample text for an admissions team");
 });
 
 test("Exploring teams, searching guides and navigating section links", async ({
