@@ -15,21 +15,13 @@ import {
   Menu,
   X,
   ArrowRight,
-  Database,
-  BookOpen,
-  FileCheck2,
-  Files,
-  Network,
-  Headset,
-  PanelsTopLeft,
-  Megaphone,
-  Workflow,
   Compass,
   UsersRound,
   Leaf,
 } from "lucide-react";
 import { PreferencesButton, usePreferences } from "./experience";
 import { menuServices } from "@/content/services";
+import { categories } from "./service-menu";
 import { site } from "@/content/site";
 export const links = [
   ["/", "Home"],
@@ -45,23 +37,6 @@ const company = [
   { href: "/team", label: "Our team", icon: UsersRound },
   { href: "/sustainability", label: "Sustainability", icon: Leaf },
 ];
-const categories = {
-  "business-process-outsourcing": [
-    Workflow,
-    "Document checks, updates & handovers",
-  ],
-  "student-management-systems": [
-    Database,
-    "Student portals, data & integrations",
-  ],
-  "digital-learning": [BookOpen, "Course spaces, assessments & access"],
-  "admissions-support": [FileCheck2, "Applications, evidence & offers"],
-  "data-management": [Files, "Record checks, updates & reporting"],
-  "managed-it": [Network, "Devices, networks & user support"],
-  "customer-support": [Headset, "Calls, enquiries & follow-up"],
-  "web-development": [PanelsTopLeft, "Accessible websites, portals & forms"],
-  "digital-marketing": [Megaphone, "Brand campaigns, content & design"],
-} as const;
 function HeaderLink({
   href,
   ...props

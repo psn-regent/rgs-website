@@ -4,6 +4,7 @@
 @import "./company.css";
 @import "./services.css";
 @import "./organisation.css";
+@import "./footer.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
@@ -1022,72 +1023,9 @@ dialog h2 {
 .enquire h2 {
   max-width: 18ch;
 }
-footer {
-  background:
-    radial-gradient(ellipse at 85% 5%, #07334b, transparent 44%), var(--night);
-  color: white;
-  --rule: #325068;
-  font-size: 0.98rem;
-}
-footer p,
-.footer-grid nav > :not(h2),
-.foot-end {
-  color: #d9e7f4;
-}
-footer .text-link,
-.footer-grid h2 {
-  color: var(--mint);
-}
-footer .logo {
-  width: 6.5rem;
-}
-footer .foot-story {
-  max-width: 26ch;
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: 28% 17% 1fr;
-  gap: 3%;
-  padding: 4.25rem 0 3rem;
-}
-.footer-grid p {
-  margin: 1rem 0 0.2rem;
-}
-.footer-grid h2 {
-  font-size: 1.1rem;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.35rem;
-  line-height: 44px;
-  font-weight: 680;
-}
-.footer-grid nav a,
-.foot-end a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  width: fit-content;
-}
-.footer-grid nav:last-child div {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.15rem 1.2rem;
-}
-.footer-grid nav a:hover,
-.foot-end a:not(.circle):hover,
 .crumbs a:hover {
   text-decoration: underline;
   text-underline-offset: 0.27em;
-}
-.foot-end {
-  border-top: 1px solid var(--rule);
-  padding: 1.3rem 0;
-  gap: 0.65rem 2rem;
-  font-size: 0.93rem;
-}
-.foot-end small {
-  margin-right: auto;
-  font-size: inherit;
 }
 @media (max-width: 1150px) {
   :root {
@@ -1104,9 +1042,6 @@ footer .foot-story {
   }
   .hero-wrap {
     min-height: clamp(41rem, calc(94svh - var(--header)), 48rem);
-  }
-  .footer-grid {
-    grid-template-columns: 26% 15% 1fr;
   }
 }
 @media (max-width: 960px) {
@@ -1248,12 +1183,6 @@ footer .foot-story {
   }
   .service-band .circle {
     grid-column: 4;
-  }
-  .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1.4fr;
-  }
-  .footer-grid nav:last-child div {
-    grid-template-columns: auto;
   }
 }
 @media (min-width: 961px) and (max-height: 860px) {
@@ -1404,23 +1333,6 @@ footer .foot-story {
   .photo {
     aspect-ratio: 1.35;
   }
-  .footer-grid {
-    grid-template-columns: 1fr 1.4fr;
-    gap: 2rem 1rem;
-    font-size: 0.95rem;
-  }
-  .footer-grid > div {
-    grid-column: 1/-1;
-  }
-  .foot-end {
-    gap: 0.5rem 1rem;
-  }
-  .foot-end small {
-    width: 100%;
-  }
-  .foot-end .circle {
-    margin-left: auto;
-  }
 }
 @media (max-width: 445px) {
   .header-actions .pill.small {
@@ -1428,9 +1340,6 @@ footer .foot-story {
   }
   .service-band a .glass {
     width: 4.6rem;
-  }
-  .footer-grid {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 360px) {

@@ -1,7 +1,18 @@
+import { CopyEmail, FooterRule } from "./footer-controls";
+import { categories } from "./service-menu";
 import { TimeBridge } from "./time-bridge";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, ArrowUp, ChevronRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ArrowUp,
+  ChevronRight,
+  Phone,
+  MapPin,
+  ShieldCheck,
+  Accessibility,
+} from "lucide-react";
 import { Schema } from "@/lib/seo";
 import { site } from "@/content/site";
 import { menuServices } from "@/content/services";
@@ -143,86 +154,126 @@ export function Enquire({ service }: { service?: string }) {
     </section>
   );
 }
+
 export function Footer() {
   return (
     <footer>
       <div className="wrap">
         <TimeBridge />
-        <div className="footer-grid">
-          <div>
-            <Link href="/" className="logo">
-              <Image
-                src="/regent.png"
-                width={1099}
-                height={354}
-                alt="Regent Global Services home"
-                unoptimized
-              />
-            </Link>
-            <p className="foot-story">
-              Technology, digital services and business support across
-              industries.
-            </p>
-            <p>
-              {site.office.map((line) => (
-                <span className="block" key={line}>
-                  {line}
-                </span>
-              ))}
-            </p>
-            <a className="text-link" href={"mailto:" + site.email}>
-              {site.email} <ArrowUpRight size={16} />
-            </a>
+      </div>
+      <div className="footer-directory">
+        <div className="wrap footer-grid">
+          <div className="footer-brand">
             <div>
-              <a
-                href={"tel:" + site.phone.replaceAll(" ", "")}
-                className="text-link"
-              >
+              <Link href="/" className="logo">
+                <Image
+                  src="/regent.png"
+                  width={1099}
+                  height={354}
+                  alt="Regent Global Services home"
+                  unoptimized
+                />
+              </Link>
+              <p>
+                Technology, digital services and business support across
+                industries.
+              </p>
+            </div>
+            <address>
+              <div className="footer-email">
+                <a id="footer-email" href={"mailto:" + site.email}>
+                  {site.email}
+                  <ArrowUpRight size={20} aria-hidden />
+                </a>
+                <CopyEmail />
+              </div>
+              <a href={"tel:" + site.phone.replaceAll(" ", "")}>
+                <Phone size={17} aria-hidden />
                 {site.phone}
               </a>
-            </div>
+              <a
+                className="footer-location"
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" +
+                  encodeURIComponent(site.office.join(", "))
+                }
+              >
+                <MapPin size={19} aria-hidden />
+                <span>
+                  {site.office[0]},{" "}
+                  <span className="inline-block">{site.office[1]}</span>
+                  <br />
+                  {site.office[2]} <ArrowUpRight size={15} aria-hidden />
+                </span>
+              </a>
+            </address>
           </div>
-          <nav aria-label="Company">
-            <h2>Company</h2>
-            {[
-              ["/about", "About us"],
-              ["/team", "Our team"],
-              ["/sustainability", "Sustainability"],
-              ["/products/empsure", "EmpSure"],
-              ["/insights", "Insights"],
-              ["/careers", "Careers"],
-              ["/contact", "Contact us"],
-            ].map(([url, label]) => (
-              <Link href={url} key={url}>
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <nav aria-label="Services">
-            <h2>
-              <Link href="/services">
-                Services <ArrowRight size={16} />
-              </Link>
-            </h2>
-            <div>
-              {menuServices.map((s) => (
-                <Link href={"/services/" + s.slug} key={s.slug}>
-                  {s.name}
-                </Link>
+          <nav aria-label="Company" className="footer-company">
+            <h2 className="kicker">Company</h2>
+            <ul>
+              {[
+                ["/about", "About us"],
+                ["/team", "Our team"],
+                ["/sustainability", "Sustainability"],
+                ["/products/empsure", "EmpSure"],
+                ["/insights", "Insights"],
+                ["/careers", "Careers"],
+                ["/contact", "Contact us"],
+              ].map(([url, label]) => (
+                <li key={url}>
+                  <Link href={url}>
+                    {label}
+                    <ArrowUpRight size={16} aria-hidden />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+          </nav>
+          <nav aria-label="Services" className="footer-services">
+            <h2 className="kicker">Services</h2>
+            <ul>
+              {menuServices.map(({ slug, name }) => {
+                const [Icon] = categories[slug as keyof typeof categories];
+                return (
+                  <li key={slug}>
+                    <Link href={"/services/" + slug}>
+                      <Icon size={20} strokeWidth={1.65} aria-hidden />
+                      <span>{name}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link className="footer-all" href="/services">
+                  View all services
+                  <ArrowRight size={18} aria-hidden />
+                </Link>
+              </li>
+            </ul>
           </nav>
         </div>
-        <div className="foot-end flex items-center flex-wrap">
-          <small>
-            © {new Date().getFullYear()} Regent Global Services Pvt. Ltd.
-          </small>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/accessibility">Accessibility</Link>
-          <a href="#top" aria-label="Back to top" className="circle">
+      </div>
+      <FooterRule />
+      <div className="wrap foot-end">
+        <small>
+          © {new Date().getFullYear()} Regent Global Services Pvt. Ltd.
+        </small>
+        <nav aria-label="Website policies">
+          <Link href="/privacy">
+            <ShieldCheck size={17} aria-hidden />
+            Privacy
+          </Link>
+          <Link href="/accessibility">
+            <Accessibility size={18} aria-hidden />
+            Accessibility
+          </Link>
+        </nav>
+        <a href="#top" className="footer-up" aria-label="Back to top">
+          <span>Back to top</span>
+          <span aria-hidden="true">
             <ArrowUp size={18} />
-          </a>
-        </div>
+          </span>
+        </a>
       </div>
     </footer>
   );

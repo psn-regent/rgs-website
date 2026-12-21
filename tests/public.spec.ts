@@ -146,7 +146,9 @@ test("Keyboard, carousel, mobile menu, preferences and contact handover", async 
   );
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByText("Copy draft").click();
-  await expect(page.getByRole("status")).toContainText("Draft copied");
+  await expect(page.getByRole("main").getByRole("status")).toContainText(
+    "Draft copied",
+  );
 });
 test("EmpSure accepts only approved and unfilled current roles, rejects private payloads", () => {
   const job = {
