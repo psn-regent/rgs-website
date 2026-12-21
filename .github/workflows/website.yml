@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Avoid redeploying Vercel for workflow-only pushes
+      - name: Avoid redeploying Vercel for test and workflow-only pushes
         id: changes
         env:
           BEFORE: ${{ github.event.before }}
@@ -31,7 +31,7 @@ jobs:
           changed=true
           if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" =~ ^[0-9a-f]{40}$ ]] &&
              git cat-file -e "$BEFORE^{commit}" 2>/dev/null &&
-             git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . ':(exclude).github/workflows/**'; then
+             git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . ':(exclude).github/workflows/**' ':(exclude)tests/**'; then
             changed=false
           fi
           echo "changed=$changed" >> "$GITHUB_OUTPUT"

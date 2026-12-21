@@ -96,7 +96,10 @@ test("Exploring teams, searching guides and navigating section links", async ({
 }) => {
   await page.goto("/careers");
   await page.getByRole("button", { name: /IT support/ }).click();
-  await expect(page.locator(".answer")).toContainText("meeting");
+  const teams = page.getByRole("region", { name: "What could you work on?" });
+  await expect(
+    teams.getByRole("heading", { name: "The meeting starts in ten minutes" }),
+  ).toBeVisible();
   await page.goto("/insights");
   const input = page.getByRole("searchbox");
   await input.fill("absent term");
