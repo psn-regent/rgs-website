@@ -1,6 +1,7 @@
+import { Highlights } from "@/components/highlights";
 import {
   ArrowUpRight,
-  GitBranch,
+  Clock3,
   CheckCheck,
   MessagesSquare,
   Plus,
@@ -38,19 +39,22 @@ export function PostGrid({
 }
 const steps = [
   [
-    GitBranch,
+    Clock3,
     "Agree when to meet",
     "We agree when our working hours overlap, which tasks RGS can handle independently and who to contact when a decision can’t wait.",
+    "A London team keeps 10 to 11 am free for decisions. Outside that hour, RGS can verify orders and flag price changes for approval.",
   ],
   [
     MessagesSquare,
     "Test a handover",
     "Take a sample order that arrives after your office closes. We check the details and flag any questions for your team to answer when they start work.",
+    "An order arrives at 7 pm in London. The next morning, the team finds the order reference, the address check and one question about delivery.",
   ],
   [
     CheckCheck,
     "Check the next shift can act",
     "We review the first few handovers together. Can the next person see what’s done, who owns the next step and when the customer expects a reply?",
+    "A colleague picks up the order without a call. They can see who will confirm delivery and when the customer needs an update.",
   ],
 ] as const;
 export function Approach() {
@@ -68,17 +72,14 @@ export function Approach() {
             How we work <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="steps">
-          {steps.map(([Icon, title, body]) => (
-            <div key={title} data-reveal>
-              <span className="tile">
-                <Icon />
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
+        <Highlights
+          items={steps.map(([icon, title, body, example]) => ({
+            icon,
+            title,
+            body,
+            example,
+          }))}
+        />
       </div>
     </section>
   );

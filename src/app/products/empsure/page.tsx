@@ -1,3 +1,4 @@
+import { Highlights } from "@/components/highlights";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -119,23 +120,17 @@ export default function EmpSure() {
             </h2>
           </div>
         </div>
-        <div className="steps priorities">
-          {perspectives.map(
-            ({ icon: Icon, title, description, path, link }) => (
-              <div key={path} data-reveal>
-                <span className="tile">
-                  <Icon />
-                </span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <a className="text-link" href={productSite + path}>
-                  {link}
-                  <ArrowUpRight size={18} />
-                </a>
-              </div>
-            ),
+        <Highlights
+          items={perspectives.map(
+            ({ icon, title, description, path, link }) => ({
+              icon,
+              title,
+              body: description,
+              href: productSite + path,
+              label: link,
+            }),
           )}
-        </div>
+        />
       </section>
       <section className="night">
         <div className="wrap section team-journey">

@@ -117,12 +117,6 @@
   width: 100%;
   object-position: center;
 }
-.quality .steps {
-  margin-top: clamp(2rem, 4vw, 4rem);
-}
-.quality .tile {
-  background: var(--mist);
-}
 @media (max-width: 850px) {
   .company-title,
   .team-grid {

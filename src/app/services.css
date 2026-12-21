@@ -499,7 +499,8 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto 24rem auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(24rem, auto) auto;
   align-items: center;
   gap: 1.25rem;
 }
@@ -513,6 +514,7 @@
   background: white;
 }
 .browser-frame {
+  container-type: inline-size;
   width: 100%;
   margin: auto;
   box-shadow: 0 1.35rem 3.4rem -1.5rem #0631526b;
@@ -523,7 +525,24 @@
   transition: width 0.5s ease;
 }
 .browser-frame[data-phone="true"] {
-  width: min(14rem, 100%);
+  width: min(16.5rem, 100%);
+  border-radius: 1.55rem;
+  border: 5px solid #102c4d;
+}
+.browser-frame[data-phone="true"] .browser-bar {
+  justify-content: center;
+  padding: 0.55rem;
+  background: var(--night);
+}
+.browser-frame[data-phone="true"] .browser-bar i {
+  display: none;
+}
+.browser-frame[data-phone="true"] .browser-bar::before {
+  content: "";
+  width: 2.8rem;
+  height: 0.28rem;
+  background: #45617b;
+  border-radius: 1rem;
 }
 .browser-bar {
   display: flex;
@@ -538,7 +557,7 @@
 }
 .course-tile {
   display: grid;
-  grid-template-columns: 44% 1fr;
+  grid-template-columns: 40% minmax(0, 1fr);
   background: var(--night);
   color: white;
 }
@@ -552,7 +571,7 @@
 }
 .course-tile strong {
   display: block;
-  font-size: clamp(1.35rem, 2vw, 2.25rem);
+  font-size: clamp(1rem, 6.35cqi, 2.25rem);
   letter-spacing: -0.045em;
   line-height: 1.08;
   margin-top: 0.5rem;
@@ -576,7 +595,18 @@
   color: var(--mint);
 }
 .browser-frame[data-phone="true"] .course-tile {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+.browser-frame[data-phone="true"] strong {
+  font-size: clamp(1.2rem, 10cqi, 1.65rem);
+}
+@container (width < 22rem) {
+  .course-tile > div {
+    padding: 1.15rem 0.78rem;
+  }
+  .course-tile {
+    grid-template-columns: 32% minmax(0, 1fr);
+  }
 }
 .browser-frame[data-phone="true"] img {
   height: 7rem;
@@ -763,36 +793,14 @@
   background: #52bab6;
   box-shadow: 0 0 0 5px #4ababa29;
 }
-.chapters-track h3,
-.stage-cards h3 {
+.chapters-track h3 {
   margin: 1rem 0;
 }
 .night .chapters-track .index {
   color: var(--mint);
 }
-.svc-matrix > div,
-.stage-cards {
-  margin-top: clamp(2rem, 4vw, 4.5rem);
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: 1fr 1fr;
-}
-.svc-matrix > div > div,
-.stage-cards > div {
-  border-radius: 1.2rem;
-  padding: clamp(1.4rem, 2.6vw, 3rem);
-  background: var(--mist);
-}
-.svc-matrix > div > div:nth-child(2),
-.svc-matrix > div > div:nth-child(3) {
-  background: #e8f8f4;
-}
-.svc-matrix h3 {
-  margin: 1.4rem 0 1rem;
-}
 .service-it .svc-matrix > div {
-  grid-template-columns: 1fr;
-  gap: 0;
+  margin-top: clamp(2rem, 4vw, 4.5rem);
 }
 .service-it .svc-matrix > div > div {
   border-radius: 0;
@@ -801,7 +809,7 @@
   grid-template-columns: 5% 32% 1fr;
   gap: 4%;
   background: transparent;
-  padding-inline: 0.3rem;
+  padding: clamp(1.4rem, 2.6vw, 3rem) 0.3rem;
   transition: background-color 0.35s;
 }
 .service-it .svc-matrix > div > div:hover {
@@ -810,33 +818,8 @@
 .service-it .svc-matrix h3 {
   margin: 0;
 }
-.stage-cards {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.stage-cards > div {
-  background: white;
-  padding: clamp(1.4rem, 1.8vw, 2.25rem);
-  border-top: 3px solid var(--teal);
-}
-.stage-cards h3 {
-  font-size: clamp(1.45rem, 1.7vw, 2rem);
-}
-.service-web .stage-cards > div:nth-child(even) {
-  transform: translateY(1.8rem);
-}
-.service-web .stage-cards > div:nth-child(even) {
-  border-color: var(--blue);
-}
 .svc-panels h2 + p {
   margin-top: 1.4rem;
-}
-.svc-panels summary {
-  justify-content: flex-start;
-  font-size: 1.25rem;
-  gap: 1rem;
-}
-.svc-panels summary svg {
-  margin-left: auto;
 }
 .service-admissions .brief,
 .service-marketing .brief,
@@ -859,9 +842,6 @@
   order: 1;
 }
 @media (max-width: 1180px) {
-  .stage-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .svc-split,
   .record-sheet {
     gap: 3rem;
@@ -879,7 +859,7 @@
   }
   .preview-area {
     padding: 1.5rem;
-    grid-template-rows: auto 23rem auto;
+    grid-template-rows: auto minmax(23rem, auto) auto;
   }
   .node-chain small {
     font-size: 0.86rem;
@@ -1013,9 +993,7 @@
   .svc-centre .kicker:after {
     display: none;
   }
-  .queue > [role="group"],
-  .stage-cards,
-  .svc-matrix > div {
+  .queue > [role="group"] {
     grid-template-columns: minmax(0, 1fr);
   }
   .queue button svg:last-child {
@@ -1046,9 +1024,6 @@
   }
   .service-it .svc-matrix p {
     grid-column: 1/-1;
-  }
-  .service-web .stage-cards > div:nth-child(even) {
-    transform: none;
   }
   .service-page .story p:not(.kicker) {
     font-size: 1.05rem;
@@ -1105,9 +1080,6 @@
   .course-tile > div {
     padding: 1rem 0.8rem;
   }
-  .course-tile strong {
-    font-size: 1.25rem;
-  }
   .course-tile span {
     font-size: 0.84rem;
   }
@@ -1141,9 +1113,6 @@
   }
   .registry dl div {
     flex-wrap: wrap;
-  }
-  .course-tile {
-    grid-template-columns: 35% 1fr;
   }
   .class-card .choice-bar button {
     flex-basis: 100%;

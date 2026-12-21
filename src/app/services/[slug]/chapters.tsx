@@ -4,6 +4,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { Crumbs, Art } from "@/components/ui";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
+import { BuildStages, CasePath, SystemMap } from "./showcase";
 import {
   Queue,
   Connections,
@@ -249,6 +250,7 @@ export function Capabilities({ s }: { s: Service }) {
         </section>
       );
     case "platforms":
+      return <SystemMap heading={headings[s.layout][1]} scope={s.scope} />;
     case "it":
       return (
         <section className="wrap section svc-matrix">
@@ -258,15 +260,15 @@ export function Capabilities({ s }: { s: Service }) {
       );
     case "bpo":
     case "admissions":
-    case "web":
       return (
-        <section className="tint">
-          <div className="wrap section">
-            {title}
-            <div className="stage-cards">{entries}</div>
-          </div>
-        </section>
+        <CasePath
+          heading={headings[s.layout][1]}
+          scope={s.scope}
+          kind={s.layout}
+        />
       );
+    case "web":
+      return <BuildStages heading={headings[s.layout][1]} scope={s.scope} />;
     case "campus-support":
     case "marketing":
       return (

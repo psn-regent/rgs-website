@@ -190,12 +190,10 @@
 }
 .scene-text,
 .message p,
-.answer > div,
-details[open] p {
+.answer > div {
   animation: enter 0.45s both;
 }
 .scene-text p,
-.steps p,
 .answer h3 + p {
   margin-top: 1rem;
 }
@@ -334,23 +332,6 @@ details[open] p {
   margin-top: 1.5rem;
   padding-top: 0.7rem;
 }
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4%;
-}
-.steps .tile {
-  background: white;
-  border: 1px solid #c5dfe6;
-  margin-bottom: 1.65rem;
-  width: 3.5rem;
-  height: 3.5rem;
-}
-.steps > div:hover .tile {
-  background: var(--blue);
-  color: white;
-  transform: rotate(-6deg);
-}
 @media (max-width: 960px) {
   .journey {
     grid-template-columns: 1fr;
@@ -380,13 +361,6 @@ details[open] p {
   }
 }
 @media (max-width: 740px) {
-  .steps {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-  .steps .tile {
-    margin-bottom: 1rem;
-  }
   .switches {
     display: grid;
     grid-template-columns: 1fr 1fr;

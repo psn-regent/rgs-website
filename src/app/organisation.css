@@ -192,15 +192,6 @@
 .eco-hero img:hover {
   transform: scale(1.04);
 }
-.priorities > div {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-.priorities p {
-  margin: 1rem 0;
-  flex: 1;
-}
 .paper-tool {
   background: #072443;
   color: white;
@@ -342,14 +333,6 @@
 .product-areas {
   align-items: start;
 }
-.product-areas summary {
-  justify-content: start;
-  gap: 1rem;
-}
-.product-areas summary svg {
-  margin-left: auto;
-}
-
 /* Recovery */
 .recovery {
   min-height: calc(88svh - var(--header));

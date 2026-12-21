@@ -1,3 +1,4 @@
+import { Highlights } from "@/components/highlights";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -135,21 +136,7 @@ export default function Sustainability() {
             <h2>Small changes in everyday work.</h2>
           </div>
         </div>
-        <div className="steps priorities">
-          {priorities.map(({ icon: Icon, title, body, href, label }) => (
-            <div key={title} data-reveal>
-              <span className="tile">
-                <Icon />
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              <Link href={href} className="text-link">
-                {label}
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          ))}
-        </div>
+        <Highlights items={priorities} />
       </section>
       <section className="night" id="paper">
         <div className="wrap section split">

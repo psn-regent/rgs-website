@@ -1,3 +1,4 @@
+import { Highlights } from "@/components/highlights";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -41,16 +42,19 @@ const values = [
     MessagesSquare,
     "Listen first",
     "The person who uses the system every morning often knows exactly where it gets in the way. We give them the first word in a review.",
+    "Before changing a form, a developer watches a colleague use it. The slowest step turns out to be finding a reference in another system.",
   ],
   [
     Handshake,
     "Own the next step",
     "A handover includes a name and a time to follow up. A colleague should know who to ask, and a customer should know when to expect an answer.",
+    "When a customer reports a missing confirmation, one colleague owns the reply while the technical team checks the delivery logs.",
   ],
   [
     Lightbulb,
     "Share what works",
     "An unusual case can teach the whole team. We turn a useful discovery into a worked example that the next person can try.",
+    "After a tricky import, the team saves a fictional example and a quick check that catches the same issue next time.",
   ],
 ] as const;
 
@@ -160,17 +164,14 @@ export default function Team() {
             </h2>
           </div>
         </div>
-        <div className="steps priorities">
-          {values.map(([Icon, title, body]) => (
-            <div key={title} data-reveal>
-              <span className="tile">
-                <Icon />
-              </span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
+        <Highlights
+          items={values.map(([icon, title, body, example]) => ({
+            icon,
+            title,
+            body,
+            example,
+          }))}
+        />
       </section>
       <div className="tint">
         <Questions

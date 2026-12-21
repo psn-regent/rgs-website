@@ -6,6 +6,8 @@
 @import "./organisation.css";
 @import "./footer.css";
 @import "./currents.css";
+@import "./interactions.css";
+@import "./showcase.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;

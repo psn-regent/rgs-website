@@ -222,35 +222,6 @@
 .split.questions {
   align-items: start;
 }
-details {
-  border-top: 1px solid var(--rule);
-}
-details:last-child {
-  border-bottom: 1px solid var(--rule);
-}
-summary {
-  font-weight: 610;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.4rem;
-  padding: 1.35rem 0.1rem;
-  line-height: 1.45;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary svg {
-  flex-shrink: 0;
-  transition: transform 0.3s;
-}
-details[open] summary svg {
-  transform: rotate(45deg);
-}
-details p {
-  margin-bottom: 1.5rem;
-}
 .related {
   border-top: 1px solid var(--rule);
   padding-block: 2rem;

@@ -1,3 +1,4 @@
+import { Highlights } from "@/components/highlights";
 import { Disciplines } from "./disciplines";
 import { Questions } from "@/components/chapters";
 import Image from "next/image";
@@ -173,41 +174,31 @@ export default function About() {
         <h2>
           Three signs the work is <em className="editorial">helping.</em>
         </h2>
-        <div className="steps">
-          <div data-reveal>
-            <span className="tile">
-              <MessagesSquare />
-            </span>
-            <h3>A customer asks once</h3>
-            <p>
-              We look for cases where someone had to repeat a question or send a
-              document twice. A clearer first reply can spare someone a second
-              call on a deadline day.
-            </p>
-          </div>
-          <div data-reveal>
-            <span className="tile">
-              <ListChecks />
-            </span>
-            <h3>The next shift can act</h3>
-            <p>
-              A useful handover tells a colleague what changed, which action is
-              still open and when to check back. We test the notes by asking
-              someone else to pick up the case.
-            </p>
-          </div>
-          <div data-reveal>
-            <span className="tile">
-              <GraduationCap />
-            </span>
-            <h3>The fix reaches the customer</h3>
-            <p>
-              A completed import is one checkpoint. We also check whether a
-              customer can see the correct date, find the booking and make the
-              change they need.
-            </p>
-          </div>
-        </div>
+        <Highlights
+          items={[
+            {
+              icon: MessagesSquare,
+              title: "A customer asks once",
+              body: "We look for cases where someone had to repeat a question or send a document twice. A clearer first reply can spare someone a second call on a deadline day.",
+              example:
+                "A customer sends a receipt with a refund request. The colleague who approves it can open that same receipt directly from the case.",
+            },
+            {
+              icon: ListChecks,
+              title: "The next shift can act",
+              body: "A useful handover tells a colleague what changed, which action is still open and when to check back. We test the notes by asking someone else to pick up the case.",
+              example:
+                "An evening note says the courier has the parcel, the tracking link is missing and the morning team should call by 9 am.",
+            },
+            {
+              icon: GraduationCap,
+              title: "The fix reaches the customer",
+              body: "A completed import is one checkpoint. We also check whether a customer can see the correct date, find the booking and make the change they need.",
+              example:
+                "A timetable import succeeds. We sign in with a test account to check that the new room also appears in the student’s calendar.",
+            },
+          ]}
+        />
       </section>
       <div className="tint">
         <Questions

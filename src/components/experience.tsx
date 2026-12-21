@@ -137,10 +137,66 @@ export function Experience({ children }: { children: ReactNode }) {
   return (
     <Prefs.Provider value={{ enabled, toggle, reduce, ready }}>
       <MotionConfig reducedMotion="user">
+        {!reduce && !enabled.includes("contrast") && <PointerLight />}
         <div className="reading-line" aria-hidden="true" />
         {children}
       </MotionConfig>
     </Prefs.Provider>
+  );
+}
+
+function PointerLight() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const ring = ref.current!;
+    const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+    const x = gsap.quickTo(ring, "x", { duration: 0.24, ease: "power3.out" });
+    const y = gsap.quickTo(ring, "y", { duration: 0.24, ease: "power3.out" });
+    let timer = 0;
+    function hide() {
+      ring.removeAttribute("data-visible");
+      clearTimeout(timer);
+    }
+    function move(event: PointerEvent) {
+      const el = event.target;
+      if (
+        !fine.matches ||
+        event.pointerType !== "mouse" ||
+        !(el instanceof Element) ||
+        el.closest("input,textarea,select,[contenteditable],dialog") ||
+        event.buttons
+      ) {
+        hide();
+        return;
+      }
+      const first = !ring.hasAttribute("data-visible");
+      x(event.clientX, first ? event.clientX : undefined);
+      y(event.clientY, first ? event.clientY : undefined);
+      ring.toggleAttribute("data-over", !!el.closest("a,button,summary,label"));
+      ring.setAttribute("data-visible", "");
+      clearTimeout(timer);
+      timer = window.setTimeout(hide, 1300);
+    }
+    document.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("pointerleave", hide);
+    document.addEventListener("pointerdown", hide);
+    document.addEventListener("keydown", hide);
+    window.addEventListener("blur", hide);
+    return () => {
+      hide();
+      x.tween.kill();
+      y.tween.kill();
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", hide);
+      document.removeEventListener("pointerdown", hide);
+      document.removeEventListener("keydown", hide);
+      window.removeEventListener("blur", hide);
+    };
+  }, []);
+  return (
+    <div ref={ref} className="pointer-light" aria-hidden="true">
+      <span />
+    </div>
   );
 }
 
