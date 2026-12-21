@@ -1,4 +1,15 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
+
+// Locator.hover() can auto-scroll on the same frame as the move. That
+// intentionally dismisses the ring, so move directly for pointer tests.
+async function movePointerTo(target: Locator) {
+  await expect(target).toBeInViewport({ ratio: 1 });
+  const { x, y } = await target.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
+  await target.page().mouse.move(x, y);
+}
 
 test("The booking sample reflows without splitting its title or covering the caption", async ({
   page,
@@ -111,7 +122,7 @@ test("The pointer ring softens over controls and clears on scroll", async ({
       height: 34,
     });
   const link = page.getByRole("link", { name: "Get to know us" });
-  await link.hover();
+  await movePointerTo(link);
   await expect(ring).toHaveCSS("opacity", "0.32");
   expect(await ring.boundingBox()).toMatchObject({ width: 34, height: 34 });
   await page.mouse.wheel(0, 250);
@@ -175,12 +186,14 @@ test("The mouse light and drifting dots respect keyboard use and motion preferen
     );
   await expect(dust).toHaveCSS("animation-play-state", "running");
   const summary = page.locator(".worked-example summary").first();
-  // Scrolling dismisses the ring, so finish scrolling before moving the mouse.
+  await expect(page.locator(".highlights article").first()).toHaveCSS(
+    "transform",
+    "none",
+  );
   await summary.evaluate((el) =>
     el.scrollIntoView({ block: "center", behavior: "instant" }),
   );
-  await expect(summary).toBeInViewport({ ratio: 1 });
-  await summary.hover();
+  await movePointerTo(summary);
   await expect(orbit).toHaveAttribute("data-over", "");
   await expect(orbit).toHaveAttribute("data-visible", "");
   await page.keyboard.press("Tab");
