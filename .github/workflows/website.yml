@@ -13,6 +13,8 @@ env:
 
 jobs:
   check:
+    outputs:
+      website_changed: ${{ steps.changes.outputs.changed }}
     name: Check and test website
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -20,6 +22,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Avoid redeploying Vercel for workflow-only pushes
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=true
+          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$BEFORE^{commit}" 2>/dev/null &&
+             git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . ':(exclude).github/workflows/**'; then
+            changed=false
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -33,7 +48,7 @@ jobs:
   deploy:
     name: Release current main to Vercel
     needs: check
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'psn-regent/rgs-website'
+    if: vars.VM_ONLY != 'true' && needs.check.outputs.website_changed == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'psn-regent/rgs-website'
     concurrency:
       group: rgs-production
       cancel-in-progress: false
@@ -80,3 +95,29 @@ jobs:
         run: |
           node scripts/check-production.mjs "$PRODUCTION_URL" "$GITHUB_SHA"
           echo "Released $GITHUB_SHA to $PRODUCTION_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  vm-source:
+    name: Package tested source for rgntweb
+    needs: check
+    if: github.repository == 'psn-regent/rgs-website' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Export only tracked build inputs without server configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=tar "$GITHUB_SHA" -- \
+            package.json package-lock.json next.config.ts postcss.config.mjs tsconfig.json public src | gzip -n > source.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rgntweb-${{ github.sha }}-${{ github.run_attempt }}
+          path: source.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
