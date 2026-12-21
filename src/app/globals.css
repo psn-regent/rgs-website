@@ -23,7 +23,13 @@
   --mint: #83eee2;
   --gutter: 7vw;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 0.75rem);
+  /* Round down so a fractional header height never hides the page start from Next. */
+  scroll-padding-top: var(--header);
+  scroll-padding-top: round(down, var(--header), 1px);
+}
+/* Keep extra space for in-page links independent of the active URL fragment. */
+:where(main, footer) [id] {
+  scroll-margin-top: 0.75rem;
 }
 body {
   margin: 0;

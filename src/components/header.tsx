@@ -1,7 +1,13 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
@@ -42,9 +48,27 @@ const categories = {
   "web-development": [PanelsTopLeft, "Course discovery & accessible journeys"],
   "digital-marketing": [Megaphone, "Recruitment campaigns, content & design"],
 } as const;
+function HeaderLink({
+  href,
+  ...props
+}: ComponentProps<typeof Link> & { href: string }) {
+  return (
+    <Link
+      {...props}
+      href={href}
+      onNavigate={() => {
+        // Selecting the current route again doesn't trigger a page scroll in Next.
+        if (href === window.location.pathname) {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      }}
+    />
+  );
+}
+
 export function Logo() {
   return (
-    <Link href="/" className="logo" aria-label={site.name + " home"}>
+    <HeaderLink href="/" className="logo" aria-label={site.name + " home"}>
       <Image
         src="/regent.png"
         width={1099}
@@ -53,7 +77,7 @@ export function Logo() {
         unoptimized
         alt={site.name}
       />
-    </Link>
+    </HeaderLink>
   );
 }
 export function Header() {
@@ -167,7 +191,7 @@ export function Header() {
         <nav aria-label="Main" id="main-nav" data-open={mobile}>
           {links.map(([href, name]) =>
             href !== "/services" ? (
-              <Link
+              <HeaderLink
                 className="navlink"
                 key={href}
                 href={href}
@@ -175,7 +199,7 @@ export function Header() {
                 onFocus={() => setOpen(false)}
               >
                 {name}
-              </Link>
+              </HeaderLink>
             ) : (
               <div key={href} className="services-nav">
                 <button
@@ -190,7 +214,7 @@ export function Header() {
                   Services <ChevronDown size={16} strokeWidth={2} />
                 </button>
                 <div id="service-list" hidden={!open}>
-                  <Link href="/services" className="all-link">
+                  <HeaderLink href="/services" className="all-link">
                     <Image
                       src="/art/lightbook.webp"
                       width={220}
@@ -202,13 +226,13 @@ export function Header() {
                     <span>
                       All services <ArrowRight size={18} />
                     </span>
-                  </Link>
+                  </HeaderLink>
                   <div className="mega-links">
                     {menuServices.map((s) => {
                       const [Icon, caption] =
                         categories[s.slug as keyof typeof categories];
                       return (
-                        <Link
+                        <HeaderLink
                           className="mega-item"
                           key={s.slug}
                           href={"/services/" + s.slug}
@@ -225,7 +249,7 @@ export function Header() {
                             <strong>{s.name}</strong>
                             <small>{caption}</small>
                           </span>
-                        </Link>
+                        </HeaderLink>
                       );
                     })}
                   </div>
@@ -233,15 +257,15 @@ export function Header() {
               </div>
             ),
           )}
-          <Link className="mobile-contact navlink" href="/contact">
+          <HeaderLink className="mobile-contact navlink" href="/contact">
             Contact us <ArrowUpRight size={18} />
-          </Link>
+          </HeaderLink>
         </nav>
         <div className="header-actions flex items-center">
           <PreferencesButton />
-          <Link className="pill small" href="/contact">
+          <HeaderLink className="pill small" href="/contact">
             Let’s talk <ArrowUpRight size={19} />
-          </Link>
+          </HeaderLink>
         </div>
       </div>
     </header>
