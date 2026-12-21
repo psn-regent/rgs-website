@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
@@ -59,15 +59,50 @@ export function Logo() {
 export function Header() {
   const pathname = usePathname();
   const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    function updateHeader() {
+  const [dark, setDark] = useState(pathname === "/");
+  useLayoutEffect(() => {
+    const bar = header.current!.firstElementChild!;
+    const main = document.querySelector("main")!;
+    let frame = 0;
+    function measure() {
+      frame = 0;
       if (window.scrollY > 64) setCompact(true);
       else if (window.scrollY < 12) setCompact(false);
+      // Sample the middle of the visible bar, including when it is shrinking.
+      const line = bar.getBoundingClientRect().height / 2;
+      if (main.getBoundingClientRect().top > line) {
+        setDark(pathname === "/");
+        return;
+      }
+      const bands = document.querySelectorAll(
+        "main .hero,main .night,main .enquire,footer",
+      );
+      setDark(
+        Array.from(bands).some((band) => {
+          const box = band.getBoundingClientRect();
+          return box.top <= line && box.bottom > line;
+        }),
+      );
     }
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
-  }, []);
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    const sizes = new ResizeObserver(schedule);
+    sizes.observe(bar);
+    sizes.observe(main);
+    const content = new MutationObserver(schedule);
+    content.observe(main, { childList: true, subtree: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("pageshow", schedule);
+    measure();
+    return () => {
+      sizes.disconnect();
+      content.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("pageshow", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null),
@@ -96,6 +131,7 @@ export function Header() {
     <header
       className="header"
       data-compact={compact}
+      data-tone={dark ? "dark" : "light"}
       ref={header}
       onKeyDown={(e) => {
         if (e.key === "Escape") {

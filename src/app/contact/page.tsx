@@ -1,9 +1,10 @@
 import { pilots } from "@/content/pilots";
 import { Questions } from "@/components/chapters";
-import { Mail, Phone, MapPin } from "lucide-react";
+import Image from "next/image";
+import { Mail, Phone, MapPin, ArrowUpRight, Clock3 } from "lucide-react";
 import { site, pages } from "@/content/site";
 import { menuServices } from "@/content/services";
-import { PageHead } from "@/components/ui";
+import { Crumbs } from "@/components/ui";
 import { Draft } from "./draft";
 import { meta } from "@/lib/seo";
 export const metadata = meta("/contact", pages.contact);
@@ -22,47 +23,86 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
     : "";
   return (
     <>
-      <PageHead label="Contact" path="/contact" {...pages.contact} />
-      <div className="wrap section communication">
-        <section>
-          <p className="kicker">Regent Global Services</p>
-          <h2>Get in touch</h2>
-          <address className="contact-info">
-            <a href={"mailto:" + site.email}>
-              <Mail />
-              {site.email}
-            </a>
-            <a href={"tel:" + site.phone.replaceAll(" ", "")}>
-              <Phone />
-              {site.phone}
-            </a>
-            <div>
-              <MapPin />
-              <div>
-                {site.office.map((line) => (
-                  <span key={line} className="block">
-                    {line}
+      <section className="contact-intro">
+        <div className="wrap">
+          <Crumbs items={[["Contact", "/contact"]]} />
+          <div className="conversation">
+            <div className="contact-title">
+              <p className="kicker">Contact Regent Global Services</p>
+              <h1>
+                {pages.contact.h1.split(" ")[0]}{" "}
+                <em className="editorial">
+                  {pages.contact.h1.split(" ").slice(1).join(" ")}
+                </em>
+              </h1>
+              <p className="lead">{pages.contact.description}</p>
+              <address>
+                <a href={"mailto:" + site.email}>
+                  <span>
+                    <Mail size={22} />
                   </span>
-                ))}
-              </div>
+                  <div>
+                    <small>Email our team</small>
+                    {site.email}
+                  </div>
+                  <ArrowUpRight size={20} />
+                </a>
+                <a href={"tel:" + site.phone.replaceAll(" ", "")}>
+                  <span>
+                    <Phone size={22} />
+                  </span>
+                  <div>
+                    <small>Call Kochi</small>
+                    {site.phone}
+                  </div>
+                  <ArrowUpRight size={20} />
+                </a>
+              </address>
+              <a className="text-link" href="#times">
+                <Clock3 size={19} />
+                Compare London & Kochi times
+              </a>
             </div>
-          </address>
-          <div className="guide">
-            <h3>A useful first message</h3>
-            <p>
-              Tell us which team is affected, when the next intake or deadline
-              falls and what a good result would look like. A public link or a
-              fictional example can help us follow the journey.
-            </p>
+            <Draft
+              key={service?.slug + initial}
+              topic={service?.name}
+              initial={initial}
+            />
           </div>
-        </section>
-        <Draft
-          key={service?.slug + initial}
-          topic={service?.name}
-          initial={initial}
+        </div>
+      </section>
+      <section className="night visit">
+        <Image
+          src="/art/kochi.webp"
+          width={2172}
+          height={724}
+          unoptimized
+          alt=""
         />
-      </div>
-      <div className="tint">
+        <div className="wrap section">
+          <p className="kicker">Where we work</p>
+          <h2>Our Kochi office</h2>
+          <address>
+            {site.office.map((line) => (
+              <span className="block" key={line}>
+                {line}
+              </span>
+            ))}
+          </address>
+          <a
+            className="text-link"
+            href={
+              "https://www.google.com/maps/search/?api=1&query=" +
+              encodeURIComponent(site.office.join(", "))
+            }
+          >
+            <MapPin size={19} />
+            View on Google Maps
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </section>
+      <div>
         <Questions
           label="Planning the conversation"
           heading="Who should be involved?"

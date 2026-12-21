@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ArrowUpRight, Copy } from "lucide-react";
+import { ArrowUpRight, Copy, Send, ChevronDown, Wand2 } from "lucide-react";
 import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
 export function Draft({ topic, initial }: { topic?: string; initial: string }) {
@@ -22,35 +22,40 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
     }
   }
   return (
-    <section className="sheet">
-      <h2>Start a conversation</h2>
-      <p>
-        Prepare a draft, then review and send it in your email app. Please leave
-        out student and staff details.
-      </p>
+    <section className="compose">
+      <div className="compose-title">
+        <h2>Write to us</h2>
+        <Send size={30} strokeWidth={1.5} />
+      </div>
+      <p>Prepare a draft here. Review and send it from your email app.</p>
       <label>
         Your topic
-        <select
-          value={subject}
-          onChange={(e) => {
-            setSubject(e.target.value);
-            setStatus("");
-          }}
-        >
-          {[
-            "General enquiry",
-            ...menuServices.map((s) => s.name),
-            "Careers",
-            "Website accessibility",
-          ].map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
+        <span className="topic-field">
+          <select
+            value={subject}
+            onChange={(e) => {
+              setSubject(e.target.value);
+              setStatus("");
+            }}
+          >
+            {[
+              "General enquiry",
+              ...menuServices.map((s) => s.name),
+              "Careers",
+              "Website accessibility",
+            ].map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+          <ChevronDown size={20} />
+        </span>
       </label>
       <label>
         How can we help?
         <textarea
-          rows={5}
+          placeholder="Tell us what’s happening, who it affects and what you’d like to change."
+          aria-describedby="message-note"
+          rows={4}
           maxLength={500}
           value={body}
           onChange={(e) => {
@@ -59,7 +64,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
           }}
         />
       </label>
-      <div className="flex items-center justify-between gap-4 flex-wrap">
+      <div className="compose-tools">
         {!body && (
           <button
             type="button"
@@ -71,14 +76,18 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
               setStatus("");
             }}
           >
+            <Wand2 size={17} />
             Use a starter template
           </button>
         )}
         <span className="text-sm">{body.length} / 500</span>
       </div>
-      <div className="flex flex-wrap items-center gap-5 mt-6">
+      <p id="message-note">
+        Please leave out personal records and staff or student details.
+      </p>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-5">
         <a
-          className="pill"
+          className="pill light"
           href={
             "mailto:" +
             site.email +

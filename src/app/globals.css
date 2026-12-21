@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./inside.css";
 @import "./features.css";
+@import "./company.css";
+@import "./services.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
@@ -266,6 +268,31 @@ a[href="#services"].pill:hover svg {
   z-index: 15;
   pointer-events: none;
   color: white;
+  transition: color 0.22s ease;
+}
+.header[data-tone="light"] {
+  color: var(--ink);
+}
+.header[data-tone="light"] .header-in:before {
+  background: #fffffffa;
+  border-bottom-color: #cddfeacc;
+}
+.header[data-tone="light"] .pill.small {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.header[data-tone="light"] .pill.small:hover {
+  background: var(--ink);
+}
+.header[data-tone="light"] .logo:after {
+  opacity: 0;
+}
+.header[data-tone="light"] .logo img {
+  filter: none;
+}
+.header[data-tone="light"] .navlink:after {
+  background: var(--teal);
 }
 .header-in {
   pointer-events: auto;
@@ -284,14 +311,20 @@ a[href="#services"].pill:hover svg {
   z-index: -1;
   background: var(--night);
   border-bottom: 1px solid #ffffff21;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 .header[data-compact="true"] .header-in {
   min-height: 4.05rem;
 }
 .header[data-compact="true"] .header-in:before {
-  background: #031629fa;
   backdrop-filter: blur(18px);
   box-shadow: 0 5px 25px #04172c24;
+}
+.header[data-tone="dark"][data-compact="true"] .header-in:before {
+  background: #031629fa;
 }
 .header .pill.small {
   background: transparent;
@@ -321,6 +354,7 @@ a[href="#services"].pill:hover svg {
   mask: url("/regent.png") center/contain no-repeat;
   background: white;
   clip-path: inset(0 0 0 29%);
+  transition: opacity 0.2s ease;
 }
 .header[data-compact="true"] .logo {
   width: 6rem;

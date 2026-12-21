@@ -1,0 +1,75 @@
+import { test, expect, type Page } from "@playwright/test";
+
+async function checkBar(page: Page, tone: "dark" | "light") {
+  await expect(page.locator("header")).toHaveAttribute("data-tone", tone);
+  // Check the painted bar too, since the compact and light selectors overlap.
+  const channel = await page
+    .locator(".header-in")
+    .evaluate((el) =>
+      parseInt(
+        getComputedStyle(el, "::before").backgroundColor.match(/\d+/)![0],
+      ),
+    );
+  if (tone === "light") expect(channel).toBeGreaterThan(235);
+  else expect(channel).toBeLessThan(30);
+}
+async function scrollTo(page: Page, selector: string, tone: "dark" | "light") {
+  await page
+    .locator(selector)
+    .first()
+    .evaluate((el) =>
+      window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top + 3),
+    );
+  await checkBar(page, tone);
+}
+test("The header follows the section on scroll, backtracking and route changes", async ({
+  page,
+}) => {
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto("/");
+    await checkBar(page, "dark");
+    await scrollTo(page, "#journey", "light");
+    await scrollTo(page, ".explorer", "dark");
+    await scrollTo(page, "#services", "light");
+    await scrollTo(page, "footer", "dark");
+    await scrollTo(page, "#journey", "light");
+    await page.locator(".header .logo").click();
+    await page.goto("/about");
+    await checkBar(page, "light");
+    await page.getByRole("button", { name: "Creative & recruitment" }).click();
+    await expect(page.locator(".team-profile")).toContainText("evening study");
+    await scrollTo(page, ".night", "dark");
+    await scrollTo(page, ".quality", "light");
+    await page.goto("/contact");
+    await checkBar(page, "light");
+    await scrollTo(page, ".visit", "dark");
+    await scrollTo(page, ".questions", "light");
+  }
+});
+test("Each service has its own working example", async ({ page }) => {
+  const cases = [
+    ["student-management-systems", "Missing module", "Review needed"],
+    ["digital-learning", "Tutor view", "Check the Group B link"],
+    ["admissions-support", "Missing evidence", "Ask for one item"],
+    ["student-records", "After return", "From 7 October"],
+    ["managed-it", "Several rooms", "Coordinate a shared incident"],
+    ["campus-support", "Callback", "Confirm the best callback route"],
+    ["web-development", "Mobile", "On a phone, the intake"],
+    ["digital-marketing", "Applied", "Your application is in"],
+  ];
+  for (const [slug, label, result] of cases) {
+    await page.goto("/services/" + slug);
+    await checkBar(page, "light");
+    const control = page.getByRole("button", { name: label, exact: true });
+    await control.focus();
+    await control.press("Space");
+    await expect(control).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      page.locator("main").getByText(result, { exact: false }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Talk to our team" }),
+    ).toHaveCount(1);
+  }
+});

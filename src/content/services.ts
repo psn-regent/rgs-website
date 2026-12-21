@@ -2,6 +2,15 @@
 export type Service = {
   slug: string;
   image: string;
+  layout:
+    | "platforms"
+    | "learning"
+    | "admissions"
+    | "records"
+    | "it"
+    | "campus-support"
+    | "web"
+    | "marketing";
   name: string;
   title: string;
   description: string;
@@ -19,6 +28,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "student-management-systems",
+    layout: "platforms",
     image: "platforms",
     name: "Student management systems",
     title: "Student Management Systems & Integration",
@@ -69,6 +79,7 @@ export const services: Service[] = [
   },
   {
     slug: "digital-learning",
+    layout: "learning",
     image: "learning",
     name: "Digital learning platforms",
     title: "LMS & Virtual Learning Environment Support",
@@ -119,6 +130,7 @@ export const services: Service[] = [
   },
   {
     slug: "admissions-support",
+    layout: "admissions",
     image: "admissions",
     name: "Admissions support",
     title: "Outsourced Admissions Support for UK Colleges",
@@ -169,6 +181,7 @@ export const services: Service[] = [
   },
   {
     slug: "student-records",
+    layout: "records",
     image: "records",
     name: "Student records & registry",
     title: "Student Records & Registry Support",
@@ -219,6 +232,7 @@ export const services: Service[] = [
   },
   {
     slug: "managed-it",
+    layout: "it",
     image: "it",
     name: "Managed IT & infrastructure",
     title: "Remote IT Support & Infrastructure Services",
@@ -269,6 +283,7 @@ export const services: Service[] = [
   },
   {
     slug: "campus-support",
+    layout: "campus-support",
     image: "campus-support",
     name: "Campus & switchboard support",
     title: "Virtual Switchboard & Campus Administration",
@@ -319,6 +334,7 @@ export const services: Service[] = [
   },
   {
     slug: "web-development",
+    layout: "web",
     image: "web",
     name: "Website design & development",
     title: "Education Website Design & Development",
@@ -369,6 +385,7 @@ export const services: Service[] = [
   },
   {
     slug: "digital-marketing",
+    layout: "marketing",
     image: "marketing",
     name: "Digital marketing & creative",
     title: "Education Marketing, CRM & Creative Services",
