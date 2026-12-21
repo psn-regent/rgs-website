@@ -3,6 +3,7 @@
 @import "./features.css";
 @import "./company.css";
 @import "./services.css";
+@import "./organisation.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
@@ -373,7 +374,7 @@ a[href="#services"].pill:hover svg {
 #main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 2.8vw, 3.4rem);
+  gap: clamp(1rem, 2vw, 2.6rem);
 }
 .navlink {
   position: relative;
@@ -392,6 +393,44 @@ a[href="#services"].pill:hover svg {
 }
 .header-actions {
   gap: clamp(0.7rem, 1.4vw, 1.75rem);
+}
+.compact-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.company-toggle.navlink {
+  margin-inline: -0.45rem -0.75rem;
+}
+.small-menu {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  translate: -50% 0;
+  min-width: max-content;
+  color: var(--ink);
+  background: white;
+  padding: 0.65rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--rule);
+  box-shadow: 0 22px 48px -12px #02152742;
+  animation: enter 0.28s both;
+}
+.small-menu a {
+  display: flex;
+  align-items: center;
+  padding: 0.9rem;
+  gap: 1rem;
+  border-radius: 0.8rem;
+  font-weight: 620;
+}
+.small-menu a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--mist);
+}
+.small-menu small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--text);
 }
 #service-list {
   position: absolute;
@@ -427,6 +466,21 @@ a[href="#services"].pill:hover svg {
   min-height: 5.25rem;
   padding: 0.8rem;
   border-radius: 1rem;
+}
+@container mast (width > 65rem) {
+  .mega-item:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    border: 1px solid var(--rule);
+    min-height: 4.65rem;
+  }
+  .mega-item:last-child:nth-child(odd) > span:last-child {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
 }
 .mega-item strong {
   font-size: clamp(0.94rem, 1.15vw, 1.1rem);
@@ -1053,7 +1107,7 @@ footer .foot-story {
     gap: 1rem;
   }
   #main-nav {
-    gap: 1.65rem;
+    gap: 1rem;
   }
   .hero h1 {
     font-size: 7vw;
@@ -1070,7 +1124,7 @@ footer .foot-story {
     --header: 5rem;
   }
 }
-@container mast (max-width:60rem) {
+@container mast (max-width:65rem) {
   #main-nav {
     display: none;
   }
@@ -1112,6 +1166,30 @@ footer .foot-story {
   }
   .header-actions {
     margin-left: auto;
+  }
+  .compact-nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .company-toggle.navlink {
+    margin: 0;
+    justify-content: center;
+  }
+  .compact-nav > button:first-child {
+    grid-column: 1/-1;
+  }
+  .small-menu {
+    position: static;
+    grid-column: 1/-1;
+    translate: none;
+    box-shadow: none;
+    min-width: 0;
+    background: var(--mist);
+    padding: 0.25rem;
+    border: none;
+  }
+  .small-menu a {
+    padding: 0.8rem;
   }
   #service-list {
     position: static;

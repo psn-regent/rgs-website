@@ -7,6 +7,19 @@ export type Pilot = {
 };
 // Examples for discussion with campus leads, never customer results.
 export const pilots: Record<string, Pilot> = {
+  "business-process-outsourcing": {
+    title: "One morning’s queue",
+    trial:
+      "Build a small batch of fictional applications, including a duplicate, an incomplete file and one urgent case. Let both teams work through the same checklist before comparing their handovers.",
+    review:
+      "Check whether both teams flagged the same cases and whether the person receiving the list could act without reopening every file.",
+    priorities: [
+      "Prepare a queue for a busy intake",
+      "Agree UK handover times and escalation routes",
+      "Review accuracy and repeat work",
+    ],
+    guide: "admissions-queues",
+  },
   "student-management-systems": {
     title: "A late enrolment, end to end",
     trial:

@@ -5,6 +5,7 @@ import { Crumbs, Art } from "@/components/ui";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
 import {
+  Queue,
   Connections,
   Classroom,
   Intake,
@@ -16,6 +17,7 @@ import {
 } from "./demos";
 
 const headings: Record<Service["layout"], [string, string]> = {
+  bpo: ["Education BPO", "How we run a shared queue"],
   platforms: ["Systems integration", "Where the systems connect"],
   learning: ["Digital learning", "Inside a teaching term"],
   admissions: ["UK admissions", "From application to offer"],
@@ -58,6 +60,18 @@ export function Opening({ s }: { s: Service }) {
     </div>
   );
   switch (s.layout) {
+    case "bpo":
+      return (
+        <section className="svc-top tint">
+          <div className="wrap">
+            {crumb}
+            <div className="svc-split">
+              {pitch}
+              <Queue />
+            </div>
+          </div>
+        </section>
+      );
     case "platforms":
       return (
         <section className="svc-top map-top">
@@ -243,6 +257,7 @@ export function Capabilities({ s }: { s: Service }) {
           <div>{entries}</div>
         </section>
       );
+    case "bpo":
     case "admissions":
     case "web":
       return (

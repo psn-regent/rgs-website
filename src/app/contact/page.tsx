@@ -11,12 +11,14 @@ export const metadata = meta("/contact", pages.contact);
 export default async function Contact({ searchParams }: PageProps<"/contact">) {
   const query = await searchParams;
   const service = menuServices.find((s) => s.name === query.service);
+  const topic = query.product === "EmpSure" ? "EmpSure" : service?.name;
   const items = [query.item].flat();
-  const selected = service
-    ? pilots[service.slug].priorities.filter((_, i) =>
-        items.includes(String(i)),
-      )
-    : [];
+  const selected =
+    topic !== "EmpSure" && service
+      ? pilots[service.slug].priorities.filter((_, i) =>
+          items.includes(String(i)),
+        )
+      : [];
   const initial = selected.length
     ? "We’d like to discuss the following priorities with your team.\n\n" +
       selected.map((item) => "• " + item).join("\n")
@@ -63,11 +65,7 @@ export default async function Contact({ searchParams }: PageProps<"/contact">) {
                 Compare London & Kochi times
               </a>
             </div>
-            <Draft
-              key={service?.slug + initial}
-              topic={service?.name}
-              initial={initial}
-            />
+            <Draft key={topic + initial} topic={topic} initial={initial} />
           </div>
         </div>
       </section>

@@ -35,6 +35,10 @@ for (const mobile of [false, true]) {
       "/about",
       "/services",
       "/services/admissions-support",
+      "/services/business-process-outsourcing",
+      "/team",
+      "/sustainability",
+      "/products/empsure",
       "/",
       "/",
     ];
@@ -50,6 +54,10 @@ for (const mobile of [false, true]) {
       if (mobile) await page.getByRole("button", { name: "Open menu" }).click();
       if (path.startsWith("/services"))
         await page.locator(".services-nav button").click();
+      if (path === "/team" || path === "/sustainability")
+        await page.getByRole("button", { name: "More about RGS" }).click();
+      if (path.startsWith("/products"))
+        await page.getByRole("button", { name: "Products" }).click();
       const menu =
         path === "/contact" && !mobile ? ".header-actions" : "#main-nav";
       await page.locator(menu + ' a[href="' + path + '"]').click();

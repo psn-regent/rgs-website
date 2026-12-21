@@ -186,6 +186,9 @@ export function Footer() {
             <h2>Company</h2>
             {[
               ["/about", "About us"],
+              ["/team", "Our team"],
+              ["/sustainability", "Sustainability"],
+              ["/products/empsure", "EmpSure"],
               ["/insights", "Insights"],
               ["/careers", "Careers"],
               ["/contact", "Contact us"],

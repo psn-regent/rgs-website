@@ -39,7 +39,7 @@ export const home = {
       image: "learning",
     },
   ],
-  servicesHeading: "Eight ways we can help.",
+  servicesHeading: "Nine ways we can help.",
 };
 
 export const pages = {
@@ -47,13 +47,31 @@ export const pages = {
     title: "Services for Colleges & Universities",
     h1: "Our services",
     description:
-      "Explore eight ways we support higher education teams, from student systems and admissions to IT, websites and digital marketing.",
+      "Explore nine ways we support higher education teams, from student systems and admissions to IT, marketing and business process outsourcing.",
   },
   about: {
     title: "About RGS",
     h1: "The people behind the systems.",
     description:
       "Meet Regent Global Services, a team in Kochi bringing education technology and day-to-day student services together.",
+  },
+  team: {
+    title: "Our Team & Leadership",
+    h1: "Meet the team.",
+    description:
+      "Meet the people behind Regent Global Services in Kochi and see how our education, technology and creative teams work together.",
+  },
+  sustainability: {
+    title: "Sustainability in Education Operations",
+    h1: "Small changes, every intake.",
+    description:
+      "Explore how education teams can cut repeat printing, design lighter digital services and keep essential information accessible to students.",
+  },
+  "products/empsure": {
+    title: "EmpSure HR & People Management Software",
+    h1: "EmpSure",
+    description:
+      "Explore EmpSure, the people management platform from Regent Global Services for hiring, onboarding, attendance, leave and payroll.",
   },
   insights: {
     title: "Education Insights",

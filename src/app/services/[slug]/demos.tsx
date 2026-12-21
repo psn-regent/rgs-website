@@ -410,3 +410,53 @@ export function FollowUp() {
     </section>
   );
 }
+
+export function Queue() {
+  const [active, choose] = useState(0);
+  const examples = [
+    [
+      "Complete file",
+      "Check the required fields, record the evidence and mark the file ready for review.",
+      "Review the recommendation and make the admissions decision.",
+    ],
+    [
+      "Missing item",
+      "Request just the outstanding transcript and set a follow-up date.",
+      "Decide whether to extend the deadline if the transcript arrives late.",
+    ],
+    [
+      "Conflicting dates",
+      "Pause the update and flag both dates with their sources for the registry lead.",
+      "Confirm the correct date and authorise the record change.",
+    ],
+  ];
+  return (
+    <div className="handoff-card">
+      <p className="kicker">Sample work queue</p>
+      <Choices
+        name="Choose a case"
+        items={examples.map(([label]) => label)}
+        active={active}
+        choose={choose}
+      />
+      <div aria-live="polite" aria-atomic="true">
+        <dl key={active}>
+          <div>
+            <dt>
+              <ListChecks size={22} />
+              RGS team
+            </dt>
+            <dd>{examples[active][1]}</dd>
+          </div>
+          <div>
+            <dt>
+              <GraduationCap size={22} />
+              Your institution
+            </dt>
+            <dd>{examples[active][2]}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  );
+}

@@ -56,6 +56,11 @@ test("Each service has its own working example", async ({ page }) => {
     ["managed-it", "Several rooms", "Coordinate a shared incident"],
     ["campus-support", "Callback", "Confirm the best callback route"],
     ["web-development", "Mobile", "On a phone, the intake"],
+    [
+      "business-process-outsourcing",
+      "Conflicting dates",
+      "authorise the record change",
+    ],
     ["digital-marketing", "Applied", "Your application is in"],
   ];
   for (const [slug, label, result] of cases) {

@@ -23,6 +23,9 @@ import {
   Headset,
   PanelsTopLeft,
   Megaphone,
+  Workflow,
+  UsersRound,
+  Leaf,
 } from "lucide-react";
 import { PreferencesButton } from "./experience";
 import { menuServices } from "@/content/services";
@@ -30,12 +33,21 @@ import { site } from "@/content/site";
 export const links = [
   ["/", "Home"],
   ["/services", "Services"],
+  ["/products", "Products"],
   ["/about", "About us"],
   ["/insights", "Insights"],
   ["/careers", "Careers"],
 ];
 
+const company = [
+  { href: "/team", label: "Our team", icon: UsersRound },
+  { href: "/sustainability", label: "Sustainability", icon: Leaf },
+];
 const categories = {
+  "business-process-outsourcing": [
+    Workflow,
+    "Document checks, updates & handovers",
+  ],
   "student-management-systems": [
     Database,
     "Student portals, data & integrations",
@@ -127,13 +139,12 @@ export function Header() {
       cancelAnimationFrame(frame);
     };
   }, [pathname]);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const header = useRef<HTMLElement>(null),
-    button = useRef<HTMLButtonElement>(null),
     menu = useRef<HTMLButtonElement>(null);
   function close() {
-    setOpen(false);
+    setOpen(null);
     setMobile(false);
   }
   useEffect(() => {
@@ -142,7 +153,7 @@ export function Header() {
   useEffect(() => {
     function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) close();
-      else if (!(e.target as Element).closest(".services-nav")) setOpen(false);
+      else if (!(e.target as Element).closest(".nav-group")) setOpen(null);
     }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("focusin", outside);
@@ -160,8 +171,12 @@ export function Header() {
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           if (open) {
-            setOpen(false);
-            button.current?.focus();
+            setOpen(null);
+            header.current
+              ?.querySelector<HTMLButtonElement>(
+                'button[aria-controls="' + open + '"]',
+              )
+              ?.focus();
           } else if (mobile) {
             close();
             menu.current?.focus();
@@ -183,80 +198,138 @@ export function Header() {
           aria-expanded={mobile}
           onClick={() => {
             setMobile(!mobile);
-            setOpen(false);
+            setOpen(null);
           }}
         >
           {mobile ? <X /> : <Menu />}
         </button>
         <nav aria-label="Main" id="main-nav" data-open={mobile}>
-          {links.map(([href, name]) =>
-            href !== "/services" ? (
+          {links.map(([href, name]) => {
+            const services = href === "/services";
+            const products = href === "/products";
+            const about = href === "/about";
+            const link = (
               <HeaderLink
                 className="navlink"
                 key={href}
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                onFocus={() => setOpen(false)}
+                data-active={
+                  about && company.some((item) => item.href === pathname)
+                }
+                onFocus={() => setOpen(null)}
               >
                 {name}
               </HeaderLink>
-            ) : (
-              <div key={href} className="services-nav">
+            );
+            if (!services && !products && !about) return link;
+            const id = services
+              ? "service-list"
+              : products
+                ? "product-list"
+                : "company-list";
+            return (
+              <div
+                key={href}
+                className={
+                  services ? "nav-group services-nav" : "nav-group compact-nav"
+                }
+              >
+                {about && link}
                 <button
                   type="button"
-                  className="navlink"
-                  ref={button}
-                  aria-expanded={open}
-                  aria-controls="service-list"
-                  data-active={pathname.startsWith("/services")}
-                  onClick={() => setOpen(!open)}
+                  className={about ? "navlink company-toggle" : "navlink"}
+                  aria-label={about ? "More about RGS" : undefined}
+                  aria-expanded={open === id}
+                  aria-controls={id}
+                  data-active={!about && pathname.startsWith(href)}
+                  onFocus={() => setOpen((prev) => (prev === id ? prev : null))}
+                  onClick={() => setOpen(open === id ? null : id)}
                 >
-                  Services <ChevronDown size={16} strokeWidth={2} />
+                  {!about && name} <ChevronDown size={16} strokeWidth={2} />
                 </button>
-                <div id="service-list" hidden={!open}>
-                  <HeaderLink href="/services" className="all-link">
-                    <Image
-                      src="/art/lightbook.webp"
-                      width={220}
-                      height={220}
-                      unoptimized
-                      alt=""
-                    />
-                    <strong>Where can we help?</strong>
-                    <span>
-                      All services <ArrowRight size={18} />
-                    </span>
-                  </HeaderLink>
-                  <div className="mega-links">
-                    {menuServices.map((s) => {
-                      const [Icon, caption] =
-                        categories[s.slug as keyof typeof categories];
-                      return (
-                        <HeaderLink
-                          className="mega-item"
-                          key={s.slug}
-                          href={"/services/" + s.slug}
-                          aria-current={
-                            pathname === "/services/" + s.slug
-                              ? "page"
-                              : undefined
-                          }
-                        >
-                          <span className="tile">
-                            <Icon size={22} strokeWidth={1.65} />
-                          </span>
-                          <span>
-                            <strong>{s.name}</strong>
-                            <small>{caption}</small>
-                          </span>
-                        </HeaderLink>
-                      );
-                    })}
-                  </div>
+                <div
+                  id={id}
+                  className={services ? undefined : "small-menu"}
+                  hidden={open !== id}
+                >
+                  {services ? (
+                    <>
+                      <HeaderLink href="/services" className="all-link">
+                        <Image
+                          src="/art/lightbook.webp"
+                          width={220}
+                          height={220}
+                          unoptimized
+                          alt=""
+                        />
+                        <strong>Where can we help?</strong>
+                        <span>
+                          All services <ArrowRight size={18} />
+                        </span>
+                      </HeaderLink>
+                      <div className="mega-links">
+                        {menuServices.map((s) => {
+                          const [Icon, caption] =
+                            categories[s.slug as keyof typeof categories];
+                          return (
+                            <HeaderLink
+                              className="mega-item"
+                              key={s.slug}
+                              href={"/services/" + s.slug}
+                              aria-current={
+                                pathname === "/services/" + s.slug
+                                  ? "page"
+                                  : undefined
+                              }
+                            >
+                              <span className="tile">
+                                <Icon size={22} strokeWidth={1.65} />
+                              </span>
+                              <span>
+                                <strong>{s.name}</strong>
+                                <small>{caption}</small>
+                              </span>
+                            </HeaderLink>
+                          );
+                        })}
+                      </div>
+                    </>
+                  ) : products ? (
+                    <HeaderLink
+                      href="/products/empsure"
+                      aria-current={
+                        pathname === "/products/empsure" ? "page" : undefined
+                      }
+                    >
+                      <span>
+                        <Image
+                          src="/empsure.svg"
+                          alt="EmpSure"
+                          width={117}
+                          height={25}
+                          unoptimized
+                        />
+                        <small>HR &amp; people management</small>
+                      </span>
+                      <ArrowUpRight size={18} />
+                    </HeaderLink>
+                  ) : (
+                    company.map(({ href, label, icon: Icon }) => (
+                      <HeaderLink
+                        href={href}
+                        key={href}
+                        aria-current={pathname === href ? "page" : undefined}
+                      >
+                        <Icon size={20} />
+                        {label}
+                      </HeaderLink>
+                    ))
+                  )}
                 </div>
               </div>
-            ),
-          )}
+            );
+          })}
           <HeaderLink className="mobile-contact navlink" href="/contact">
             Contact us <ArrowUpRight size={18} />
           </HeaderLink>

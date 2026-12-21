@@ -32,9 +32,17 @@ export default function About() {
                 universities on the technology and everyday decisions that shape
                 a student’s experience.
               </p>
-              <a className="text-link" href="#perspective">
-                Get to know us <MoveDown size={17} />
-              </a>
+              <div className="flex flex-wrap gap-x-6">
+                <a className="text-link" href="#perspective">
+                  Get to know us <MoveDown size={17} />
+                </a>
+                <Link className="text-link" href="/team">
+                  Our team <ArrowUpRight size={17} />
+                </Link>
+                <Link className="text-link" href="/sustainability">
+                  Sustainability <ArrowUpRight size={17} />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

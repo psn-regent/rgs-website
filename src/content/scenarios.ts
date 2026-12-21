@@ -69,6 +69,14 @@ export const situations = [
     check:
       "Could a prospective student explain what will happen after pressing submit?",
   },
+  {
+    label: "The backlog keeps growing",
+    action: "Separate routine checks from decisions",
+    intro:
+      "Take one day’s incoming work and group it by the next action. Which items could a colleague finish with a checklist, and which need a decision from someone on campus?",
+    recommendation: ["business-process-outsourcing", "admissions-support"],
+    check: "Could your team pick up the exceptions from a single handover?",
+  },
 ];
 
 export const teams = [

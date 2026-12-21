@@ -41,6 +41,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
             {[
               "General enquiry",
               ...menuServices.map((s) => s.name),
+              "EmpSure",
               "Careers",
               "Website accessibility",
             ].map((s) => (

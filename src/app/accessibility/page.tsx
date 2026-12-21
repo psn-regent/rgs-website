@@ -38,9 +38,14 @@ export default function Accessibility() {
             both cities to the current time.
           </p>
           <p>
+            On the Sustainability page, use the arrow keys to adjust each slider
+            in the paper calculator. Home and End move to the smallest and
+            largest values. Reset example restores the starting figures.
+          </p>
+          <p>
             If you prefer to browse a list, the{" "}
-            <a href="/services">services directory</a> includes all eight areas
-            of work. Every slide topic is available there too.
+            <a href="/services">services directory</a> includes all areas of
+            work. Every slide topic is available there too.
           </p>
           <h2>Reading at your own pace</h2>
           <p>

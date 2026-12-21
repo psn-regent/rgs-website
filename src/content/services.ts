@@ -10,6 +10,7 @@ export type Service = {
     | "it"
     | "campus-support"
     | "web"
+    | "bpo"
     | "marketing";
   name: string;
   title: string;
@@ -433,6 +434,65 @@ export const services: Service[] = [
       ],
     ],
     related: "web-development",
+  },
+  {
+    slug: "business-process-outsourcing",
+    layout: "bpo",
+    image: "bpo",
+    name: "Business process outsourcing (BPO)",
+    title: "Business Process Outsourcing (BPO) for Education",
+    description:
+      "Outsource document checks, data entry, enquiry follow-up and reporting to a team in Kochi that works around UK college and university deadlines.",
+    summary:
+      "Hand over a recurring queue of checks, updates or follow-ups and keep decisions with your team.",
+    overview:
+      "We run an agreed part of your back office from Kochi. Start with an admissions inbox, a weekly records check or a follow-up list. Your team sets the rules and receives a handover showing completed work, exceptions and approaching deadlines.",
+    h1: "Business process outsourcing for education",
+    intro:
+      "It’s Monday morning and the weekend’s applications are waiting. What if your first task was to review the few that need your judgement? Our team can check the files, update the queue and flag the decisions for you.",
+    example: [
+      "One inbox, two different deadlines",
+      "Suppose a UK college needs to confirm places on Friday while next term’s enquiries are still coming in. We sort the inbox by intake, check the urgent files first and send agreed reminders. At the London handover, the admissions lead sees which files are ready and which need a decision before Friday.",
+    ],
+    scope: [
+      [
+        "Define the queue",
+        "Choose a process with a clear start and finish. Agree which cases belong in the queue, who assigns them and what makes an item urgent.",
+      ],
+      [
+        "Check and update",
+        "Use your checklist to review documents, enter agreed fields and reconcile totals with the source. Record the action against the case so the next colleague can pick it up.",
+      ],
+      [
+        "Follow up on gaps",
+        "Send an approved message for missing information. Route conflicting evidence, sensitive enquiries and policy questions to your named lead.",
+      ],
+      [
+        "Review the handover",
+        "Track completed cases, the age of open items and the reasons work comes back. Review a sample together and adjust the checklist before widening the scope.",
+      ],
+    ],
+    handover:
+      "Bring a blank checklist, a typical weekly volume and the date of your next peak. We’ll map a handover around your working hours and identify the decisions only your team can make.",
+    faq: [
+      [
+        "How does a Kochi team cover UK hours?",
+        "We agree a daily overlap in UK local time, including what happens when the clocks change. A named contact on each side reviews urgent cases before the agreed cut-off.",
+      ],
+      [
+        "Can we outsource just the intake peak?",
+        "Yes. We can plan a time-limited queue with a start date, a daily review and a closing handover for any cases still waiting on a response.",
+      ],
+      [
+        "What access would RGS need?",
+        "We first walk through invented cases. Before any live work, we agree which fields and systems are necessary, who can use them, how issues are reported and when access ends. Your team reviews the proposed data handling arrangements.",
+      ],
+      [
+        "How would we check quality?",
+        "Select a sample and have both teams assess it independently. Compare the outcomes, resolve differences and agree what to measure, such as turnaround time and the share of files returned for correction.",
+      ],
+    ],
+    related: "admissions-support",
   },
 ];
 export const serviceBySlug = (slug: string) =>

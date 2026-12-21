@@ -12,6 +12,8 @@ const config: NextConfig = {
       "/services/our-services": "/services",
       "/blogs/our-insights": "/insights",
       "/blog": "/insights",
+      "/products": "/products/empsure",
+      "/services/bpo": "/services/business-process-outsourcing",
     }).map(([source, destination]) => ({
       source,
       destination,
