@@ -399,9 +399,6 @@ a[href="#services"].pill:hover svg {
   display: flex;
   align-items: center;
 }
-.company-toggle.navlink {
-  margin-inline: -0.45rem -0.75rem;
-}
 .small-menu {
   position: absolute;
   top: calc(100% + 1rem);
@@ -1161,19 +1158,10 @@ footer .foot-story {
     margin-left: auto;
   }
   .compact-nav {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-  .company-toggle.navlink {
-    margin: 0;
-    justify-content: center;
-  }
-  .compact-nav > button:first-child {
-    grid-column: 1/-1;
+    display: block;
   }
   .small-menu {
     position: static;
-    grid-column: 1/-1;
     translate: none;
     box-shadow: none;
     min-width: 0;

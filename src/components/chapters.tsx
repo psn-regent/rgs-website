@@ -39,18 +39,18 @@ export function PostGrid({
 const steps = [
   [
     GitBranch,
-    "Map the handover",
-    "Walk us through a case that gets stuck. Together we identify what can move to Kochi, which decisions stay with you and when someone needs a reply.",
+    "Agree when to meet",
+    "We agree when our working hours overlap, which tasks RGS can handle independently and who to contact when a decision can’t wait.",
   ],
   [
     MessagesSquare,
-    "Rehearse a busy day",
-    "Use fictional cases to practise a routine request, a missing document and a decision that can’t wait. Agree who takes each one during UK working hours.",
+    "Test a handover",
+    "Take a sample order that arrives after your office closes. We check the details and flag any questions for your team to answer when they start work.",
   ],
   [
     CheckCheck,
-    "Review the exceptions",
-    "Start with a single project or queue. Review reopened cases, repeated requests and waiting times together before deciding whether to extend the work.",
+    "Check the next shift can act",
+    "We review the first few handovers together. Can the next person see what’s done, who owns the next step and when the customer expects a reply?",
   ],
 ] as const;
 export function Approach() {
@@ -61,7 +61,7 @@ export function Approach() {
           <div>
             <p className="kicker">Working across time zones</p>
             <h2>
-              From Kochi to <em className="editorial">your team.</em>
+              How we work around <em className="editorial">your hours.</em>
             </h2>
           </div>
           <Link className="text-link" href="/about">

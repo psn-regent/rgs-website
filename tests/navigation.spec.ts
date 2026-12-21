@@ -54,8 +54,10 @@ for (const mobile of [false, true]) {
       if (mobile) await page.getByRole("button", { name: "Open menu" }).click();
       if (path.startsWith("/services"))
         await page.locator(".services-nav button").click();
-      if (path === "/team" || path === "/sustainability")
-        await page.getByRole("button", { name: "More about RGS" }).click();
+      if (["/about", "/team", "/sustainability"].includes(path))
+        await page
+          .getByRole("button", { name: "About us", exact: true })
+          .click();
       if (path.startsWith("/products"))
         await page.getByRole("button", { name: "Products" }).click();
       const menu =
@@ -76,7 +78,8 @@ test("Section links, browser history and returning to the top from the logo", as
   await expect(section).toBeInViewport();
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(500);
-  await page.locator('#main-nav a[href="/about"]').click();
+  await page.getByRole("button", { name: "About us", exact: true }).click();
+  await page.getByRole("link", { name: "Discover RGS" }).click();
   await expectPageStart(page, "/about");
   await page.goBack();
   await expect(page).toHaveURL("/#services");
@@ -92,4 +95,38 @@ test("Section links, browser history and returning to the top from the logo", as
   await expect(section).toBeInViewport();
   await page.locator(".header .logo").click();
   await expectPageStart(page, "/");
+});
+
+test("About us has one toggle for its label and chevron", async ({ page }) => {
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    if (width === 390)
+      await page.getByRole("button", { name: "Open menu" }).click();
+    const nav = page.getByRole("navigation", { name: "Main", exact: true });
+    const toggle = nav.getByRole("button", { name: "About us", exact: true });
+    await expect(
+      nav.getByRole("link", { name: "About us", exact: true }),
+    ).toHaveCount(0);
+    await toggle.click({ position: { x: 18, y: 22 } });
+    await expect(page).toHaveURL("/");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(nav.locator("#company-list a")).toHaveText([
+      "Discover RGS",
+      "Our team",
+      "Sustainability",
+    ]);
+    await toggle.locator("svg").click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.locator("svg").click();
+    const discover = nav.getByRole("link", { name: "Discover RGS" });
+    await expect(discover).toHaveAttribute("href", "/about");
+    await discover.click();
+    await expectPageStart(page, "/about");
+    if (width === 390)
+      await page.getByRole("button", { name: "Open menu" }).click();
+    await expect(toggle).toHaveAttribute("data-active", "true");
+    await toggle.press("Enter");
+    await expect(discover).toHaveAttribute("aria-current", "page");
+  }
 });

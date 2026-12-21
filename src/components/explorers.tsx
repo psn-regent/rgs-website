@@ -39,8 +39,9 @@ export function Journey() {
           <br /> <em className="editorial">Four teams.</em>
         </h2>
         <p className="lead">
-          Follow a service visit from the first search to the call on the day.
-          Choose a step to see the work behind each message.
+          Imagine a customer booking an engineer’s visit. Choose a step to see
+          what the customer receives and how RGS supports the company behind the
+          booking.
         </p>
         <div className="switches" role="group" aria-label="Stage of booking">
           {journey.map(({ stage }, i) => (
@@ -97,7 +98,7 @@ export function Explorer({ careers = false }: { careers?: boolean }) {
         <p className="lead">
           {careers
             ? "Explore a sample task for each team. These examples describe the work and are separate from current vacancies."
-            : "Choose the challenge closest to yours. We’ll suggest a first check and the teams that can help."}
+            : "Choose a problem your organisation faces. We’ll show you what to check first and which RGS services could help."}
         </p>
         <div className="explore-grid">
           <div role="group" aria-label={careers ? "Teams" : "Your challenge"}>

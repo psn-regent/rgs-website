@@ -161,8 +161,8 @@ export function Footer() {
               />
             </Link>
             <p className="foot-story">
-              Technology, digital services and business support from Kochi,
-              India.
+              Technology, digital services and business support across
+              industries.
             </p>
             <p>
               {site.office.map((line) => (

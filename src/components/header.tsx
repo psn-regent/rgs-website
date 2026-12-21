@@ -24,6 +24,7 @@ import {
   PanelsTopLeft,
   Megaphone,
   Workflow,
+  Compass,
   UsersRound,
   Leaf,
 } from "lucide-react";
@@ -40,6 +41,7 @@ export const links = [
 ];
 
 const company = [
+  { href: "/about", label: "Discover RGS", icon: Compass },
   { href: "/team", label: "Our team", icon: UsersRound },
   { href: "/sustainability", label: "Sustainability", icon: Leaf },
 ];
@@ -208,21 +210,18 @@ export function Header() {
             const services = href === "/services";
             const products = href === "/products";
             const about = href === "/about";
-            const link = (
-              <HeaderLink
-                className="navlink"
-                key={href}
-                href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                data-active={
-                  about && company.some((item) => item.href === pathname)
-                }
-                onFocus={() => setOpen(null)}
-              >
-                {name}
-              </HeaderLink>
-            );
-            if (!services && !products && !about) return link;
+            if (!services && !products && !about)
+              return (
+                <HeaderLink
+                  className="navlink"
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onFocus={() => setOpen(null)}
+                >
+                  {name}
+                </HeaderLink>
+              );
             const id = services
               ? "service-list"
               : products
@@ -235,18 +234,21 @@ export function Header() {
                   services ? "nav-group services-nav" : "nav-group compact-nav"
                 }
               >
-                {about && link}
                 <button
                   type="button"
-                  className={about ? "navlink company-toggle" : "navlink"}
-                  aria-label={about ? "More about RGS" : undefined}
+                  className="navlink"
                   aria-expanded={open === id}
                   aria-controls={id}
-                  data-active={!about && pathname.startsWith(href)}
+                  data-active={
+                    about
+                      ? company.some((item) => item.href === pathname)
+                      : pathname.startsWith(href)
+                  }
                   onFocus={() => setOpen((prev) => (prev === id ? prev : null))}
                   onClick={() => setOpen(open === id ? null : id)}
                 >
-                  {!about && name} <ChevronDown size={16} strokeWidth={2} />
+                  {name}{" "}
+                  <ChevronDown aria-hidden="true" size={16} strokeWidth={2} />
                 </button>
                 <div
                   id={id}

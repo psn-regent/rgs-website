@@ -72,8 +72,8 @@ export default function Home() {
               "Choose one part of the customer journey, such as a quote request. We’ll follow it through your website, inbox and first reply, then agree the smallest change worth testing.",
             ],
             [
-              "How would a UK team work with Kochi?",
-              "We agree an overlap in UK local time and a daily cut-off for decisions. Your contact sees completed work, open questions and anything due before the next handover.",
+              "Can you work around UK business hours?",
+              "Yes. We agree a daily window in UK local time for calls and decisions, and plan for the seasonal clock changes.",
             ],
             [
               "Do we have to change our systems?",

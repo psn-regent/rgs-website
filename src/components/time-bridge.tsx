@@ -88,10 +88,7 @@ export function TimeBridge() {
         <h2>
           Find a time to <em>talk.</em>
         </h2>
-        <p>
-          Move the slider to compare local times for a call with our team in
-          Kochi.
-        </p>
+        <p>Move the slider to find a call time that works for both teams.</p>
         <button
           className="text-link time-toggle"
           onClick={() => setPaused(!paused)}

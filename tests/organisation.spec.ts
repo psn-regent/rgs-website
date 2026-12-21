@@ -28,7 +28,7 @@ test("Product and company menus support keyboard navigation and a demo enquiry",
   page,
 }) => {
   await page.goto("/");
-  for (const name of ["Products", "More about RGS"]) {
+  for (const name of ["Products", "About us"]) {
     const toggle = page.getByRole("button", { name, exact: true });
     await toggle.press("Enter");
     await expect(toggle).toHaveAttribute("aria-expanded", "true");

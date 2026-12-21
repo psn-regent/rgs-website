@@ -20,7 +20,7 @@ export const journey = [
     title: "Can I change the address?",
     note: "We’ve updated the visit address. Your billing details are unchanged.",
     behind:
-      "The customer wants a different delivery address for this visit only. We check which fields belong to the booking and which belong to the account, then confirm the change reaches the schedule.",
+      "The customer wants the engineer to visit a different address this time. We check which fields belong to the booking and which belong to the account, then confirm the change reaches the schedule.",
     service: "data-management",
   },
   {
