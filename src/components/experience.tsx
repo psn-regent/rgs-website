@@ -150,8 +150,8 @@ function PointerLight() {
   useEffect(() => {
     const ring = ref.current!;
     const fine = matchMedia("(any-hover: hover) and (any-pointer: fine)");
-    const x = gsap.quickTo(ring, "x", { duration: 0.24, ease: "power3.out" });
-    const y = gsap.quickTo(ring, "y", { duration: 0.24, ease: "power3.out" });
+    const x = gsap.quickTo(ring, "x", { duration: 0.15, ease: "power3.out" });
+    const y = gsap.quickTo(ring, "y", { duration: 0.15, ease: "power3.out" });
     let timer = 0;
     function hide() {
       ring.removeAttribute("data-visible");
@@ -175,7 +175,7 @@ function PointerLight() {
       ring.toggleAttribute("data-over", !!el.closest("a,button,summary,label"));
       ring.setAttribute("data-visible", "");
       clearTimeout(timer);
-      timer = window.setTimeout(hide, 1300);
+      timer = window.setTimeout(hide, 900);
     }
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerleave", hide);

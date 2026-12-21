@@ -1,56 +1,32 @@
 /* A light companion to the native pointer. */
 .pointer-light {
   position: fixed;
-  left: -16px;
-  top: -16px;
-  width: 32px;
-  height: 32px;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
   pointer-events: none;
   z-index: 1000;
   opacity: 0;
   transition: opacity 0.32s;
 }
 .pointer-light[data-visible] {
-  opacity: 0.86;
-}
-.pointer-light span,
-.pointer-light span::after,
-.pointer-light span::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  border-radius: 50%;
+  opacity: 0.52;
 }
 .pointer-light span {
-  border: 1px solid #19a5b375;
-  box-shadow:
-    0 0 18px #35e5ea32,
-    inset 0 0 9px #48e2db17;
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  border-inline-color: #208fa2;
+  border-radius: 50%;
+  rotate: -35deg;
   transition:
-    scale 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
-    rotate 0.54s,
-    border-color 0.35s;
-  rotate: 25deg;
-}
-.pointer-light span::before {
-  inset: -1px;
-  border: 1.5px solid transparent;
-  border-right-color: #29c3c7;
-  border-left-color: #1b8fc8;
-}
-.pointer-light span::after {
-  inset: auto -2.5px 13px auto;
-  width: 5px;
-  height: 5px;
-  background: #47efe2;
-  box-shadow:
-    0 0 0 1px #00698285,
-    0 0 7px #47efe2;
+    scale 0.25s ease,
+    border-color 0.25s ease;
 }
 .pointer-light[data-over] span {
-  scale: 1.4;
-  rotate: 145deg;
-  border-color: #33a0b62b;
+  scale: 1.14;
+  border-block-color: #268e9a3d;
 }
 @media (forced-colors: active), (prefers-reduced-motion: reduce), print {
   .pointer-light {

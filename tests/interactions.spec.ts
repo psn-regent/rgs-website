@@ -69,6 +69,28 @@ test("The project, case and system controls expose one stage at a time", async (
   }
 });
 
+test("About hero arrows move in the direction they point", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  const hero = page.locator(".about-intro");
+  for (const [name, x, y] of [
+    ["Get to know us", 0, 3],
+    ["Our team", 3, -3],
+    ["Sustainability", 3, -3],
+  ] as const) {
+    const link = hero.getByRole("link", { name, exact: true });
+    await link.hover();
+    await expect
+      .poll(() =>
+        link.locator("svg").evaluate((svg) => {
+          const matrix = new DOMMatrix(getComputedStyle(svg).transform);
+          return [matrix.m41, matrix.m42];
+        }),
+      )
+      .toEqual([x, y]);
+  }
+});
+
 test("The mouse light and drifting dots respect keyboard use and motion preferences", async ({
   page,
 }) => {

@@ -202,7 +202,7 @@ a svg {
 :is(.pill, .text-link):hover svg {
   transform: translate(3px, -3px);
 }
-a[href="#services"].pill:hover svg {
+:is(.pill, .text-link):hover :is(.lucide-arrow-down, .lucide-move-down) {
   transform: translateY(3px);
 }
 .circle {
