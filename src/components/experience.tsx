@@ -20,6 +20,7 @@ const choices: [Option, string][] = [
   ["contrast", "High contrast"],
 ];
 const Prefs = createContext({
+  ready: false,
   reduce: true,
   enabled: [] as Option[],
   toggle: (_key: Option) => {},
@@ -104,7 +105,7 @@ export function Experience({ children }: { children: ReactNode }) {
     };
   }, [path, reduce]);
   return (
-    <Prefs.Provider value={{ enabled, toggle, reduce }}>
+    <Prefs.Provider value={{ enabled, toggle, reduce, ready }}>
       <MotionConfig reducedMotion="user">
         <div className="reading-line" aria-hidden="true" />
         {children}

@@ -28,7 +28,7 @@ import {
   UsersRound,
   Leaf,
 } from "lucide-react";
-import { PreferencesButton } from "./experience";
+import { PreferencesButton, usePreferences } from "./experience";
 import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
 export const links = [
@@ -95,6 +95,7 @@ export function Logo() {
   );
 }
 export function Header() {
+  const { ready } = usePreferences();
   const pathname = usePathname();
   const [compact, setCompact] = useState(false);
   const [dark, setDark] = useState(pathname === "/");
@@ -149,7 +150,7 @@ export function Header() {
     setOpen(null);
     setMobile(false);
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     close();
   }, [pathname]);
   useEffect(() => {
@@ -193,6 +194,7 @@ export function Header() {
         <Logo />
         <button
           type="button"
+          disabled={!ready}
           className="menu-toggle circle"
           aria-label={mobile ? "Close menu" : "Open menu"}
           ref={menu}
@@ -236,6 +238,7 @@ export function Header() {
               >
                 <button
                   type="button"
+                  disabled={!ready}
                   className="navlink"
                   aria-expanded={open === id}
                   aria-controls={id}
