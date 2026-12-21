@@ -13,7 +13,7 @@ async function login(page: Page, role: string) {
     .at(-1)!;
   await page.goto("/studio");
   await page.getByRole("textbox", { name: "Work email" }).fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByText("Sign in", { exact: true }).click();
   await expect(page.getByText("Sign out")).toBeVisible();
   return password;
@@ -94,7 +94,7 @@ test("Reset and removal invalidate active sessions", async ({ page }) => {
     .at(-1)!;
   await page.goto("/studio");
   await page.getByRole("textbox", { name: "Work email" }).fill(account);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByText("Sign in", { exact: true }).click();
   await expect(page.getByText("Sign out")).toBeVisible();
   execFileSync(process.execPath, ["scripts/staff.mjs", "remove", account]);

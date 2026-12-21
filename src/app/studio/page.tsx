@@ -8,7 +8,8 @@ import { database } from "@/lib/database.mts";
 import { services } from "@/content/services";
 import type { Entry } from "@/lib/publishing";
 import { Editor } from "./editor";
-import { signIn, signOut } from "./actions";
+import { signOut } from "./actions";
+import { StudioLogin } from "./login";
 export const metadata = {
   title: "Staff publishing",
   robots: { index: false, follow: false },
@@ -19,50 +20,9 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
   const member = await current();
   if (!member)
     return (
-      <div className="wrap section prose-page">
-        <form action={signIn} className="sheet">
-          <p className="kicker">Staff publishing</p>
-          <h1>Staff login</h1>
-          {query.notice === "changed" && (
-            <p role="status">
-              Password changed. Sign in again with your new password.
-            </p>
-          )}
-          {query.notice === "login" && (
-            <p role="alert">
-              We couldn’t sign you in. Check your details or try again in five
-              minutes.
-            </p>
-          )}
-          <label>
-            Work email
-            <input
-              type="email"
-              required
-              name="email"
-              autoComplete="username"
-              maxLength={254}
-            />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              required
-              name="password"
-              autoComplete="current-password"
-              maxLength={256}
-            />
-          </label>
-          <button type="submit" className="pill mt-7">
-            Sign in
-          </button>
-          <p>
-            For website access or a password reset, contact your RGS site
-            administrator.
-          </p>
-        </form>
-      </div>
+      <StudioLogin
+        notice={typeof query.notice === "string" ? query.notice : undefined}
+      />
     );
   const db = database()!;
   const owner = member.role === "superadmin";

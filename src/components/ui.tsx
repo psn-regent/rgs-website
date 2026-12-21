@@ -220,7 +220,8 @@ export function Footer() {
           </small>
           <Link href="/privacy">Privacy</Link>
           <Link href="/accessibility">Accessibility</Link>
-          {studioEnabled && <Link href="/studio">Staff login</Link>}
+          {/* Enter Studio in a fresh document, even from its own footer. */}
+          {studioEnabled && <a href="/studio">Staff login</a>}
           <a href="#top" aria-label="Back to top" className="circle">
             <ArrowUp size={18} />
           </a>
