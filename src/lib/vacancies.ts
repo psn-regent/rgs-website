@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { database } from "./database.mts";
+
 const text = z.string().trim().min(1);
 const opening = z.strictObject({
   id: z.number().int().positive(),
@@ -50,19 +50,7 @@ export function parseOpenings(input: unknown, date = today()): Vacancy[] {
 }
 export async function vacancies(): Promise<Vacancy[] | null> {
   const url = process.env.EMPSURE_PUBLIC_JOBS_URL;
-  if (!url) {
-    try {
-      return (
-        (await database()?.all<Vacancy>(
-          "SELECT id,title,category AS location,body AS description,closing FROM entries WHERE kind='job' AND published=1 AND closing>=? ORDER BY closing",
-          today(),
-        )) ?? []
-      );
-    } catch {
-      console.error("Unable to load published vacancies.");
-      return null;
-    }
-  }
+  if (!url) return [];
   return readEmpSure(url, process.env.EMPSURE_FEED_TOKEN);
 }
 

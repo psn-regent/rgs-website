@@ -17,11 +17,10 @@ export async function current() {
     Date.now(),
   );
 }
-export function permits(member: Member, kind: "article" | "job") {
-  if (kind === "job" && process.env.EMPSURE_PUBLIC_JOBS_URL) return false;
+export function canPublish(member: Member) {
   return (
     member.role === "superadmin" ||
     member.role === "editor" ||
-    member.role === (kind === "job" ? "hr" : "marketing")
+    member.role === "marketing"
   );
 }

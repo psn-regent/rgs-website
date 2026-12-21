@@ -38,14 +38,13 @@ On production use the Staff login link in the footer. Locally staff sign in to [
 
 ```powershell
 npm.cmd run staff -- create writer@example.org marketing
-npm.cmd run staff -- create recruiter@example.org hr
 npm.cmd run staff -- reset writer@example.org
 npm.cmd run staff -- remove recruiter@example.org
 ```
 
-Use the `editor` role only for a person authorised to manage both areas. Create and reset display a generated password once. Save it privately and use an approved password manager to share it. Reset and removal invalidate existing sessions. Five successive failed attempts pause login to that account for five minutes. Sessions last eight hours.
+The marketing and editor roles can both manage articles. Create and reset display a generated password once. Save it privately and use an approved password manager to share it. Reset and removal invalidate existing sessions. Five successive failed attempts pause login to that account for five minutes. Sessions last eight hours.
 
-Choose **New article** or **New vacancy**, save a draft, review it and select **Publish**. Open a published entry to update or withdraw it. Saving an existing live entry as a draft removes it from the public site. Job listings close at the end of the selected date in India. Include application instructions in the job description. The website does not collect CVs. [EmpSure options](docs/empsure.md) explain how to move job publishing to the portal.
+Choose **New article** to write an Insight, save a draft, preview it and publish. The [publishing guide](docs/publishing.md) explains the template, SEO fields and withdrawal process. Studio does not manage vacancies. Careers displays open roles only when the [EmpSure feed](docs/empsure.md) is configured.
 
 ## Local editor storage and self-hosting
 

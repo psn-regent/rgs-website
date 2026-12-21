@@ -19,7 +19,7 @@ The command requires `RGS_DATABASE_URL`, creates missing tables and verifies acc
 
 The first super admin is provisioned privately with the CLI. A singleton database record prevents a second super admin. The owner uses **Staff login → Manage users** to create staff accounts, change roles, reset passwords and remove access. A super admin cannot change or remove their own privileges through the website. Everyone can use **Change password** to change their own password. Website role changes and password changes revoke active sessions.
 
-Use an approved work email and exactly one role. Marketing manages articles. HR manages website vacancies. Editor can manage both. The [EmpSure switch](empsure.md) transfers vacancy management to the portal for every role.
+Use an approved work email and exactly one role. Marketing and Editor both have article publishing access. Legacy HR accounts have no publishing permissions. Assign an article role only to approved authors. Vacancy management belongs to EmpSure. The [feed](empsure.md) remains off until the portal is deployed.
 
 ```powershell
 vercel env run -e production -- node scripts/staff.mjs create writer@example.org marketing
@@ -30,3 +30,13 @@ vercel env run -e production -- node scripts/staff.mjs remove writer@example.org
 The CLI displays a generated password once for creation and reset. Run these commands only in a private administrator terminal. Store passwords in an approved password manager. Never send credentials in chat or include them in build logs. A reset or removal invalidates the account’s sessions.
 
 The local editor uses SQLite if no PostgreSQL URL is configured. The production site has no filesystem fallback. Without a production database the login route is hidden and the built-in guides remain available. No user accounts are seeded on deployment.
+
+## Writing for Insights
+
+1. In the article library, select **New article**. Enter the headline and check the proposed address. Studio keeps this address after the first save so published links stay valid. **Save draft** stores a private copy and returns to the library. Save before you leave. Studio does not autosave.
+2. Write a short summary for the listing and the article header. Choose a topic, an approved cover and optionally a related service. Leave Author blank for Regent Global Services or enter an approved public byline.
+3. Begin with an introductory paragraph. Use H2 for each section and H3 for subsections. Put text under each heading. Use the toolbar for emphasis, lists, quotations, internal paths or HTTPS links. The template sets colours, type, spacing, the H1 and the table of contents. The server validates the article structure before publication.
+4. Open **Search preview** to customise the search title and meta description. Blank values use the headline and summary. Use **Preview** to review the article with the public template. The preview uses today's date until the first publication. The initial publication date stays the same through later edits.
+5. Choose **Publish** to add the article to the searchable /insights library and sitemap. Reopen it from Studio for corrections. **Publish changes** replaces the public version immediately. **Unpublish and save draft** withdraws it after confirmation. Keep a separate copy of your changes if someone else has edited the same article since you opened it.
+
+The built-in guides remain read-only in Studio. Their source is src/content/articles.ts. Article content in the database uses a versioned JSON document in the existing body column. The reader also supports the original plain text and ## headings. Production and local databases need no schema change for this release. A rollback to an older text-only renderer would require converting newly saved articles first.

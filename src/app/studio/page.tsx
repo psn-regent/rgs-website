@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { studioEnabled } from "@/lib/hosting";
-import { today } from "@/lib/vacancies";
+import Image from "next/image";
+import { Library, type Row } from "./library";
+import { articles } from "@/content/articles";
+import { LibraryBig, KeyRound, LogOut, UsersRound } from "lucide-react";
+import css from "./studio.module.css";
 import { StaffAccess, PasswordForm } from "./access";
-import { current, permits, type Member } from "@/lib/staff";
+import { current, canPublish, type Member } from "@/lib/staff";
 import { database } from "@/lib/database.mts";
 import { services } from "@/content/services";
 import type { Entry } from "@/lib/publishing";
@@ -11,7 +15,7 @@ import { Editor } from "./editor";
 import { signOut } from "./actions";
 import { StudioLogin } from "./login";
 export const metadata = {
-  title: "Staff publishing",
+  title: "RGS Studio",
   robots: { index: false, follow: false },
 };
 export default async function Studio({ searchParams }: PageProps<"/studio">) {
@@ -26,124 +30,132 @@ export default async function Studio({ searchParams }: PageProps<"/studio">) {
     );
   const db = database()!;
   const owner = member.role === "superadmin";
+
   const manage = owner && query.access === "manage";
   const password = query.access === "password";
-  if (manage || password) {
+  const editorial = canPublish(member);
+  const editId =
+    typeof query.edit === "string" &&
+    /^[1-9]\d{0,9}$/.test(query.edit) &&
+    Number(query.edit) <= 2147483647
+      ? Number(query.edit)
+      : 0;
+  const entry =
+    editorial && editId && !manage && !password
+      ? await db.get<Entry>(
+          "SELECT id,kind,title,slug,category,description,body,image,published,revision FROM entries WHERE id=? AND kind='article'",
+          editId,
+        )
+      : undefined;
+  if (editorial && !manage && !password && (entry || query.new === "article")) {
     return (
-      <div className="wrap section prose-page">
-        <h1 className="sr-only">
-          {manage ? "Manage users" : "Account settings"}
-        </h1>
-        <Link href="/studio" className="text-link mb-6">
-          Back to publishing
-        </Link>
-        {manage ? (
+      <div className={css.stage}>
+        <Editor
+          key={entry?.id ?? "new"}
+          entry={entry && { ...entry }}
+          services={services.map(({ slug, name }) => ({ slug, name }))}
+        />
+      </div>
+    );
+  }
+  const home = !manage && !password;
+  const rows =
+    home && editorial
+      ? await db.all<Row>(
+          "SELECT id,title,category,slug,image,published FROM entries WHERE kind='article' ORDER BY modified DESC,id DESC",
+        )
+      : [];
+  const guides = articles.map(({ title, category, slug, image }) => ({
+    title,
+    category,
+    slug,
+    image,
+    published: 1,
+  }));
+  return (
+    <div className={css.stage}>
+      <div className={css.canvas}>
+        <div className={css.banner}>
+          <div>
+            <h1>
+              RGS <em className="editorial">Studio</em>
+            </h1>
+            <div className={css.user}>
+              <span>
+                {owner
+                  ? "Super admin"
+                  : member.role === "hr"
+                    ? "Account"
+                    : member.role === "marketing"
+                      ? "Marketing"
+                      : "Editor"}
+              </span>
+              {member.email}
+            </div>
+          </div>
+          <Image
+            src="/studio-layers.svg"
+            width={340}
+            height={240}
+            alt=""
+            priority
+            unoptimized
+          />
+        </div>
+        <nav aria-label="Studio" className={css.navigation}>
+          <Link href="/studio" aria-current={home ? "page" : undefined}>
+            <LibraryBig size={19} aria-hidden />
+            {home ? "Articles" : "Back to publishing"}
+          </Link>
+          {owner && (
+            <Link
+              href="/studio?access=manage"
+              aria-current={manage ? "page" : undefined}
+            >
+              <UsersRound size={19} aria-hidden />
+              Manage users
+            </Link>
+          )}
+          <Link
+            href="/studio?access=password"
+            aria-current={password ? "page" : undefined}
+          >
+            <KeyRound size={19} aria-hidden />
+            Change password
+          </Link>
+          <form action={signOut}>
+            <button>
+              <LogOut size={18} aria-hidden />
+              Sign out
+            </button>
+          </form>
+        </nav>
+        {password ? (
+          <PasswordForm />
+        ) : manage ? (
           <StaffAccess
             members={(
               await db.all<Member>(
                 "SELECT staff.email, CASE WHEN a.id=1 THEN 'superadmin' ELSE staff.role END AS role FROM staff LEFT JOIN site_admin a ON a.email=staff.email ORDER BY staff.email",
               )
-            ).map(({ email, role }) => ({ email, role }))}
-            portal={Boolean(process.env.EMPSURE_PUBLIC_JOBS_URL)}
+            ).map((member) => ({ ...member }))}
+          />
+        ) : editorial ? (
+          <Library
+            key={rows.length + "-" + query.notice}
+            rows={[...rows.map((row) => ({ ...row })), ...guides]}
+            notice={typeof query.notice === "string" ? query.notice : ""}
           />
         ) : (
-          <PasswordForm />
+          <div className={css.panel}>
+            <h2>Account access</h2>
+            <p>
+              Your account has no article permissions. Contact the site
+              administrator if you need publishing access.
+            </p>
+          </div>
         )}
       </div>
-    );
-  }
-  const allowed = (["article", "job"] as const).filter((k) =>
-    permits(member, k),
-  );
-  const kind = allowed.find((k) => query.new === k);
-  const selected =
-    typeof query.edit === "string" &&
-    /^[1-9]\d{0,9}$/.test(query.edit) &&
-    Number(query.edit) <= 2147483647
-      ? await db.get<Entry>(
-          "SELECT * FROM entries WHERE id=?",
-          Number(query.edit),
-        )
-      : undefined;
-  const list = (
-    await db.all<
-      Pick<Entry, "id" | "kind" | "title" | "published" | "closing">
-    >(
-      "SELECT id,kind,title,published,closing FROM entries ORDER BY modified DESC,id DESC",
-    )
-  ).filter((e) => allowed.includes(e.kind));
-  const day = today();
-  return (
-    <div className="wrap section prose-page">
-      <div className="flex justify-between items-center flex-wrap gap-3">
-        <h1>Publishing</h1>
-        <div className="flex flex-wrap items-center gap-5">
-          {owner && (
-            <Link className="text-link" href="/studio?access=manage">
-              Manage users
-            </Link>
-          )}
-          <Link className="text-link" href="/studio?access=password">
-            Change password
-          </Link>
-          <form action={signOut}>
-            <button className="text-link">Sign out</button>
-          </form>
-        </div>
-      </div>
-      <p className="my-5 break-all">
-        Signed in as {member.email}
-        {owner ? " · Super admin" : ""}
-      </p>
-      {kind || (selected && allowed.includes(selected.kind)) ? (
-        <>
-          <Link className="text-link mb-5" href="/studio">
-            Back to all entries
-          </Link>
-          <Editor
-            kind={kind ?? selected!.kind}
-            entry={kind || !selected ? undefined : { ...selected }}
-            art={services.map((s) => [s.image, s.name])}
-          />
-        </>
-      ) : (
-        <>
-          {query.notice === "published" && (
-            <p role="status">Published on the website.</p>
-          )}
-          {query.notice === "draft" && (
-            <p role="status">Saved as a private draft.</p>
-          )}
-          <div className="flex gap-4 flex-wrap my-8">
-            {allowed.map((k) => (
-              <Link key={k} className="pill" href={"/studio?new=" + k}>
-                New {k === "job" ? "vacancy" : "article"}
-              </Link>
-            ))}
-          </div>
-          {process.env.EMPSURE_PUBLIC_JOBS_URL &&
-            member.role !== "marketing" && (
-              <p>Manage public vacancies in EmpSure.</p>
-            )}
-          {list.map((row) => (
-            <Link
-              className="entry"
-              key={row.id}
-              href={"/studio?edit=" + row.id}
-            >
-              {row.title}
-              <span>
-                {row.kind === "job" ? "Vacancy" : "Article"} ·{" "}
-                {!row.published
-                  ? "Draft"
-                  : row.kind === "job" && row.closing < day
-                    ? "Closed"
-                    : "Published"}
-              </span>
-            </Link>
-          ))}
-        </>
-      )}
     </div>
   );
 }

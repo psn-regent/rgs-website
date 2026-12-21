@@ -65,7 +65,7 @@ export function StudioLogin({ notice }: { notice?: string }) {
             <h1 id="studio-title">
               RGS <em className="editorial">Studio</em>
             </h1>
-            <p>Publish insights and manage job openings.</p>
+            <p>Write, preview and publish RGS insights.</p>
           </div>
           <div className={styles.art} aria-hidden="true">
             <Image

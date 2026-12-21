@@ -2,9 +2,8 @@ import { database } from "./database.mts";
 import { articles, type Article } from "@/content/articles";
 export type Entry = Article & {
   id: number;
-  kind: "article" | "job";
+  kind: "article";
   published: number;
-  closing: string;
   revision: number;
 };
 export async function publishedArticles(): Promise<Article[]> {

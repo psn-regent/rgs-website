@@ -1,6 +1,6 @@
 # Publishing vacancies from EmpSure
 
-The RGS website reads a fresh list each time the server renders Careers. The portal owns the approval decision. No sync worker, job import or shared user database is required.
+Once EmpSure is deployed and connected, the RGS website reads a fresh list each time the server renders Careers. Until then, Careers shows no openings. The portal owns the approval decision. No sync worker, job import or shared user database is required.
 
 ## Portal implementation and rollout
 
@@ -34,6 +34,6 @@ This example is synthetic.
 
 Test in isolation before switching production. Set `EMPSURE_PUBLIC_JOBS_URL` to the exact HTTPS URL with no redirects, query strings, fragments or embedded credentials. Set the server-only `EMPSURE_FEED_TOKEN` to the matching value through the secret manager. Run `npm run jobs:check` with these process variables to validate the response. This reports only the count of eligible roles. Verify one synthetic listing through publication, withdrawal, expiry, pause, closure and final hire. Remove test data before enabling the live endpoint.
 
-Review and withdraw any old site-managed vacancies before switching. Set the two website variables in Vercel production and redeploy. With the URL configured, site-managed vacancies and job editing are hidden for every role, including editors. Blogs remain independent. The [reader](../src/lib/vacancies.ts) checks the fields again and returns only title, location, public description, closing date and ID to Careers. Visitors see changes on their next page request. If the feed fails, Careers offers a contact option and does not republish old vacancies.
+Once the VM and EmpSure are ready, set the two website variables in Vercel production and redeploy. Studio has no job publishing controls. Historical website listings are retained but never displayed. The [reader](../src/lib/vacancies.ts) checks the fields again and returns only title, location, public description, closing date and ID to Careers. Visitors see changes on their next page request. If the feed fails, Careers offers a contact option and does not republish old vacancies.
 
-A rollback to website-managed vacancies requires removing both variables and redeploying. Review the old listings first, as any published ones that have not expired would become visible again.
+To pause the feed, remove both variables and redeploy. The empty state returns without restoring historical listings.

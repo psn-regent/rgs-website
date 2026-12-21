@@ -3,12 +3,13 @@
 import { useActionState, useState } from "react";
 import { KeyRound, ShieldCheck, UserPlus } from "lucide-react";
 import { changePassword, manageStaff } from "./actions";
+import css from "./studio.module.css";
 import type { Member } from "@/lib/staff";
 
 export function PasswordForm() {
   const [message, submit, pending] = useActionState(changePassword, "");
   return (
-    <form action={submit} className="sheet max-w-2xl">
+    <form action={submit} className={"sheet " + css.password}>
       <p className="kicker">Your account</p>
       <h2>Change password</h2>
       <p>
@@ -57,18 +58,12 @@ export function PasswordForm() {
 
 const roles = {
   marketing: "Marketing · Articles",
-  hr: "HR · Vacancies",
-  editor: "Editor · Articles and vacancies",
+  hr: "No publishing access",
+  editor: "Editor · Articles",
   superadmin: "Super admin",
 };
 
-export function StaffAccess({
-  members,
-  portal,
-}: {
-  members: Member[];
-  portal: boolean;
-}) {
+export function StaffAccess({ members }: { members: Member[] }) {
   const [result, submit, pending] = useActionState(manageStaff, {
     message: "",
   });
@@ -79,20 +74,16 @@ export function StaffAccess({
   );
   const owner = members.find((m) => m.role === "superadmin");
   return (
-    <div className="grid gap-8 lg:grid-cols-2 items-start">
+    <div className={css.people}>
       <section>
         <p className="kicker">Super admin</p>
         <h2>Staff access</h2>
         <p className="mt-4">
-          Select a colleague to change their permissions. Changes to their role
-          or password end their active sessions.
+          Marketing and editors can publish articles. Only the super admin can
+          manage accounts. Changing access or resetting a password ends active
+          sessions.
         </p>
-        {portal && (
-          <p className="mt-4">
-            EmpSure controls all vacancies. Website roles cannot change portal
-            access.
-          </p>
-        )}
+
         <div className="entry mt-6">
           <strong className="break-all">{owner?.email}</strong>
           <span>Super admin</span>
@@ -154,7 +145,12 @@ export function StaffAccess({
           <label>
             Role
             <select name="role" defaultValue={entry?.role ?? "marketing"}>
-              {(["marketing", "hr", "editor"] as const).map((role) => (
+              {entry?.role === "hr" && (
+                <option value="hr" disabled>
+                  No publishing access
+                </option>
+              )}
+              {(["marketing", "editor"] as const).map((role) => (
                 <option value={role} key={role}>
                   {roles[role]}
                 </option>

@@ -7,8 +7,9 @@ import { z } from "zod";
 import { articles } from "@/content/articles";
 import { services } from "@/content/services";
 import { database, keyFor } from "@/lib/database.mts";
-import { current, digest, cookieName, permits } from "@/lib/staff";
-import { today } from "@/lib/vacancies";
+import { current, digest, cookieName, canPublish } from "@/lib/staff";
+import { encodeStory, readStory, storySchema, layoutIssue } from "@/lib/story";
+import { covers } from "@/content/covers";
 
 async function verifyPassword(email: string, password: string) {
   const db = database();
@@ -79,94 +80,107 @@ export async function signOut() {
 }
 
 const schema = z.object({
-  kind: z.enum(["article", "job"]),
+  kind: z.literal("article"),
   id: z.coerce.number().int().nonnegative().max(2147483647),
   revision: z.coerce.number().int().nonnegative().max(2147483647),
   title: z.string().trim().min(1).max(120),
-  category: z.string().trim().min(1).max(120),
   slug: z
     .string()
     .trim()
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-    .max(85)
-    .optional(),
-  description: z.string().trim().min(1).max(200).optional(),
-  body: z.string().trim().min(1).max(16000),
-  closing: z.iso.date().optional(),
-  image: z.string().optional(),
+    .max(85),
+  category: z.string().trim().max(120),
+  description: z.string().trim().max(200),
+  image: z.string().refine((id) => covers.some((c) => c.id === id)),
+  body: z.string().max(250000),
   action: z.enum(["draft", "publish"]),
 });
 export async function save(_prev: string, data: FormData) {
   const member = await current();
   if (!member)
     return "Your session has ended. Copy your changes before signing in again.";
+  if (!canPublish(member)) return "This account cannot publish articles.";
   const result = schema.safeParse(Object.fromEntries(data));
   if (!result.success)
-    return "Please check all required fields and length limits.";
+    return "Check the headline, web address, cover and field limits.";
   const {
-    kind,
     id,
     revision,
     title,
     category,
+    slug,
     description,
     body,
     image,
-    closing,
     action,
   } = result.data;
-  if (!permits(member, kind)) return "This account cannot publish here.";
-  const db = database()!;
+  let json: unknown;
+  try {
+    json = JSON.parse(body);
+  } catch {
+    return "Check the article content before saving.";
+  }
+  const parsed = storySchema.safeParse(json);
+  if (!parsed.success)
+    return "Use the formatting tools and check that links use HTTPS or start with a single slash.";
+  const story = parsed.data;
+  if (story.service && !services.some((s) => s.slug === story.service))
+    return "Choose a service from the list.";
   const published = Number(action === "publish");
-  if (kind === "job" && (!closing || (published && closing < today())))
-    return "Use today’s date or a future date to publish a vacancy.";
-  const slug =
-    kind === "article"
-      ? result.data.slug
-      : "job-" + (id || randomBytes(12).toString("hex"));
-  if (
-    !slug ||
-    articles.some((a) => a.slug === slug) ||
-    (await db.get("SELECT id FROM entries WHERE slug=? AND id<>?", slug, id))
-  )
-    return "Choose a different web address. This one is already in use.";
-  if (
-    kind === "article" &&
-    (!description || !services.some((s) => s.image === image))
-  )
-    return "Add a summary and choose an illustration.";
+  if (published) {
+    if (!category || !description)
+      return "Add a topic and summary before publishing.";
+    const issue = layoutIssue(story.doc);
+    if (issue) return issue;
+  }
+  const db = database()!;
+  const duplicate =
+    "Choose a different web address. This one is already in use.";
+  if (articles.some((a) => a.slug === slug)) return duplicate;
+  const currentEntry = id
+    ? await db.get<{ body: string }>(
+        "SELECT body FROM entries WHERE id=? AND revision=? AND kind='article' AND slug=?",
+        id,
+        revision,
+        slug,
+      )
+    : undefined;
+  const conflict =
+    "This version is out of date. Copy your text and reopen the latest article.";
+  if (id && !currentEntry) return conflict;
+  const firstPublished = currentEntry
+    ? readStory(currentEntry.body).publishedAt
+    : undefined;
+  story.publishedAt =
+    firstPublished ?? (published ? new Date().toISOString() : undefined);
   const fields = [
     title,
     category,
-    description ?? "",
-    body,
-    image ?? "",
-    closing ?? "",
+    description,
+    encodeStory(story),
+    image,
     published,
   ];
   if (id) {
     const changed = await db.run(
-      "UPDATE entries SET title=?,category=?,description=?,body=?,image=?,closing=?,published=?,revision=revision+1,modified=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND kind=? AND (kind='job' OR slug=?)",
+      "UPDATE entries SET title=?,category=?,description=?,body=?,image=?,published=?,revision=revision+1,modified=CURRENT_TIMESTAMP WHERE id=? AND revision=? AND kind='article' AND slug=?",
       ...fields,
       id,
       revision,
-      kind,
       slug,
     );
-    if (!changed)
-      return "This version is out of date. Copy your text and reopen the latest entry.";
+    if (!changed) return conflict;
   } else {
     const added = await db.run(
-      "INSERT INTO entries(title,category,description,body,image,closing,published,kind,slug) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(slug) DO NOTHING",
+      "INSERT INTO entries(title,category,description,body,image,published,kind,slug,closing) VALUES(?,?,?,?,?,?,'article',?,'') ON CONFLICT(slug) DO NOTHING",
       ...fields,
-      kind,
       slug,
     );
-    if (!added)
-      return "Choose a different web address. This one is already in use.";
+    if (!added) return duplicate;
   }
-  revalidatePath(kind === "job" ? "/careers" : "/insights");
-  if (kind === "article") revalidatePath("/insights/" + slug);
+  revalidatePath("/insights");
+  revalidatePath("/insights/" + slug);
+  revalidatePath("/sitemap.xml");
   redirect("/studio?notice=" + (published ? "published" : "draft"));
 }
 
@@ -200,11 +214,11 @@ type Result = { message: string; password?: string };
 const accessInput = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("create"),
-    role: z.enum(["marketing", "hr", "editor"]),
+    role: z.enum(["marketing", "editor"]),
   }),
   z.object({
     action: z.literal("role"),
-    role: z.enum(["marketing", "hr", "editor"]),
+    role: z.enum(["marketing", "editor"]),
   }),
   z.object({ action: z.literal("reset") }),
   z.object({ action: z.literal("remove"), confirm: z.literal("yes") }),

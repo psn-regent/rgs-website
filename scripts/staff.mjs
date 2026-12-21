@@ -19,10 +19,10 @@ if (
   email.length > 254 ||
   !["create", "reset", "remove"].includes(command) ||
   (command === "create" &&
-    !["hr", "marketing", "editor", "superadmin"].includes(role))
+    !["marketing", "editor", "superadmin"].includes(role))
 ) {
   console.error(
-    "npm run staff -- create <email> <marketing|hr|editor|superadmin>   or   npm run staff -- <reset|remove> <email>",
+    "npm run staff -- create <email> <marketing|editor|superadmin>   or   npm run staff -- <reset|remove> <email>",
   );
   process.exit(1);
 }
