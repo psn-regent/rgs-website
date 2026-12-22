@@ -22,10 +22,29 @@ test("A blocked challenge keeps the draft and offers an email fallback", async (
   await page.route("**/api/contact", (route) =>
     route.fulfill({ json: available }),
   );
-  await page.route(script, (route) => route.abort());
-  await page.goto("/contact");
+  let blockDownload!: () => void;
+  const drafted = new Promise<void>((resolve) => (blockDownload = resolve));
+  await page.route(script, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `window.turnstile = {
+        render(element, options) { options.callback("retry-token"); return "widget"; },
+        remove() {}
+      };`,
+    }),
+  );
+  await page.route(
+    script,
+    async (route) => {
+      await drafted;
+      await route.abort();
+    },
+    { times: 1 },
+  );
+  await page.goto("/contact", { waitUntil: "domcontentloaded" });
   const form = page.getByRole("form", { name: "Write to us" });
   await form.getByLabel("How can we help?").fill(enquiry.message);
+  blockDownload();
   await expect(form.getByRole("alert")).toContainText("spam check");
   await expect(
     form.getByRole("button", { name: "Send message" }),
@@ -33,6 +52,10 @@ test("A blocked challenge keeps the draft and offers an email fallback", async (
   await expect(
     form.getByRole("button", { name: "Copy message" }),
   ).toBeVisible();
+  await form.getByRole("button", { name: "Retry spam check" }).click();
+  await expect(
+    form.getByRole("button", { name: "Send message" }),
+  ).toBeEnabled();
   await expect(form.getByLabel("How can we help?")).toHaveValue(
     enquiry.message,
   );

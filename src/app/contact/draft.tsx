@@ -51,7 +51,15 @@ const errors: Record<string, string> = {
   unavailable:
     "Direct sending is unavailable. Please copy your message and email us.",
 };
-export function Draft({ topic, initial }: { topic?: string; initial: string }) {
+export function Draft({
+  topic,
+  initial,
+  pending = false,
+}: {
+  topic?: string;
+  initial: string;
+  pending?: boolean;
+}) {
   const [siteKey, setSiteKey] = useState<string | null>();
   const [token, setToken] = useState<string | null>("");
   const [challenge, setChallenge] = useState(0);
@@ -65,6 +73,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (pending) return;
     const controller = new AbortController();
     async function check() {
       try {
@@ -87,7 +96,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
     }
     void check();
     return () => controller.abort();
-  }, []);
+  }, [pending]);
 
   function renewChallenge() {
     setToken("");
@@ -194,6 +203,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
       className="compose"
       method="post"
       action="/api/contact"
+      aria-busy={pending || sending}
       aria-labelledby="write-title"
       onSubmit={submit}
       onChange={() => setStatus("")}
@@ -208,7 +218,8 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
           email <strong>{site.email}</strong>.
         </p>
       )}
-      <fieldset disabled={sending}>
+      {/* The Suspense placeholder is replaced once query parameters are ready. */}
+      <fieldset disabled={pending || sending}>
         <div className="compose-sender">
           <label>
             Your name

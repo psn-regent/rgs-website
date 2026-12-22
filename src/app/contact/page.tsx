@@ -50,7 +50,7 @@ export default function Contact() {
                 Compare London & Kochi times
               </a>
             </div>
-            <Suspense fallback={<Draft initial="" />}>
+            <Suspense fallback={<Draft initial="" pending />}>
               <Enquiry />
             </Suspense>
           </div>

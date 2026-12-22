@@ -1,7 +1,6 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 type Widget = {
   render(
@@ -23,6 +22,37 @@ type Widget = {
   remove(id: string): void;
 };
 
+// Keep a successful SDK load across navigations. Discard failed loads so a
+// retry actually fetches the script again without reloading the visitor's form.
+let loading: Promise<Widget> | undefined;
+function loadWidget() {
+  const sdk = () => (window as Window & { turnstile?: Widget }).turnstile;
+  const existing = sdk();
+  if (existing) return Promise.resolve(existing);
+  return (loading ??= new Promise<Widget>((resolve, reject) => {
+    const script = document.createElement("script");
+    const timeout = window.setTimeout(fail, 15000);
+    function fail() {
+      window.clearTimeout(timeout);
+      script.onerror = script.onload = null;
+      script.remove();
+      loading = undefined;
+      reject(new Error("Spam check unavailable"));
+    }
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onerror = fail;
+    script.onload = () => {
+      window.clearTimeout(timeout);
+      const api = sdk();
+      if (api) resolve(api);
+      else fail();
+    };
+    document.head.appendChild(script);
+  }));
+}
+
 // An empty token is pending, null means the visitor needs a retry or fallback.
 export function Turnstile({
   siteKey,
@@ -32,24 +62,17 @@ export function Turnstile({
   onToken: (value: string | null) => void;
 }) {
   const mount = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    if (!loaded) {
-      const timeout = window.setTimeout(() => onToken(null), 15000);
-      return () => window.clearTimeout(timeout);
-    }
-    const api = (window as Window & { turnstile?: Widget }).turnstile;
-    const node = mount.current;
-    if (!api || !node) {
-      onToken(null);
-      return;
-    }
     let active = true;
+    let remove: (() => void) | undefined;
     const fail = () => {
       if (active) onToken(null);
     };
-    try {
+    async function render() {
+      const api = await loadWidget();
+      const node = mount.current;
+      if (!active || !node) return;
       const id = api.render(node, {
         sitekey: siteKey,
         action: "contact",
@@ -65,23 +88,14 @@ export function Turnstile({
         "timeout-callback": fail,
         "error-callback": fail,
       });
-      return () => {
-        active = false;
-        api.remove(id);
-      };
-    } catch {
-      fail();
+      remove = () => api.remove(id);
     }
-  }, [siteKey, loaded, onToken]);
+    void render().catch(fail);
+    return () => {
+      active = false;
+      remove?.();
+    };
+  }, [siteKey, onToken]);
 
-  return (
-    <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onReady={() => setLoaded(true)}
-        onError={() => onToken(null)}
-      />
-      <div ref={mount} />
-    </>
-  );
+  return <div ref={mount} />;
 }
