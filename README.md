@@ -34,7 +34,7 @@ The default browser tests expect Chrome, a production build and a free loopback 
 
 ## Public content
 
-Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The contact form uses the Next.js server endpoint at `/api/contact` for Cloudflare Turnstile verification and authenticated SMTP delivery. Visitors can copy their message until both services are configured. See [VM setup for Turnstile and Exchange](docs/contact.md). The website does not receive job applications.
+Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The Next.js contact endpoint at `/api/contact` verifies Cloudflare Turnstile and uses Brevo’s transactional email API. A persistent directory on the VM limits the website to ten sending attempts per UTC day. Visitors can copy their message whenever sending is unavailable. See [VM setup for Turnstile and Brevo](docs/contact.md). The website does not receive job applications.
 
 Future integrations with EmpSure must expose only approved public content. Never put a portal credential in browser code. See the [handoff](docs/empsure.md).
 

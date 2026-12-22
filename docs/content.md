@@ -9,7 +9,7 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Homepage sections | src/app/page.tsx and src/components/chapters.tsx | Questions, UK partnership steps and featured guides. The first three articles in articles.ts are featured. |
 | Service page layout and examples | src/content/services.ts and src/app/services/[slug] | layout selects the opening, scope and story treatments in chapters.tsx. The sample activities and their copy live in demos.tsx. The image field is independent of layout. |
 | About | src/app/about/page.tsx and src/app/about/disciplines.tsx | Company sections and interactive team profiles. Each profile links to two service slugs. |
-| Contact | src/app/contact/page.tsx and src/app/contact/draft.tsx | Contact details come from site.ts. Edit starter templates and topics in src/content/enquiries.ts. See [SMTP setup](contact.md) for delivery. Use the office address for the map link. |
+| Contact | src/app/contact/page.tsx and src/app/contact/draft.tsx | Contact details come from site.ts. Edit starter templates and topics in src/content/enquiries.ts. See [Brevo setup](contact.md) for delivery. Use the office address for the map link. |
 | Example projects and brief builder | src/content/pilots.ts | title, trial, review, priorities, guide. Use the existing service slug as the key. The order of the priorities determines the option numbers in contact links. |
 | Mega menu | src/components/header.tsx | categories maps each service slug to an icon and short caption |
 | Homepage service bands | src/content/services.ts | name for the H3 and navigation, summary for one short paragraph |

@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { acceptsMail } from "../src/lib/contact-mail";
+import { acceptsMail, readMailSettings } from "../src/lib/contact-mail";
+import { hasCapacity, reserveSend } from "../src/lib/contact-quota";
 import { Resolver } from "node:dns/promises";
+import { mkdir, readdir, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { GET, POST } from "../src/app/api/contact/route";
-import { readMailSettings } from "../src/lib/smtp";
 
 const enquiry = {
   name: "Website Test",
@@ -191,11 +193,13 @@ test("Contact endpoint rejects invalid requests before mail delivery", async ({
   ).toBe(413);
 });
 
-test("VM accepts only a verified action on the configured HTTPS origin before delivery", async () => {
+test("VM accepts only a verified action on the configured HTTPS origin before delivery", async ({}, testInfo) => {
   const env = process.env;
   const originalFetch = globalThis.fetch;
   const originalMx = Resolver.prototype.resolveMx;
   const origin = "https://contact.example.test";
+  const quotaDir = testInfo.outputPath("quota");
+  await mkdir(quotaDir, { recursive: true });
   const request = (token?: string, host = "contact.example.test") =>
     new Request("http://127.0.0.1:3210/api/contact", {
       method: "POST",
@@ -211,27 +215,35 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
     process.env = {
       ...env,
       CONTACT_ORIGIN: origin,
-      SMTP_HOST: "mail.example.test",
-      SMTP_PORT: "587",
-      SMTP_PASSWORD: "test-only",
-      SMTP_USER: "sender@example.test",
-      SMTP_FROM: "",
+      BREVO_API_KEY: "fake-key-for-tests-only",
+      BREVO_SENDER_EMAIL: "",
+      CONTACT_QUOTA_DIR: quotaDir,
+      CONTACT_DAILY_LIMIT: "10",
       CONTACT_TO: "",
       TURNSTILE_SITE_KEY: available.siteKey,
       TURNSTILE_SECRET_KEY: "",
     };
     delete process.env.VERCEL;
-    expect(readMailSettings().data).toMatchObject({
+    expect(readMailSettings()).toMatchObject({
       from: "contact-form@rgsin.com",
       to: "hello@rgsin.com",
-      port: 587,
+      dailyLimit: 10,
     });
-    expect(await GET(request()).json()).toEqual({ available: false });
+    const status = async (host?: string) =>
+      (await GET(request(undefined, host))).json();
+    expect(await status()).toEqual({ available: false });
     process.env.TURNSTILE_SECRET_KEY = "1x0000000000000000000000000000000AA";
-    expect(await GET(request()).json()).toEqual({ available: false });
+    expect(await status()).toEqual({ available: false });
     process.env.TURNSTILE_SECRET_KEY = "test-only-private";
-    expect(await GET(request()).json()).toEqual(available);
-    expect(await GET(request(undefined, "wrong.example.test")).json()).toEqual({
+    delete process.env.BREVO_API_KEY;
+    expect(await status()).toEqual({ available: false });
+    process.env.BREVO_API_KEY = "fake-key-for-tests-only";
+    process.env.CONTACT_DAILY_LIMIT = "0";
+    expect(await status()).toEqual({ available: false });
+    expect((await POST(request("example"))).status).toBe(503);
+    process.env.CONTACT_DAILY_LIMIT = "3";
+    expect(await status()).toEqual(available);
+    expect(await status("wrong.example.test")).toEqual({
       available: false,
     });
     expect((await POST(request())).status).toBe(403);
@@ -262,8 +274,7 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
       hostname: "other.example.test",
     };
     expect((await POST(request("example"))).status).toBe(403);
-    // A valid check reaches mail routing. Simulate a domain that refuses mail
-    // so these requests can never reach a real SMTP server.
+    // A domain that refuses mail must not consume the website budget.
     response = { ...response, hostname: "contact.example.test" };
     Resolver.prototype.resolveMx = async () => [{ exchange: ".", priority: 0 }];
     for (let i = 0; i < 5; i++)
@@ -274,11 +285,85 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
     expect((await POST(otherClient)).status).toBe(422);
     globalThis.fetch = async () => Response.json({}, { status: 503 });
     expect((await POST(request("example"))).status).toBe(503);
+    expect(await readdir(quotaDir)).toEqual([]);
+
+    Resolver.prototype.resolveMx = async () => [
+      { exchange: "mail.example.test", priority: 0 },
+    ];
+    const calls: RequestInit[] = [];
+    globalThis.fetch = async (url, init) => {
+      if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify")
+        return Response.json(response);
+      expect(url).toBe("https://api.brevo.com/v3/smtp/email");
+      calls.push(init!);
+      if (calls.length === 1)
+        return Response.json(
+          { message: "private provider error" },
+          { status: 401 },
+        );
+      if (calls.length === 2) return Response.json({}, { status: 201 });
+      return Response.json({ messageId: "accepted" }, { status: 201 });
+    };
+    const send = () => {
+      const req = request("example");
+      req.headers.set("x-real-ip", "192.0.2.6");
+      return POST(req);
+    };
+    const rejected = await send();
+    expect(rejected.status).toBe(502);
+    expect(await rejected.json()).toEqual({ error: "delivery" });
+    expect((await send()).status).toBe(502);
+    expect(await (await send()).json()).toEqual({ sent: true });
+    expect(await status()).toEqual({ available: false });
+    expect((await send()).status).toBe(503);
+    expect(calls).toHaveLength(3);
+    expect(calls[0]).toMatchObject({
+      method: "POST",
+      headers: { "api-key": "fake-key-for-tests-only" },
+      redirect: "error",
+      cache: "no-store",
+    });
+    expect(JSON.parse(String(calls[0].body))).toEqual({
+      sender: { name: "RGS website", email: "contact-form@rgsin.com" },
+      to: [{ email: "hello@rgsin.com" }],
+      replyTo: { email: enquiry.email },
+      subject: "[RGS website] " + enquiry.topic,
+      textContent: `Name: ${enquiry.name}\nEmail: ${enquiry.email}\nTopic: ${enquiry.topic}\n\n${enquiry.message}`,
+      tags: ["rgs-contact"],
+    });
   } finally {
     process.env = env;
     globalThis.fetch = originalFetch;
     Resolver.prototype.resolveMx = originalMx;
   }
+});
+
+test("Concurrent VM workers share one daily budget, including after a restart", async ({}, testInfo) => {
+  const quotaDir = testInfo.outputPath("budget");
+  const budget = { quotaDir, dailyLimit: 10 };
+  expect(await hasCapacity(budget)).toBe(false);
+  expect(await reserveSend(budget)).toBe(false);
+  await mkdir(quotaDir, { recursive: true });
+  expect(await hasCapacity(budget)).toBe(true);
+  const now = new Date();
+  const results = await Promise.all(
+    Array.from({ length: 40 }, () => reserveSend({ ...budget }, now)),
+  );
+  expect(results.filter(Boolean)).toHaveLength(10);
+  expect(await hasCapacity({ ...budget })).toBe(false);
+  const markers = await readdir(quotaDir);
+  expect(markers).toHaveLength(10);
+  for (const marker of markers)
+    expect((await stat(join(quotaDir, marker))).size).toBe(0);
+  await writeFile(join(quotaDir, "unrelated"), "");
+  expect(await reserveSend(budget, new Date(now.getTime() + 86400000))).toBe(
+    true,
+  );
+  expect(
+    await reserveSend(budget, new Date(now.getTime() + 9 * 86400000)),
+  ).toBe(true);
+  expect(await readdir(quotaDir)).toHaveLength(2);
+  expect(await readdir(quotaDir)).toContain("unrelated");
 });
 
 test("Mail routing distinguishes explicit refusal, implicit mail hosts and DNS outages", async () => {

@@ -1,7 +1,35 @@
 import { Resolver } from "node:dns/promises";
+import { isAbsolute } from "node:path";
 import { z } from "zod";
 import { firstPrompt, messageLimit, topics } from "../content/enquiries";
-import { email, mailTransport } from "./smtp";
+import { site } from "../content/site";
+
+const email = z
+  .email()
+  .max(254)
+  .refine((value) => value.split("@")[0].length <= 64);
+
+const settings = z.object({
+  apiKey: z
+    .string()
+    .trim()
+    .min(16)
+    .regex(/^[!-~]+$/),
+  from: email,
+  to: email,
+  quotaDir: z.string().refine(isAbsolute),
+  dailyLimit: z.number().int().min(1).max(10),
+});
+
+export function readMailSettings() {
+  return settings.safeParse({
+    apiKey: process.env.BREVO_API_KEY,
+    from: process.env.BREVO_SENDER_EMAIL?.trim() || "contact-form@rgsin.com",
+    to: process.env.CONTACT_TO?.trim() || site.email,
+    quotaDir: process.env.CONTACT_QUOTA_DIR?.trim(),
+    dailyLimit: Number(process.env.CONTACT_DAILY_LIMIT ?? 10),
+  }).data;
+}
 
 export const enquiry = z.strictObject({
   name: z
@@ -59,21 +87,35 @@ export async function acceptsMail(
 }
 
 export async function deliver(
-  config: Parameters<typeof mailTransport>[0],
+  config: z.infer<typeof settings>,
   data: z.infer<typeof enquiry>,
 ) {
-  const transport = mailTransport(config);
-  await transport.sendMail({
-    from: { name: "RGS website", address: config.from },
-    to: config.to,
-    replyTo: data.email,
-    subject: "[RGS website] " + data.topic,
-    text: [
-      "Name: " + data.name,
-      "Email: " + data.email,
-      "Topic: " + data.topic,
-      "",
-      data.message,
-    ].join("\n"),
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": config.apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: { name: "RGS website", email: config.from },
+      to: [{ email: config.to }],
+      replyTo: { email: data.email },
+      subject: "[RGS website] " + data.topic,
+      textContent: [
+        "Name: " + data.name,
+        "Email: " + data.email,
+        "Topic: " + data.topic,
+        "",
+        data.message,
+      ].join("\n"),
+      tags: ["rgs-contact"],
+    }),
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
   });
+  if (response.status !== 201) return false;
+  const receipt = await response.json();
+  return typeof receipt?.messageId === "string" && !!receipt.messageId.trim();
 }

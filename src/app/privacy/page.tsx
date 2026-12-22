@@ -35,9 +35,10 @@ export default function Privacy() {
         <h2>Enquiries and job openings</h2>
         <p>
           When you select Send message, we use your name, email address, topic
-          and message to respond to your enquiry. We send these details to our
-          shared inbox. We keep the correspondence in our email system. The
-          website has no database of enquiries.
+          and message to respond to your enquiry. Brevo processes these details
+          to deliver your message to our shared inbox. We keep the
+          correspondence in our email system. The website counts daily sending
+          attempts without storing your enquiry.
         </p>
         <p>
           When direct sending is available, Cloudflare Turnstile checks

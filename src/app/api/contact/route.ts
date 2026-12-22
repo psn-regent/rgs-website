@@ -1,17 +1,24 @@
 import { isIP } from "node:net";
 import { protectionSettings, verifyTurnstile } from "@/lib/turnstile";
-import { readMailSettings } from "@/lib/smtp";
-import { acceptsMail, deliver, enquiry } from "@/lib/contact-mail";
+import {
+  acceptsMail,
+  deliver,
+  enquiry,
+  readMailSettings,
+} from "@/lib/contact-mail";
+import { hasCapacity, reserveSend } from "@/lib/contact-quota";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const protection = protectionSettings();
+  const mail = readMailSettings();
   const enabled =
     protection &&
     request.headers.get("host") === protection.origin.host &&
-    readMailSettings().success;
+    mail &&
+    (await hasCapacity(mail));
   return Response.json(
     enabled
       ? { available: true, siteKey: protection.siteKey }
@@ -95,7 +102,7 @@ export async function POST(request: Request) {
         : "invalid",
     );
   }
-  const config = readMailSettings().data;
+  const config = readMailSettings();
   if (!config || !protection) return failure(503, "unavailable");
 
   const token = parsed.data.turnstileToken;
@@ -114,11 +121,12 @@ export async function POST(request: Request) {
     return failure(503, "dns");
   }
 
+  if (!(await reserveSend(config))) return failure(503, "unavailable");
   try {
-    await deliver(config, parsed.data);
+    if (!(await deliver(config, parsed.data))) return failure(502, "delivery");
     return Response.json({ sent: true }, { headers });
   } catch {
-    // SMTP exceptions may include addresses, message data or provider details.
+    // Never return provider errors, key material or the enquiry to the browser.
     return failure(502, "delivery");
   }
 }
