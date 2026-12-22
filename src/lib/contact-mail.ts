@@ -1,13 +1,8 @@
 import { Resolver } from "node:dns/promises";
-import { createTransport } from "nodemailer";
 import { z } from "zod";
 import { firstPrompt, messageLimit, topics } from "../content/enquiries";
-import { site } from "../content/site";
+import { email, mailTransport } from "./smtp";
 
-const email = z
-  .email()
-  .max(254)
-  .refine((value) => value.split("@")[0].length <= 64);
 export const enquiry = z.strictObject({
   name: z
     .string()
@@ -25,28 +20,8 @@ export const enquiry = z.strictObject({
     .max(messageLimit)
     .refine((v) => !v.includes("\0") && !firstPrompt(v)),
   website: z.literal(""),
+  turnstileToken: z.string().trim().max(2048).optional(),
 });
-
-const settings = z.object({
-  host: z.hostname(),
-  port: z.union([z.literal(465), z.literal(587)]),
-  user: z.string().min(1),
-  password: z.string().min(1),
-  from: email,
-  to: email,
-});
-
-export function mailSettings() {
-  const user = process.env.SMTP_USER?.trim();
-  return settings.safeParse({
-    host: process.env.SMTP_HOST?.trim(),
-    port: Number(process.env.SMTP_PORT || 587),
-    user,
-    password: process.env.SMTP_PASSWORD,
-    from: process.env.SMTP_FROM?.trim() || user,
-    to: process.env.CONTACT_TO?.trim() || site.email,
-  }).data;
-}
 
 // RFC 7505 null MX refuses mail. Only a missing MX record permits the
 // implicit host fallback in RFC 5321. A DNS outage should be retryable.
@@ -84,23 +59,10 @@ export async function acceptsMail(
 }
 
 export async function deliver(
-  config: z.infer<typeof settings>,
+  config: Parameters<typeof mailTransport>[0],
   data: z.infer<typeof enquiry>,
 ) {
-  const transport = createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.port === 465,
-    requireTLS: true,
-    tls: { minVersion: "TLSv1.2" },
-    auth: { user: config.user, pass: config.password },
-    connectionTimeout: 6000,
-    greetingTimeout: 6000,
-    socketTimeout: 12000,
-    dnsTimeout: 5000,
-    disableFileAccess: true,
-    disableUrlAccess: true,
-  });
+  const transport = mailTransport(config);
   await transport.sendMail({
     from: { name: "RGS website", address: config.from },
     to: config.to,

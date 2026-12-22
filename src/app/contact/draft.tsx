@@ -2,7 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { pilots } from "@/content/pilots";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { initBotId } from "botid/client/core";
+import { Turnstile } from "./turnstile";
 import {
   firstPrompt,
   messageLimit,
@@ -51,10 +51,10 @@ const errors: Record<string, string> = {
   unavailable:
     "Direct sending is unavailable. Please copy your message and email us.",
 };
-let protectedForm = false;
-
 export function Draft({ topic, initial }: { topic?: string; initial: string }) {
-  const [available, setAvailable] = useState<boolean | null>(null);
+  const [siteKey, setSiteKey] = useState<string | null>();
+  const [token, setToken] = useState<string | null>("");
+  const [challenge, setChallenge] = useState(0);
   const [body, setBody] = useState(initial);
   const [choosing, setChoosing] = useState(false);
   const [inserted, setInserted] = useState("");
@@ -72,28 +72,27 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
           cache: "no-store",
           signal: controller.signal,
         });
-        const enabled = reply.ok && (await reply.json()).available === true;
+        const config = reply.ok && (await reply.json());
         if (controller.signal.aborted) return;
-        if (enabled && !protectedForm && location.protocol === "https:") {
-          initBotId({
-            protect: [
-              {
-                path: "/api/contact",
-                method: "POST",
-                advancedOptions: { checkLevel: "basic" },
-              },
-            ],
-          });
-          protectedForm = true;
-        }
-        setAvailable(enabled);
+        setSiteKey(
+          config.available === true &&
+            typeof config.siteKey === "string" &&
+            config.siteKey
+            ? config.siteKey
+            : null,
+        );
       } catch {
-        if (!controller.signal.aborted) setAvailable(false);
+        if (!controller.signal.aborted) setSiteKey(null);
       }
     }
     void check();
     return () => controller.abort();
   }, []);
+
+  function renewChallenge() {
+    setToken("");
+    setChallenge((value) => value + 1);
+  }
 
   function selectPrompt(text: string) {
     const field = messageRef.current;
@@ -140,7 +139,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending || !available) return;
+    if (sending || !siteKey || !token) return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     if (body.trim().length < 10 || firstPrompt(body)) {
@@ -155,7 +154,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, turnstileToken: token }),
         signal: AbortSignal.timeout(45000),
       });
       const result = await response.json();
@@ -167,7 +166,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
         setStatus("Message sent. Thank you for getting in touch with RGS.");
       } else {
         setFailed(true);
-        if (result.error === "unavailable") setAvailable(false);
+        if (result.error === "unavailable") setSiteKey(null);
         const field = result.error === "domain" ? "email" : result.error;
         if (["email", "name", "message"].includes(field)) {
           const input = form.elements.namedItem(field);
@@ -185,6 +184,8 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
         "We couldn’t confirm delivery. Your message is still here. You can copy it and email us.",
       );
     } finally {
+      // Even a failed submission may already have consumed this token.
+      renewChallenge();
       setSending(false);
     }
   }
@@ -201,7 +202,7 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
         <h2 id="write-title">Write to us</h2>
         <Send size={30} strokeWidth={1.5} aria-hidden />
       </div>
-      {available === false && (
+      {siteKey === null && (
         <p className="compose-offline">
           Direct sending is temporarily unavailable. Copy your message below and
           email <strong>{site.email}</strong>.
@@ -327,29 +328,47 @@ export function Draft({ topic, initial }: { topic?: string; initial: string }) {
             {body.length} / {messageLimit}
           </span>
         </div>
+        {siteKey && (
+          <Turnstile key={challenge} siteKey={siteKey} onToken={setToken} />
+        )}
+        {siteKey && token === null && (
+          <div role="alert">
+            <p>{errors.verification}</p>
+            <button
+              type="button"
+              className="text-link"
+              onClick={renewChallenge}
+            >
+              Retry spam check
+            </button>
+          </div>
+        )}
         <div className="compose-actions">
-          {available !== false && (
+          {siteKey !== null && (
             <button
               className="pill light"
               type="submit"
-              disabled={!available || sending}
+              disabled={!siteKey || !token || sending}
             >
               {sending ? "Sending…" : "Send message"}
               <Send size={18} aria-hidden />
             </button>
           )}
-          {(available === false || failed) && (
+          {(siteKey === null || failed || token === null) && (
             <button
               type="button"
-              className={available ? "text-link" : "pill light"}
+              className={siteKey ? "text-link" : "pill light"}
               onClick={(e) => void copy(e.currentTarget.form!)}
             >
               Copy message <Copy size={18} aria-hidden />
             </button>
           )}
-          {available && !failed && (
-            <span>
-              <ShieldCheck size={18} aria-hidden /> Spam protection by Vercel
+          {siteKey && !failed && token !== null && (
+            <span aria-live="polite">
+              <ShieldCheck size={18} aria-hidden />{" "}
+              {token
+                ? "Protected by Cloudflare Turnstile"
+                : "Checking for spam…"}
             </span>
           )}
         </div>

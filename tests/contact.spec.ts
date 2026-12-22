@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { acceptsMail } from "../src/lib/contact-mail";
 import { Resolver } from "node:dns/promises";
+import { GET, POST } from "../src/app/api/contact/route";
+import { readMailSettings } from "../src/lib/smtp";
 
 const enquiry = {
   name: "Website Test",
@@ -11,13 +13,54 @@ const enquiry = {
   website: "",
 };
 
+const script = "https://challenges.cloudflare.com/turnstile/v0/api.js*";
+const available = { available: true, siteKey: "widget-public" };
+
+test("A blocked challenge keeps the draft and offers an email fallback", async ({
+  page,
+}) => {
+  await page.route("**/api/contact", (route) =>
+    route.fulfill({ json: available }),
+  );
+  await page.route(script, (route) => route.abort());
+  await page.goto("/contact");
+  const form = page.getByRole("form", { name: "Write to us" });
+  await form.getByLabel("How can we help?").fill(enquiry.message);
+  await expect(form.getByRole("alert")).toContainText("spam check");
+  await expect(
+    form.getByRole("button", { name: "Send message" }),
+  ).toBeDisabled();
+  await expect(
+    form.getByRole("button", { name: "Copy message" }),
+  ).toBeVisible();
+  await expect(form.getByLabel("How can we help?")).toHaveValue(
+    enquiry.message,
+  );
+});
+
 test("The contact form validates input, keeps failed messages and clears a confirmed send", async ({
   page,
 }) => {
   const posts: unknown[] = [];
+  await page.route(script, (route) =>
+    route.fulfill({
+      contentType: "application/javascript",
+      body: `let attempt = 0;
+      window.turnstile = {
+        render(element, options) {
+          if (options.action !== 'contact' || options.sitekey !== 'widget-public') throw Error();
+          attempt++;
+          if (attempt === 1) options["expired-callback"]();
+          else options.callback("token-" + attempt);
+          return "widget-" + attempt;
+        },
+        remove() {}
+      };`,
+    }),
+  );
   await page.route("**/api/contact", async (route) => {
     if (route.request().method() === "GET")
-      return route.fulfill({ json: { available: true } });
+      return route.fulfill({ json: available });
     posts.push(route.request().postDataJSON());
     if (posts.length === 1)
       return route.fulfill({ status: 422, json: { error: "domain" } });
@@ -32,6 +75,8 @@ test("The contact form validates input, keeps failed messages and clears a confi
   const email = form.getByLabel("Email address");
   const name = form.getByLabel("Your name");
   const status = form.getByRole("status");
+  await expect(send).toBeDisabled();
+  await form.getByRole("button", { name: "Retry spam check" }).click();
   await expect(send).toBeEnabled();
   await send.click();
   await expect(name).toBeFocused();
@@ -70,8 +115,9 @@ test("The contact form validates input, keeps failed messages and clears a confi
   await expect(name).toHaveValue("");
   await expect(email).toHaveValue("");
   expect(posts).toEqual([
-    enquiry,
-    ...Array(2).fill({ ...enquiry, email: "other@example.org" }),
+    { ...enquiry, turnstileToken: "token-2" },
+    { ...enquiry, email: "other@example.org", turnstileToken: "token-3" },
+    { ...enquiry, email: "other@example.org", turnstileToken: "token-4" },
   ]);
   expect(new URL(page.url()).search).toBe("");
 });
@@ -103,6 +149,7 @@ test("Contact endpoint rejects invalid requests before mail delivery", async ({
     { message: "a".repeat(2001) },
     { message: "We’re planning [project]." },
     { website: "filled" },
+    { turnstileToken: "x".repeat(2049) },
     { to: "other@example.net" },
   ]) {
     expect(
@@ -119,6 +166,96 @@ test("Contact endpoint rejects invalid requests before mail delivery", async ({
       })
     ).status(),
   ).toBe(413);
+});
+
+test("VM accepts only a verified action on the configured HTTPS origin before delivery", async () => {
+  const env = process.env;
+  const originalFetch = globalThis.fetch;
+  const originalMx = Resolver.prototype.resolveMx;
+  const origin = "https://contact.example.test";
+  const request = (token?: string, host = "contact.example.test") =>
+    new Request("http://127.0.0.1:3210/api/contact", {
+      method: "POST",
+      headers: {
+        host,
+        origin,
+        "content-type": "application/json",
+        "x-real-ip": "192.0.2.4",
+      },
+      body: JSON.stringify({ ...enquiry, turnstileToken: token }),
+    });
+  try {
+    process.env = {
+      ...env,
+      CONTACT_ORIGIN: origin,
+      SMTP_HOST: "mail.example.test",
+      SMTP_PORT: "587",
+      SMTP_PASSWORD: "test-only",
+      SMTP_USER: "sender@example.test",
+      SMTP_FROM: "",
+      CONTACT_TO: "",
+      TURNSTILE_SITE_KEY: available.siteKey,
+      TURNSTILE_SECRET_KEY: "",
+    };
+    delete process.env.VERCEL;
+    expect(readMailSettings().data).toMatchObject({
+      from: "contact-form@rgsin.com",
+      to: "hello@rgsin.com",
+      port: 587,
+    });
+    expect(await GET(request()).json()).toEqual({ available: false });
+    process.env.TURNSTILE_SECRET_KEY = "1x0000000000000000000000000000000AA";
+    expect(await GET(request()).json()).toEqual({ available: false });
+    process.env.TURNSTILE_SECRET_KEY = "test-only-private";
+    expect(await GET(request()).json()).toEqual(available);
+    expect(await GET(request(undefined, "wrong.example.test")).json()).toEqual({
+      available: false,
+    });
+    expect((await POST(request())).status).toBe(403);
+    expect((await POST(request("example", "wrong.example.test"))).status).toBe(
+      403,
+    );
+    let response = {
+      success: false,
+      hostname: "contact.example.test",
+      action: "contact",
+    };
+    globalThis.fetch = async (url, init) => {
+      expect(url).toBe(
+        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      );
+      expect(init?.method).toBe("POST");
+      expect(String(init?.body)).toBe(
+        "secret=test-only-private&response=example",
+      );
+      return Response.json(response);
+    };
+    expect((await POST(request("example"))).status).toBe(403);
+    response = { ...response, success: true, action: "other" };
+    expect((await POST(request("example"))).status).toBe(403);
+    response = {
+      ...response,
+      action: "contact",
+      hostname: "other.example.test",
+    };
+    expect((await POST(request("example"))).status).toBe(403);
+    // A valid check reaches mail routing. Simulate a domain that refuses mail
+    // so these requests can never reach a real SMTP server.
+    response = { ...response, hostname: "contact.example.test" };
+    Resolver.prototype.resolveMx = async () => [{ exchange: ".", priority: 0 }];
+    for (let i = 0; i < 5; i++)
+      expect((await POST(request("example"))).status).toBe(422);
+    expect((await POST(request("example"))).status).toBe(429);
+    const otherClient = request("example");
+    otherClient.headers.set("x-real-ip", "192.0.2.5");
+    expect((await POST(otherClient)).status).toBe(422);
+    globalThis.fetch = async () => Response.json({}, { status: 503 });
+    expect((await POST(request("example"))).status).toBe(503);
+  } finally {
+    process.env = env;
+    globalThis.fetch = originalFetch;
+    Resolver.prototype.resolveMx = originalMx;
+  }
 });
 
 test("Mail routing distinguishes explicit refusal, implicit mail hosts and DNS outages", async () => {

@@ -40,11 +40,12 @@ export default function Privacy() {
           website has no database of enquiries.
         </p>
         <p>
-          When direct sending is available, Vercel BotID checks technical
-          signals from your browser to help prevent spam. We temporarily count
-          attempts by internet address. We also check the mail settings of your
-          email domain through a DNS lookup. This lookup uses only the part
-          after the @ sign.
+          When direct sending is available, Cloudflare Turnstile checks
+          technical signals from your browser to help prevent spam. Our server
+          sends Cloudflare the verification token, without the contents of your
+          enquiry. We temporarily count attempts by internet address. We also
+          check the mail settings of your email domain through a DNS lookup.
+          This lookup uses only the part after the @ sign.
         </p>
         <p>
           For vacancies, follow the application route in the listing. Check the

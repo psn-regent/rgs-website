@@ -1,16 +1,23 @@
-import { checkBotId } from "botid/server";
-import {
-  acceptsMail,
-  deliver,
-  enquiry,
-  mailSettings,
-} from "@/lib/contact-mail";
+import { isIP } from "node:net";
+import { protectionSettings, verifyTurnstile } from "@/lib/turnstile";
+import { readMailSettings } from "@/lib/smtp";
+import { acceptsMail, deliver, enquiry } from "@/lib/contact-mail";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
 
-export function GET() {
-  return Response.json({ available: Boolean(mailSettings()) }, { headers });
+export function GET(request: Request) {
+  const protection = protectionSettings();
+  const enabled =
+    protection &&
+    request.headers.get("host") === protection.origin.host &&
+    readMailSettings().success;
+  return Response.json(
+    enabled
+      ? { available: true, siteKey: protection.siteKey }
+      : { available: false },
+    { headers },
+  );
 }
 
 function failure(status: number, error: string) {
@@ -18,7 +25,8 @@ function failure(status: number, error: string) {
 }
 
 // Short-lived, per-instance limits. Bound the number of entries as well
-// as the work a single address can trigger. Vercel supplies the client IP.
+// as the work a single address can trigger. The VM proxy must overwrite
+// X-Real-IP and be the only public entry point to the app.
 const attempts = new Map<string, number>();
 let total = 0;
 let resetAt = 0;
@@ -29,7 +37,10 @@ function limited(request: Request) {
     total = 0;
     resetAt = now + 600_000;
   }
-  const key = request.headers.get("x-vercel-forwarded-for") || "local";
+  const address = request.headers.get(
+    process.env.VERCEL ? "x-vercel-forwarded-for" : "x-real-ip",
+  );
+  const key = address && isIP(address) ? address : "unknown";
   const count = attempts.get(key) ?? 0;
   if (count >= 5 || total >= 60) return true;
   attempts.set(key, count + 1);
@@ -59,10 +70,12 @@ async function readBody(request: Request) {
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  const protocol = process.env.VERCEL
-    ? "https:"
-    : new URL(request.url).protocol;
-  if (origin !== protocol + "//" + request.headers.get("host"))
+  const protection = protectionSettings();
+  const host = request.headers.get("host");
+  // TLS may terminate at the proxy, so use the configured public origin.
+  const expected =
+    protection?.origin.origin ?? new URL(request.url).protocol + "//" + host;
+  if (origin !== expected || (protection && host !== protection.origin.host))
     return failure(403, "origin");
   if (
     request.headers.get("content-type")?.split(";")[0].trim() !==
@@ -82,18 +95,13 @@ export async function POST(request: Request) {
         : "invalid",
     );
   }
-  const config = mailSettings();
-  if (!config) return failure(503, "unavailable");
+  const config = readMailSettings().data;
+  if (!config || !protection) return failure(503, "unavailable");
 
+  const token = parsed.data.turnstileToken;
+  if (!token) return failure(403, "verification");
   try {
-    const check = await checkBotId({
-      advancedOptions: { checkLevel: "basic" },
-    });
-    if (
-      !check.isHuman ||
-      check.isVerifiedBot ||
-      (check.bypassed && process.env.NODE_ENV === "production")
-    )
+    if (!(await verifyTurnstile(protection, token)))
       return failure(403, "verification");
   } catch {
     return failure(503, "verification");
