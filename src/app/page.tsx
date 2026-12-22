@@ -7,6 +7,7 @@ import { home, number } from "@/content/site";
 import { services } from "@/content/services";
 import { Art, Enquire } from "@/components/ui";
 import { Hero } from "@/components/hero";
+import { ServiceStatement } from "@/components/service-statement";
 import { meta } from "@/lib/seo";
 export const metadata = meta("/", home, home.slides[0].image);
 export default function Home() {
@@ -43,6 +44,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <ServiceStatement {...home.serviceStatement} />
       <Approach />
       <section className="wrap section">
         <div className="section-top">

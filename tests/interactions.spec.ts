@@ -1,5 +1,58 @@
 import { test, expect, type Locator } from "@playwright/test";
 
+test("The statement after services reveals in both directions and releases into the next section", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const statement = page.locator("#services + #service-statement");
+  const panel = statement.locator(":scope > div");
+  const start = statement.locator("h2 span").first();
+  const end = statement.locator("em span").last();
+  const colour = (word: Locator) =>
+    word.evaluate((el) => getComputedStyle(el).color);
+  const seek = (fraction: number) =>
+    statement.evaluate(async (el, fraction) => {
+      const distance = el.clientHeight - el.firstElementChild!.clientHeight;
+      window.scrollTo({
+        top: scrollY + el.getBoundingClientRect().top + distance * fraction,
+        behavior: "instant",
+      });
+      // Scroll events flush on the next paint, including after a resize.
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+    }, fraction);
+
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(panel).toHaveCSS("position", "sticky");
+    await seek(0.1);
+    await expect(page.locator("header")).toHaveAttribute("data-tone", "dark");
+    const muted = await colour(end);
+    const bright = await colour(start);
+    expect(muted).not.toBe(bright);
+    await seek(0.55);
+    await expect
+      .poll(() => colour(statement.locator("p span").first()))
+      .toBe(bright);
+    expect(await colour(end)).toBe(muted);
+    await seek(0.99);
+    await expect.poll(() => colour(end)).not.toBe(muted);
+    expect((await panel.boundingBox())!.y).toBeCloseTo(0, 0);
+    await seek(0.1);
+    await expect.poll(() => colour(end)).toBe(muted);
+    await seek(1.7);
+    await expect(page.getByText("Working across time zones")).toBeInViewport();
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(panel).toHaveCSS("position", "relative");
+  await expect(statement).not.toHaveAttribute("data-pinned");
+  expect((await statement.boundingBox())!.height).toEqual(
+    (await panel.boundingBox())!.height,
+  );
+  expect(await colour(end)).toBe(await colour(statement.locator("em")));
+});
+
 // Locator.hover() can auto-scroll on the same frame as the move. That
 // intentionally dismisses the ring, so move directly for pointer tests.
 async function movePointerTo(target: Locator) {

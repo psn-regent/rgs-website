@@ -1,0 +1,91 @@
+.track:global(.night) {
+  background: var(--night);
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: max(6rem, 13svh) max(7rem, 16svh);
+  background:
+    radial-gradient(ellipse 60% 35% at 80% 105%, #0a515f, transparent),
+    radial-gradient(ellipse 70% 60% at 0 0, #0c2a4a, transparent);
+}
+
+.copy {
+  font-size: clamp(1.75rem, min(5.1vw, 9svh), 5.5rem);
+  font-weight: 550;
+  letter-spacing: -0.048em;
+  line-height: 1.13;
+}
+
+.copy h2,
+.copy p {
+  max-width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: balance;
+  color: white;
+}
+
+.threads {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: min(15svh, 10rem);
+  color: var(--mint);
+  pointer-events: none;
+}
+
+.light {
+  stroke-dashoffset: calc(-0.06 - var(--progress, 1) * 0.88);
+  filter: drop-shadow(0 0 3px #72fff1) drop-shadow(0 0 9px #48edf7);
+}
+
+@media (orientation: portrait) {
+  .copy {
+    font-size: clamp(1.625rem, min(9.5vw, 5.35svh), 5.5rem);
+  }
+  .threads {
+    height: 12svh;
+  }
+  .light {
+    stroke-width: 9;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .track[data-pinned]::after {
+    content: "";
+    display: block;
+    height: 84svh;
+  }
+  .track[data-pinned] .panel {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+  /* Overlap adjacent words, leaving a short hold before the panel releases. */
+  .track[data-pinned] .copy span {
+    --weight: clamp(
+      0%,
+      (var(--progress, 1) * var(--count) * 1.14 - var(--word) + 1) * 40%,
+      100%
+    );
+    color: color-mix(in srgb, currentColor var(--weight), #7c98b0);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .panel {
+    padding-block: 2rem;
+    background: none;
+  }
+  .threads {
+    display: none;
+  }
+  .copy h2,
+  .copy p {
+    color: CanvasText;
+  }
+}

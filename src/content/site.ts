@@ -40,6 +40,11 @@ export const home = {
     },
   ],
   servicesHeading: "Nine ways we can help.",
+  serviceStatement: {
+    heading: "Your customers should only have to tell their story once.",
+    body: "We connect your teams and systems so every conversation picks up",
+    emphasis: "where it left off.",
+  },
 };
 
 export const pages = {

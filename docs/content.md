@@ -13,6 +13,7 @@ For a change request, give the page URL, content type and replacement copy. For 
 | Example projects and brief builder | src/content/pilots.ts | title, trial, review, priorities, guide. Use the existing service slug as the key. The order of the priorities determines the option numbers in contact links. |
 | Mega menu | src/components/header.tsx | categories maps each service slug to an icon and short caption |
 | Homepage service bands | src/content/services.ts | name for the H3 and navigation, summary for one short paragraph |
+| Homepage statement after the services | src/content/site.ts | In home.serviceStatement, heading is the H2, body starts the paragraph and emphasis finishes it in teal italics. The scroll timing adapts to the word count. |
 | Service directory | src/content/services.ts | name for the H2, overview for the fuller description, scope for the capability list |
 | Service detail | src/content/services.ts | slug, title, description, h1, intro, example, scope, handover, faq and related |
 | Other public pages | src/content/site.ts and src/app/<page>/page.tsx | pages contains title, h1 and description. Longer sections and their H2s are in the route file. |
