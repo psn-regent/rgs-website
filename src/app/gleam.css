@@ -52,6 +52,10 @@
       animation: edge-gleam 0.6s cubic-bezier(0.28, 0.55, 0.53, 0.9) both;
     }
 
+    .navlink:hover > .nav-highlight::before {
+      --glint: color-mix(in srgb, currentColor 35%, var(--mint));
+    }
+
     /* Flat controls already have a single edge. Trace only that edge. */
     :where(.text-link, .scroll-link, .explore-grid button):hover::before,
     :is(.options, .workbench [role="group"]) button:hover::after,
