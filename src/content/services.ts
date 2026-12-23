@@ -91,16 +91,16 @@ export const services: Service[] = [
     layout: "learning",
     image: "learning",
     name: "Learning management systems (LMS)",
-    title: "LMS & Virtual Learning Environment Support",
+    title: "Learning Management Systems | Moodle & Blackboard Support",
     description:
-      "Get practical learning platform support for UK colleges and universities, from course setup and enrolment to assessments, gradebooks and staff training.",
+      "Moodle and Blackboard support for UK colleges and universities. Get help with course setup, enrolment, assessments, gradebooks and day-to-day LMS queries.",
     summary:
       "Give every learner access to the right modules, teaching materials and assessments from day one.",
     overview:
-      "We manage the day-to-day work inside a learning management system (LMS), also called a virtual learning environment (VLE). That includes building course spaces, checking class lists and supporting tutors through assessment periods.",
+      "We help colleges and universities run their learning management system (LMS), also known as a virtual learning environment (VLE). Our work includes setting up courses in Moodle and Blackboard, checking class lists and supporting tutors through assessment periods.",
     h1: "Learning platform support for colleges and universities",
     intro:
-      "On the morning of the first lecture, a tutor should be able to teach. We prepare courses, check access and work through the details that get in the way of a smooth start.",
+      "On the morning of the first lecture, a tutor should be able to teach. We prepare courses in Moodle and Blackboard, check that students can get in and help teaching teams throughout the term.",
     example: [
       "The seminar that disappeared",
       "A late enrolment shows up in the student system but the student cannot see their seminar. We check when the change was sent, how the module code maps to the course and whether group permissions hide the activity. We test the fix from the learner’s view.",

@@ -1,15 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Cable,
-  PanelsTopLeft,
-  Plus,
-  Workflow,
-} from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { Crumbs, Art } from "@/components/ui";
-import { FinderThreads } from "@/components/currents";
+import { PlatformLink } from "./platforms";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
 import { BuildStages, CasePath, SystemMap } from "./showcase";
@@ -60,11 +53,7 @@ export function Opening({ s }: { s: Service }) {
       >
         Talk to our team <ArrowUpRight size={19} />
       </Link>
-      {s.layout === "platforms" && (
-        <a className="text-link" href="#sits-vision">
-          SITS:Vision support <ArrowDown size={18} aria-hidden />
-        </a>
-      )}
+      <PlatformLink layout={s.layout} />
     </div>
   );
   const pitch = (
@@ -207,63 +196,6 @@ export function Opening({ s }: { s: Service }) {
       );
   }
 }
-const sitsWork = [
-  {
-    icon: PanelsTopLeft,
-    title: "e:Vision forms and dashboards",
-    body: "We develop online applications, enrolment forms and assessment pages. A staff dashboard can bring an applicant’s course choices, documents and outstanding tasks into one view.",
-  },
-  {
-    icon: Workflow,
-    title: "SITS Task Manager workflows",
-    body: "We build workflows around your approval rules. For example, when an applicant uploads missing evidence, the application can go straight back to the admissions team for review.",
-  },
-  {
-    icon: Cable,
-    title: "StuTalk and Moodle integration",
-    body: "We use StuTalk to move data into and out of SITS. We also connect SITS to Moodle so student and staff accounts, courses and enrolments stay in sync.",
-  },
-];
-
-export function SitsSupport() {
-  return (
-    <section
-      className="night sits-support"
-      id="sits-vision"
-      aria-labelledby="sits-title"
-    >
-      <FinderThreads />
-      <div className="wrap section split">
-        <div data-reveal>
-          <p className="kicker">Platform expertise</p>
-          <h2 id="sits-title">
-            SITS:Vision <em className="ink">support</em>
-          </h2>
-          <p className="lead">
-            We provide SITS:Vision support to the{" "}
-            <strong>UK College of Business and Computing (UKCBC)</strong>.
-          </p>
-          <p>
-            Our team works across Tribal’s student record system and its
-            e:Vision portal. We can trace a problem from the form a student sees
-            to the rule or record behind it.
-          </p>
-        </div>
-        <div className="sits-work" data-reveal>
-          {sitsWork.map(({ icon: Icon, title, body }) => (
-            <div key={title}>
-              <Icon size={24} aria-hidden />
-              <div>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Example({ s }: { s: Service }) {
   const images: Record<string, string> = {
@@ -290,7 +222,7 @@ export function Example({ s }: { s: Service }) {
         )}
         <div data-reveal>
           <p className="kicker">
-            {s.layout === "platforms"
+            {s.layout === "platforms" || s.layout === "learning"
               ? "Example helpdesk ticket"
               : "In practice"}
           </p>

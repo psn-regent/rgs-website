@@ -109,18 +109,43 @@ test("Teamwork, CEO message and a return to the team page introduction", async (
   await expect(page).toHaveURL("/team");
 });
 
-test("Student systems links to SITS expertise and sends selected priorities to the enquiry draft", async ({
+test("Platform expertise and UKCBC client work have separate sections on both education pages", async ({
+  page,
+}) => {
+  const systems = "/services/student-management-systems";
+  const learning = "/services/digital-learning";
+  for (const [path, title, anchor, other, tools] of [
+    [systems, "SITS:Vision support", "#sits-vision", learning, /SITS:Vision/],
+    [learning, "Moodle support", "#moodle", systems, /Moodle and Blackboard/],
+  ] as const) {
+    await page.goto(path);
+    const main = page.getByRole("main");
+    await main.getByRole("link", { name: title, exact: true }).click();
+    await expect(page).toHaveURL(path + anchor);
+    const section = main.getByRole("region", { name: title });
+    await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();
+    await expect(section).toContainText("UK higher education institutions");
+    await expect(section).not.toContainText(/UKCBC|UK College of Business/);
+    const client = main.getByRole("region", {
+      name: "UK College of Business and Computing (UKCBC)",
+    });
+    await expect(client).toContainText(tools);
+    await client.getByRole("link").click();
+    await expect(page).toHaveURL(other + "#ukcbc");
+    await expect(client.getByRole("heading", { level: 2 })).toBeInViewport();
+
+    await page.goto(path + anchor);
+    await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();
+    await page.goto(path + "#ukcbc");
+    await expect(client.getByRole("heading", { level: 2 })).toBeInViewport();
+  }
+});
+
+test("Student systems sends selected priorities to the enquiry draft", async ({
   page,
 }) => {
   await page.goto("/services/student-management-systems");
   const main = page.getByRole("main");
-  await main.getByRole("link", { name: "SITS:Vision support" }).click();
-  await expect(page).toHaveURL(/#sits-vision$/);
-  const section = main.getByRole("region", { name: "SITS:Vision support" });
-  await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();
-  await expect(section).toContainText(
-    "UK College of Business and Computing (UKCBC)",
-  );
   for (const name of [/implementation/i, /helpdesk/i]) {
     await main.getByRole("checkbox", { name }).check();
   }
