@@ -83,10 +83,11 @@
    place and the browser can reveal it without repainting SVG strokes. */
 .trace {
   overflow: hidden;
-  --start: -100%;
+  /* Clear the edge completely, including fractional pixels on small screens. */
+  --start: -102%;
 }
 .trace svg {
-  --start: 100%;
+  --start: 102%;
 }
 .trace,
 .trace svg {
