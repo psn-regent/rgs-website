@@ -8,15 +8,16 @@ export type Pilot = {
 // Examples for discussion with client teams, never customer results.
 export const pilots: Record<string, Pilot> = {
   "student-management-systems": {
-    title: "A late enrolment, end to end",
+    title: "Rehearse enrolment before launch",
     trial:
-      "Add a fictional learner after the teaching groups have closed. Trace each update from the student system into the class list and online classroom. Repeat the test with a corrected start date.",
+      "Choose one course and run a trial with registry and teaching staff. Enrol a test student after the teaching groups have closed. Check the class list and online classroom, then ask the helpdesk to investigate a missing module.",
     review:
-      "A field map shows which system owns each value. A test log records when the learner appears in each destination, any failed updates and the route for correcting them.",
+      "Can registry confirm the enrolment, the lecturer find the student and the helpdesk explain what went wrong? We record the test results, agree which issues must be fixed before launch and leave staff with a short troubleshooting guide.",
     priorities: [
-      "Map where staff re-enter student data",
-      "Connect the timetable and learning platform",
-      "Catch failed transfers before teaching starts",
+      "Plan an implementation or data migration",
+      "Develop a portal or approval workflow",
+      "Connect student records to other systems",
+      "Arrange ongoing helpdesk support",
     ],
     guide: "programme-transfer",
   },

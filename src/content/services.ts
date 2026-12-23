@@ -32,44 +32,52 @@ export const services: Service[] = [
     layout: "platforms",
     image: "platforms",
     name: "Student management systems",
-    title: "Student Management Systems & Integration",
+    title: "Student Management Systems & SIS Support",
     description:
-      "Develop, integrate and support your student record system, applicant portals and reporting workflows with an education technology team.",
+      "Student management system (SMS) and student information system (SIS) development, implementation and helpdesk support, including SITS:Vision and e:Vision.",
     summary:
-      "Connect applications, enrolment and reporting so staff can follow a student’s journey in one place.",
+      "Set up your student system, develop online services and give staff and students a helpdesk they can turn to.",
     overview:
-      "We configure the system your registry team already uses, build portals and link student data to finance, teaching and reporting tools. Start with a single troublesome handover or a wider change programme.",
-    h1: "Student management systems & integration",
+      "We implement and extend student information systems for colleges and universities. Our developers build application forms, portals and integrations. Our helpdesk handles day-to-day queries and works directly with developers to resolve recurring issues.",
+    h1: "Student management systems",
     intro:
-      "A student changes programme once. How many times does someone have to type it in? We help your teams make one approved change flow through the systems that rely on it.",
+      "We implement student information systems (SIS) for colleges and universities. Our developers build portals and workflows, and our helpdesk supports staff and students from application to assessment.",
     example: [
-      "A transfer that reaches the timetable",
-      "A programme transfer can leave a student registered on the right course but looking at last term’s classes. Together with registry, we trace the change through the student record, teaching groups and timetable. Then we test a transfer in both directions, including what happens if one update fails.",
+      "An application that won’t submit",
+      "An applicant selects Submit and lands back on the same form. Our helpdesk checks whether the application arrived before asking them to try again. A developer repeats the steps with a test account and finds a required field hidden from this type of applicant. We correct the rule, then check that the applicant gets a receipt and admissions staff can open the application.",
     ],
     scope: [
       [
-        "Student records and workflows",
-        "Configure fields, approval rules and staff permissions for applications, registration, attendance, progression and assessment. Replace repeat data entry with checked forms and scheduled tasks.",
+        "Implementation and migration",
+        "We map your courses, modules and student records to the new system, configure permissions and rehearse the migration. Registry staff check sample records and totals before they approve the move.",
       ],
       [
-        "Applicant, student and staff portals",
-        "Build dashboards that show outstanding tasks and clear next steps. Give each user access to the actions their role allows, including staff review and agent submissions.",
+        "Portal and workflow development",
+        "We build online applications, enrolment forms and assessment workflows. We test each step as an applicant, a student and a member of staff to check who can see, edit and approve a record.",
       ],
       [
-        "Connections between systems",
-        "Map the identifiers shared by your student system, learning platform, finance software and sign-in service. Monitor scheduled transfers and make failed records visible to the team that can fix them.",
+        "Integration with campus systems",
+        "We connect student records to timetabling, finance, sign-in and learning platforms. When a transfer fails, staff can identify the affected record and retry it without resending the whole class list.",
       ],
       [
         "Reporting and ongoing support",
-        "Prepare data extracts, check totals against source records and investigate discrepancies before internal or statutory reporting deadlines. Test upgrades away from the live system and document release steps.",
+        "We build Power BI dashboards for management teams and check reports against the source records. If a student is missing from a report, our helpdesk can trace the discrepancy back to the enrolment or course rule that excluded them.",
       ],
     ],
     handover:
-      "Bring one process diagram or a fictional example of a record that goes wrong. We’ll map which system owns each field, agree test cases with your registry lead and propose a small first release.",
+      "Tell us which student system you use, what you want to change and the next deadline in your academic calendar. A blank form or a fictional support ticket is enough for us to explore the work with your team.",
     faq: [
       [
-        "Do we need to replace our student system?",
-        "We start with its existing configuration and integration options. Where a change needs the software supplier, we document that dependency and work with your nominated contact.",
+        "Can you work with a system other than SITS:Vision?",
+        "Yes. We start with your student management system (SMS), the changes its supplier allows and the skills you already have in-house. We agree which work RGS can take on and where you’ll need the supplier’s involvement.",
+      ],
+      [
+        "How would your helpdesk work with ours?",
+        "We agree which requests your team will handle and which to pass to us by email or ticket. For a recurring issue, we document how to reproduce it, involve a developer where needed and give your team a tested resolution to use next time.",
+      ],
+      [
+        "What happens before a new system goes live?",
+        "We rehearse the move with test records and ask staff to try everyday tasks and exceptions. We document the configuration, train the people who will support it and agree with your team which checks must pass before launch.",
       ],
       [
         "Can you support UK reporting cycles?",

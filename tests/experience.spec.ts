@@ -109,6 +109,31 @@ test("Teamwork, CEO message and a return to the team page introduction", async (
   await expect(page).toHaveURL("/team");
 });
 
+test("Student systems links to SITS expertise and sends selected priorities to the enquiry draft", async ({
+  page,
+}) => {
+  await page.goto("/services/student-management-systems");
+  const main = page.getByRole("main");
+  await main.getByRole("link", { name: "SITS:Vision support" }).click();
+  await expect(page).toHaveURL(/#sits-vision$/);
+  const section = main.getByRole("region", { name: "SITS:Vision support" });
+  await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();
+  await expect(section).toContainText(
+    "UK College of Business and Computing (UKCBC)",
+  );
+  for (const name of [/implementation/i, /helpdesk/i]) {
+    await main.getByRole("checkbox", { name }).check();
+  }
+  await main.getByRole("link", { name: "Review my brief" }).click();
+  await expect(page.getByLabel("Your topic")).toHaveValue(
+    "Student management systems",
+  );
+  const draft = page.getByLabel("How can we help?");
+  await expect(draft).toHaveValue(/implementation/i);
+  await expect(draft).toHaveValue(/helpdesk/i);
+  await expect(draft).not.toHaveValue(/UKCBC/);
+});
+
 test("All nine services include a specific work sample and two accessible review measures", async ({
   page,
 }) => {

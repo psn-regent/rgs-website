@@ -1,4 +1,4 @@
-import { Opening, Example, Capabilities } from "./chapters";
+import { Opening, Example, Capabilities, SitsSupport } from "./chapters";
 import { Brief } from "@/components/brief";
 import { pilots } from "@/content/pilots";
 import { delivery } from "@/content/delivery";
@@ -54,6 +54,7 @@ export default async function Detail({
       <div className={"service-page service-" + s.layout}>
         <Opening s={s} />
         {scopeFirst ? <Capabilities s={s} /> : <Example s={s} />}
+        {s.layout === "platforms" && <SitsSupport />}
         {scopeFirst ? <Example s={s} /> : <Capabilities s={s} />}
         <Delivery practice={practice} />
         <div
