@@ -101,32 +101,36 @@ test("Returning to the homepage top covers the header slot on the very first fra
   }
 });
 
-test("The teaching term stays in view as the LMS timeline scrolls on desktop", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1920, height: 1080 });
-  await page.goto("/services/digital-learning");
-  const track = page.locator("main .svc-track");
-  const heading = track.getByRole("heading", {
-    name: "Inside a teaching term",
-  });
-  await expect(heading).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-  await track
-    .locator(".chapters-track")
-    .evaluate((list) => list.scrollIntoView({ behavior: "instant" }));
-  const top = () => heading.evaluate((el) => el.getBoundingClientRect().top);
-  const start = await top();
-  await page.evaluate(() =>
-    window.scrollBy({ top: innerHeight * 0.75, behavior: "instant" }),
-  );
-  await expect(heading).toBeInViewport();
-  await expect(track.locator(".glass")).toBeInViewport();
-  expect(Math.abs((await top()) - start)).toBeLessThan(2);
+for (const [slug, title] of [
+  ["digital-learning", "Inside a teaching term"],
+  ["data-management", "From raw data to a reliable report"],
+]) {
+  test(`The ${slug} timeline keeps its heading and illustration in view on desktop`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto("/services/" + slug);
+    const track = page.locator("main .svc-track");
+    const heading = track.getByRole("heading", { name: title });
+    await expect(heading).toBeVisible();
+    await expect(track.getByRole("heading", { level: 3 })).toHaveCount(6);
+    await page.evaluate(() => document.fonts.ready);
+    await track
+      .locator(".chapters-track")
+      .evaluate((list) => list.scrollIntoView({ behavior: "instant" }));
+    const top = () => heading.evaluate((el) => el.getBoundingClientRect().top);
+    const start = await top();
+    await page.evaluate(() =>
+      window.scrollBy({ top: innerHeight * 0.75, behavior: "instant" }),
+    );
+    await expect(heading).toBeInViewport();
+    await expect(track.locator(".glass")).toBeInViewport();
+    expect(Math.abs((await top()) - start)).toBeLessThan(2);
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(track.locator("div").first()).toHaveCSS("position", "static");
-});
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(track.locator("div").first()).toHaveCSS("position", "static");
+  });
+}
 
 test("Each service has its own working example", async ({ page }) => {
   const cases = [

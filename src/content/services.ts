@@ -218,19 +218,27 @@ export const services: Service[] = [
     scope: [
       [
         "Agree the source",
-        "Identify who owns each field, how often it changes and which system takes precedence when two versions disagree.",
+        "We agree with your teams which system to trust for each field. Sales may maintain the customer’s trading name, while finance holds the billing account number.",
       ],
       [
         "Check the records",
-        "Flag missing identifiers, inconsistent formats and possible duplicates. Separate exact matches from cases that need someone’s judgement.",
+        "We flag missing account numbers, inconsistent dates and possible duplicates. Two branches can share a trading name, so we check their billing details before proposing a match.",
       ],
       [
         "Prepare updates",
-        "Apply authorised changes in a test batch. Reconcile row counts and review rejected entries before repeating the process at scale.",
+        "We test approved changes on a small batch and check that each order still belongs to the right account. We list any rejected records and explain what needs fixing before the full update.",
+      ],
+      [
+        "Reconcile the totals",
+        "We compare order counts and values with the original records, branch by branch. A missing order at one branch and a duplicate at another can cancel each other out in the overall count.",
       ],
       [
         "Explain the numbers",
-        "Create regular summaries with agreed definitions, cut-off dates and a short list of exceptions. Trace a sample of totals to their underlying transactions.",
+        "A rise in orders can come from existing customers buying more often. We show order volumes alongside active customer counts and trace changes back to the transactions behind them.",
+      ],
+      [
+        "Prepare for the next reporting cycle",
+        "We document the source files, cut-off dates and checks. A colleague then uses those instructions to run the report for a different month and flag any steps that need clarification.",
       ],
     ],
     handover:
