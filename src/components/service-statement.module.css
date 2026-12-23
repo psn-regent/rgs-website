@@ -72,7 +72,11 @@
       (var(--progress, 1) * var(--count) * 1.14 - var(--word) + 1) * 40%,
       100%
     );
-    color: color-mix(in srgb, currentColor var(--weight), #7c98b0);
+    color: color-mix(
+      in srgb,
+      currentColor var(--weight),
+      rgb(124 152 176 / 50%)
+    );
   }
 }
 
