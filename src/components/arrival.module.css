@@ -3,7 +3,8 @@
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :global(html:not(.still, .contrast)) .arrival {
-    --duration: 860ms;
+    /* Assemble by halfway, hold the mark for 350ms, then fade. */
+    --duration: 1350ms;
     --paper: #f7fbfe;
     --light: #59cfc22e;
     position: fixed;
@@ -89,11 +90,11 @@
   animation: assemble var(--duration) cubic-bezier(0.22, 0.75, 0.24, 1) both;
 }
 .second {
-  animation-delay: 65ms;
+  animation-delay: 95ms;
 }
 @keyframes uncover {
   0%,
-  63% {
+  76% {
     visibility: visible;
     opacity: 1;
   }
@@ -111,8 +112,8 @@
     transform: scale(0.78);
     opacity: 0;
   }
-  36%,
-  66% {
+  33%,
+  76% {
     transform: scale(1);
     opacity: 1;
   }
@@ -134,17 +135,17 @@
   6% {
     stroke-dashoffset: 1200;
   }
-  53%,
+  49%,
   100% {
     stroke-dashoffset: 0;
   }
 }
 @keyframes branch {
   0%,
-  25% {
+  23% {
     stroke-dashoffset: 1200;
   }
-  54%,
+  50%,
   100% {
     stroke-dashoffset: 690;
   }
@@ -155,7 +156,7 @@
     transform: translateY(120%) scale(0.4);
     opacity: 0;
   }
-  37%,
+  34%,
   100% {
     transform: none;
     opacity: 1;
