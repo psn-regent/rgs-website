@@ -75,7 +75,7 @@
     color: color-mix(
       in srgb,
       currentColor var(--weight),
-      rgb(124 152 176 / 50%)
+      rgb(124 152 176 / 25%)
     );
   }
 }
