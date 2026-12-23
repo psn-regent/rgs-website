@@ -247,15 +247,6 @@
 .compose:focus-within:before {
   transform: translate(-1.4rem, 1rem);
 }
-.compose-title {
-  display: flex;
-  align-items: center;
-  gap: 1.3rem;
-  justify-content: space-between;
-}
-.compose-title svg {
-  color: var(--mint);
-}
 .compose h2 {
   font-size: clamp(2rem, 3vw, 3.2rem);
 }
@@ -366,8 +357,7 @@
 }
 .compose-note,
 .compose-note p,
-#starters p,
-.compose-actions span {
+#starters p {
   color: #d6e4f7;
   font-size: 0.91rem;
   margin-block: 0;
@@ -408,16 +398,16 @@
   gap: 0.9rem 1.4rem;
   margin-top: 1.4rem;
 }
-.compose-actions span {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.compose-actions span svg,
-.compose-offline strong {
+.compose [role="status"] strong {
   color: var(--mint);
 }
-.compose .pill:disabled {
+.compose .pill.light:disabled {
+  background: #bfd6e5;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.compose[aria-busy="true"] .pill:disabled {
   cursor: wait;
 }
 .compose [role="status"]:not(:empty) {

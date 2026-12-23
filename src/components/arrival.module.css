@@ -3,8 +3,8 @@
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   :global(html:not(.still, .contrast)) .arrival {
-    /* Assemble by halfway, hold the mark for 350ms, then fade. */
-    --duration: 1350ms;
+    /* The finished mark holds from 42% to 82% (700ms). */
+    --duration: 1750ms;
     --paper: #f7fbfe;
     --light: #59cfc22e;
     position: fixed;
@@ -90,11 +90,11 @@
   animation: assemble var(--duration) cubic-bezier(0.22, 0.75, 0.24, 1) both;
 }
 .second {
-  animation-delay: 95ms;
+  animation-delay: 105ms;
 }
 @keyframes uncover {
   0%,
-  76% {
+  82% {
     visibility: visible;
     opacity: 1;
   }
@@ -112,8 +112,8 @@
     transform: scale(0.78);
     opacity: 0;
   }
-  33%,
-  76% {
+  28%,
+  82% {
     transform: scale(1);
     opacity: 1;
   }
@@ -132,31 +132,31 @@
 }
 @keyframes draw {
   0%,
-  6% {
+  5% {
     stroke-dashoffset: 1200;
   }
-  49%,
+  41%,
   100% {
     stroke-dashoffset: 0;
   }
 }
 @keyframes branch {
   0%,
-  23% {
+  19% {
     stroke-dashoffset: 1200;
   }
-  50%,
+  42%,
   100% {
     stroke-dashoffset: 690;
   }
 }
 @keyframes assemble {
   0%,
-  8% {
+  7% {
     transform: translateY(120%) scale(0.4);
     opacity: 0;
   }
-  34%,
+  29%,
   100% {
     transform: none;
     opacity: 1;

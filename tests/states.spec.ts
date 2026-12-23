@@ -156,6 +156,25 @@ test("Footer contact shortcuts and services work without changing the system cli
   await expect(
     footer.locator(".footer-services a[href^='/services/']"),
   ).toHaveCount(9);
+  const service = footer.locator(".footer-services li a").first();
+  const directory = footer.getByRole("link", { name: "View all services" });
+  const divider = (link: typeof service) =>
+    link.evaluate(
+      (a) =>
+        new DOMMatrixReadOnly(
+          getComputedStyle(a.parentElement!, "::after").transform,
+        ).a,
+    );
+  await service.hover();
+  await expect(service).toHaveCSS("text-decoration-line", "none");
+  await expect.poll(() => divider(service)).toBe(1);
+  await directory.hover();
+  await expect(directory).toHaveCSS("text-decoration-line", "underline");
+  await expect(directory.locator("svg")).toHaveCSS(
+    "transform",
+    "matrix(1, 0, 0, 1, 5, 0)",
+  );
+  expect(await divider(directory)).toBe(0);
   await expect(footer.locator(".footer-location")).toHaveAttribute(
     "href",
     /google\.com\/maps\/search/,

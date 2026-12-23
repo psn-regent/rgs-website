@@ -11,7 +11,7 @@ import {
 } from "@/content/enquiries";
 import {
   ArrowDownRight,
-  ShieldCheck,
+  LoaderCircle,
   Copy,
   Send,
   ChevronDown,
@@ -44,12 +44,10 @@ const errors: Record<string, string> = {
     "We couldn’t find a mail service for this domain. Check your email address.",
   message:
     "Write at least 10 characters and replace any prompts in square brackets.",
-  verification:
-    "We couldn’t complete the spam check. Please try again or email us directly.",
+  verification: "We couldn’t complete the spam check. Please try again.",
   dns: "We couldn’t check your email domain just now. Please try again shortly.",
   limit: "Too many attempts. Please wait 10 minutes or email us directly.",
-  unavailable:
-    "Direct sending is unavailable. Please copy your message and email us.",
+  unavailable: "Message not sent. Email " + site.email + ".",
 };
 export function Draft({
   topic,
@@ -68,7 +66,11 @@ export function Draft({
   const [inserted, setInserted] = useState("");
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [deliveryFailed, setDeliveryFailed] = useState(false);
+  const checking = siteKey === undefined || (!!siteKey && token === "");
+  const paused = siteKey === null;
+  const canCopy =
+    (paused || deliveryFailed || token === null) && body.trim().length > 0;
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -79,7 +81,10 @@ export function Draft({
       try {
         const reply = await fetch("/api/contact", {
           cache: "no-store",
-          signal: controller.signal,
+          signal: AbortSignal.any([
+            controller.signal,
+            AbortSignal.timeout(10000),
+          ]),
         });
         const config = reply.ok && (await reply.json());
         if (controller.signal.aborted) return;
@@ -156,7 +161,7 @@ export function Draft({
       selectPrompt(body);
       return;
     }
-    setFailed(false);
+    setDeliveryFailed(false);
     setSending(true);
     setStatus("");
     try {
@@ -172,9 +177,11 @@ export function Draft({
         setBody("");
         setInserted("");
         setChoosing(false);
-        setStatus("Message sent. Thank you for getting in touch with RGS.");
+        setStatus("Message sent. Thank you for getting in touch.");
       } else {
-        setFailed(true);
+        setDeliveryFailed(
+          result.error === "delivery" || result.error === "limit",
+        );
         if (result.error === "unavailable") setSiteKey(null);
         const field = result.error === "domain" ? "email" : result.error;
         if (["email", "name", "message"].includes(field)) {
@@ -188,10 +195,8 @@ export function Draft({
         );
       }
     } catch {
-      setFailed(true);
-      setStatus(
-        "We couldn’t confirm delivery. Your message is still here. You can copy it and email us.",
-      );
+      setDeliveryFailed(true);
+      setStatus("We couldn’t confirm delivery. Your message is still here.");
     } finally {
       // Even a failed submission may already have consumed this token.
       renewChallenge();
@@ -203,21 +208,12 @@ export function Draft({
       className="compose"
       method="post"
       action="/api/contact"
-      aria-busy={pending || sending}
+      aria-busy={checking || sending}
       aria-labelledby="write-title"
       onSubmit={submit}
       onChange={() => setStatus("")}
     >
-      <div className="compose-title">
-        <h2 id="write-title">Write to us</h2>
-        <Send size={30} strokeWidth={1.5} aria-hidden />
-      </div>
-      {siteKey === null && (
-        <p className="compose-offline">
-          Direct sending is temporarily unavailable. Copy your message below and
-          email <strong>{site.email}</strong>.
-        </p>
-      )}
+      <h2 id="write-title">Write to us</h2>
       {/* The Suspense placeholder is replaced once query parameters are ready. */}
       <fieldset disabled={pending || sending}>
         <div className="compose-sender">
@@ -292,10 +288,7 @@ export function Draft({
             </button>
           </div>
           <div id="starters" hidden={!choosing}>
-            <p>
-              Choose one starter and fill in the brackets. Your own text stays
-              in place.
-            </p>
+            <p>Replace the text in brackets with your details.</p>
             <div className="starter-list">
               {starters.map(({ title, text }) => (
                 <button type="button" key={title} onClick={() => choose(text)}>
@@ -318,7 +311,7 @@ export function Draft({
             id="enquiry-message"
             name="message"
             ref={messageRef}
-            placeholder="Tell us what’s happening and what you’d like to change."
+            placeholder="Tell us what you need."
             aria-describedby="message-note"
             rows={4}
             required
@@ -333,7 +326,7 @@ export function Draft({
         </div>
         <div className="compose-tools compose-note">
           <p id="message-note">
-            10 characters minimum. Leave out private details.
+            At least 10 characters. Avoid private details.
           </p>
           <span>
             {body.length} / {messageLimit}
@@ -355,36 +348,38 @@ export function Draft({
           </div>
         )}
         <div className="compose-actions">
-          {siteKey !== null && (
-            <button
-              className="pill light"
-              type="submit"
-              disabled={!siteKey || !token || sending}
-            >
-              {sending ? "Sending…" : "Send message"}
+          <button
+            className="pill light"
+            type="submit"
+            disabled={!siteKey || !token || sending}
+            aria-describedby="delivery-status"
+          >
+            {sending ? "Sending…" : "Send message"}
+            {checking || sending ? (
+              <LoaderCircle className="animate-spin" size={18} aria-hidden />
+            ) : (
               <Send size={18} aria-hidden />
-            </button>
-          )}
-          {(siteKey === null || failed || token === null) && (
+            )}
+          </button>
+          {canCopy && (
             <button
               type="button"
-              className={siteKey ? "text-link" : "pill light"}
+              className="text-link"
               onClick={(e) => void copy(e.currentTarget.form!)}
             >
               Copy message <Copy size={18} aria-hidden />
             </button>
           )}
-          {siteKey && !failed && token !== null && (
-            <span aria-live="polite">
-              <ShieldCheck size={18} aria-hidden />{" "}
-              {token
-                ? "Protected by Cloudflare Turnstile"
-                : "Checking for spam…"}
-            </span>
-          )}
         </div>
       </fieldset>
-      <p role="status">{status}</p>
+      <p role="status" id="delivery-status">
+        {status ||
+          (paused && (
+            <>
+              Sending paused. Email <strong>{site.email}</strong>.
+            </>
+          ))}
+      </p>
     </form>
   );
 }

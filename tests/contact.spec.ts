@@ -103,6 +103,11 @@ test("The contact form validates input, keeps failed messages and clears a confi
   await expect(send).toBeDisabled();
   await form.getByRole("button", { name: "Retry spam check" }).click();
   await expect(send).toBeEnabled();
+  const copy = form.getByRole("button", { name: "Copy message" });
+  await expect(
+    form.getByText(/sending paused|copy your message|protected by cloudflare/i),
+  ).toHaveCount(0);
+  await expect(copy).toHaveCount(0);
   await send.click();
   await expect(name).toBeFocused();
   await name.fill(enquiry.name);
@@ -124,8 +129,10 @@ test("The contact form validates input, keeps failed messages and clears a confi
   await expect(status).toContainText("brackets");
   expect(posts).toHaveLength(0);
   await message.fill(enquiry.message);
+  await expect(copy).toHaveCount(0);
   await send.click();
   await expect(status).toContainText("mail service");
+  await expect(copy).toHaveCount(0);
   await expect(email).toHaveValue(enquiry.email);
   await email.fill("other@example.org");
   await send.click();
@@ -136,6 +143,7 @@ test("The contact form validates input, keeps failed messages and clears a confi
   ).toBeVisible();
   await send.click();
   await expect(status).toContainText("Message sent");
+  await expect(copy).toHaveCount(0);
   await expect(message).toHaveValue("");
   await expect(name).toHaveValue("");
   await expect(email).toHaveValue("");

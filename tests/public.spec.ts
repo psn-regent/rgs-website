@@ -150,10 +150,17 @@ test("Keyboard, carousel, mobile menu, preferences and contact handover", async 
   await expect(page.locator("details[open]")).toHaveCount(1);
   await page.getByText("Talk to our team").click();
   await expect(page.getByLabel("Your topic")).toHaveValue("Admissions support");
-  await page.getByLabel("How can we help?").fill("Two intakes & one team");
+  const form = page.getByRole("form", { name: "Write to us" });
+  await expect(form.getByRole("status")).toContainText(
+    "Sending paused. Email hello@rgsin.com.",
+  );
   await expect(
-    page.getByText(/Direct sending is temporarily unavailable/),
-  ).toBeVisible();
+    form.getByRole("button", { name: "Send message" }),
+  ).toBeDisabled();
+  await expect(form.getByRole("button", { name: "Copy message" })).toHaveCount(
+    0,
+  );
+  await page.getByLabel("How can we help?").fill("Two intakes & one team");
   await expect(page.locator(".compose a[href^='mailto:']")).toHaveCount(0);
   await page.getByText("Copy message").click();
   await expect(page.getByRole("main").getByRole("status")).toContainText(

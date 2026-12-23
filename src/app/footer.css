@@ -178,7 +178,7 @@ footer .logo {
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1px;
 }
-.footer-grid .footer-services a:hover {
+.footer-grid .footer-services a:not(.footer-all):hover {
   text-decoration: none;
 }
 .footer-services ul {
@@ -206,7 +206,7 @@ footer .logo {
   transform-origin: left;
   transition: transform 0.43s ease;
 }
-.footer-services li:has(a:is(:hover, :focus-visible))::after {
+.footer-services li:has(a:not(.footer-all):is(:hover, :focus-visible))::after {
   transform: scaleX(1);
 }
 .footer-services li a {
