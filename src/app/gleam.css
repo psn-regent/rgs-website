@@ -26,12 +26,9 @@
         .explore-grid button
       ):hover::after,
     .case-stops button:hover > span::after,
-    :where(
-        .text-link,
-        .navlink,
-        .scroll-link,
-        .explore-grid button
-      ):hover::before {
+    /* Keep the reflection on the rounded highlight as it slides between links. */
+    .navlink:hover > .nav-highlight::before,
+    :where(.text-link, .scroll-link, .explore-grid button):hover::before {
       content: "";
       pointer-events: none;
       position: absolute;
@@ -56,12 +53,7 @@
     }
 
     /* Flat controls already have a single edge. Trace only that edge. */
-    :where(
-        .navlink,
-        .text-link,
-        .scroll-link,
-        .explore-grid button
-      ):hover::before,
+    :where(.text-link, .scroll-link, .explore-grid button):hover::before,
     :is(.options, .workbench [role="group"]) button:hover::after,
     .team-grid button[aria-pressed="false"]:hover::after {
       inset: auto 0 0;
@@ -75,8 +67,6 @@
     }
     .text-link:hover::before {
       bottom: 6px;
-    }
-    :is(.text-link, .navlink):hover::before {
       --glint: #b9ffff;
     }
   }

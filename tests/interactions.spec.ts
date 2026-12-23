@@ -224,6 +224,48 @@ test("Text buttons reflect light once along their edge and respect motion settin
   ).toBe("none");
 });
 
+test("The main menu gleam follows the rounded highlight and leaves no bottom streak", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const nav = page.locator("#main-nav");
+  const services = nav.getByRole("button", { name: "Services", exact: true });
+  await expect(services).toBeEnabled();
+  for (const item of [services, nav.getByRole("link", { name: "Insights" })]) {
+    await item.hover();
+    const highlight = item.locator(".nav-highlight");
+    await expect(highlight).toBeVisible();
+    const rim = await highlight.evaluate((el) => {
+      const shine = getComputedStyle(el, "::before");
+      return {
+        animation: shine.animationName,
+        passes: shine.animationIterationCount,
+        mask: shine.maskComposite,
+        inset: shine.inset,
+        radius: shine.borderRadius,
+        highlightRadius: getComputedStyle(el).borderRadius,
+        bottomLine: getComputedStyle(el.parentElement!, "::before").content,
+      };
+    });
+    expect(rim.animation).toBe("edge-gleam");
+    expect(rim.passes).toBe("1");
+    expect(rim.mask).toContain("exclude");
+    expect(rim.inset).toBe("0px");
+    expect(rim.radius).toBe(rim.highlightRadius);
+    expect(rim.radius).not.toBe("0px");
+    expect(rim.bottomLine).toBe("none");
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await services.hover();
+  await expect(services.locator(".nav-highlight")).toBeVisible();
+  expect(
+    await services
+      .locator(".nav-highlight")
+      .evaluate((el) => getComputedStyle(el, "::before").animationName),
+  ).toBe("none");
+});
+
 test("The mouse light and drifting dots respect keyboard use and motion preferences", async ({
   page,
 }) => {
