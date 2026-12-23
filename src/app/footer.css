@@ -174,12 +174,24 @@ footer .logo {
 .footer-grid :is(address a, nav a):is(:hover, :focus-visible),
 .foot-end nav a:is(:hover, :focus-visible) {
   color: var(--mint);
+}
+/* Draw only under the words, even when the address wraps across lines. */
+.footer-label {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0% 1px
+    no-repeat;
+  transition: background-size 0.35s ease;
+}
+.footer-location .footer-label {
+  box-decoration-break: clone;
+  padding-bottom: 0.1em;
+}
+footer a:is(:hover, :focus-visible) .footer-label {
+  background-size: 100% 1px;
+}
+.footer-services a:not(.footer-all):focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1px;
-}
-.footer-grid .footer-services a:not(.footer-all):hover {
-  text-decoration: none;
 }
 .footer-services ul {
   display: grid;
@@ -503,6 +515,9 @@ html.contrast .footer-waves {
   display: none;
 }
 @media (forced-colors: active) {
+  footer a:is(:hover, :focus-visible) .footer-label {
+    text-decoration: underline;
+  }
   .footer-rule {
     background: CanvasText;
   }

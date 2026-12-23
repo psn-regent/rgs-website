@@ -2,6 +2,45 @@ import { test, expect } from "@playwright/test";
 import { services } from "../src/content/services";
 import { delivery } from "../src/content/delivery";
 
+test("The logo reveals in place before hydration and holds for 700 ms", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.route("**/_next/static/**/*.js*", (route) => route.abort());
+  for (const url of ["/", "/team"]) {
+    await page.goto(url);
+    await expect(page.locator("html")).not.toHaveAttribute("data-first-paint");
+    const frames = await page.locator("[data-arrival]").evaluate((el) => {
+      const path = el.querySelector("svg path")!;
+      const clip = path.closest("svg")!.parentElement!;
+      const animations = el.getAnimations({ subtree: true });
+      for (const animation of animations) animation.pause();
+      return [150, 350, 550, 735, 1435, 1550, 1750].map((ms) => {
+        for (const animation of animations) animation.currentTime = ms;
+        const art = path.getBoundingClientRect();
+        return {
+          revealed:
+            (clip.getBoundingClientRect().bottom - art.top) / art.height,
+          opacity: Number(getComputedStyle(el).opacity),
+          visible: getComputedStyle(el).visibility,
+        };
+      });
+    });
+    expect(frames[0].revealed).toBeGreaterThan(0);
+    expect(frames[1].revealed).toBeGreaterThan(frames[0].revealed);
+    expect(frames[2].revealed).toBeGreaterThan(frames[1].revealed);
+    expect(frames[2].revealed).toBeLessThan(1);
+    for (const frame of frames.slice(3, 5)) {
+      expect(frame.revealed).toBeCloseTo(1);
+      expect(frame.opacity).toBe(1);
+      expect(frame.visible).toBe("visible");
+    }
+    expect(frames[5].opacity).toBeGreaterThan(0);
+    expect(frames[5].opacity).toBeLessThan(1);
+    expect(frames[6].visible).toBe("hidden");
+  }
+});
+
 test("The mark plays on page changes, including between services, and respects motion preferences", async ({
   page,
 }) => {
@@ -74,20 +113,22 @@ test("All nine services include a specific work sample and two accessible review
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 780 });
+  // Next can temporarily keep a second copy outside main while streaming.
+  const main = page.getByRole("main");
   for (const s of services) {
     await page.goto("/services/" + s.slug);
     const { sample, review } = delivery[s.layout];
-    await expect(page.locator("[data-delivery] article")).toContainText(
+    await expect(main.locator("[data-delivery] article")).toContainText(
       sample.title,
     );
-    const measures = page.getByRole("group", { name: "Choose a measure" });
+    const measures = main.getByRole("group", { name: "Choose a measure" });
     for (const index of [1, 0]) {
       await measures.getByRole("button").nth(index).press("Space");
       await expect(measures.locator('[aria-pressed="true"]')).toHaveCount(1);
-      await expect(page.locator("#measure-explained")).toContainText(
+      await expect(main.locator("#measure-explained")).toContainText(
         review.views[index][2],
       );
-      await expect(page.locator("#measure-explained")).toContainText(
+      await expect(main.locator("#measure-explained")).toContainText(
         review.views[index][3],
       );
       expect(

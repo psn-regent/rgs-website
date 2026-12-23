@@ -17,9 +17,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {/* On cold starts let the first heavy layout pass before playing the
+            reveal. Never wait for network requests or React hydration. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{for (const key of ["still","spacious","contrast","large"]) if(localStorage.getItem("rgs-"+key)==="on")document.documentElement.classList.add(key)}catch{}`,
+            __html: `try{for (const key of ["still","spacious","contrast","large"]) if(localStorage.getItem("rgs-"+key)==="on")document.documentElement.classList.add(key)}catch{}
+              requestAnimationFrame(first => {
+                let previous = first;
+                requestAnimationFrame(function play(now) {
+                  if (now - previous < 80 || now - first >= 700) {
+                    document.documentElement.removeAttribute("data-first-paint");
+                    return;
+                  }
+                  previous = now;
+                  requestAnimationFrame(play);
+                });
+              });
+              document.documentElement.setAttribute("data-first-paint", "");`,
           }}
         />
       </head>

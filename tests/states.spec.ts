@@ -169,7 +169,10 @@ test("Footer contact shortcuts and services work without changing the system cli
   await expect(service).toHaveCSS("text-decoration-line", "none");
   await expect.poll(() => divider(service)).toBe(1);
   await directory.hover();
-  await expect(directory).toHaveCSS("text-decoration-line", "underline");
+  await expect(directory.locator(".footer-label")).toHaveCSS(
+    "background-size",
+    "100% 1px",
+  );
   await expect(directory.locator("svg")).toHaveCSS(
     "transform",
     "matrix(1, 0, 0, 1, 5, 0)",
@@ -189,6 +192,45 @@ test("Footer contact shortcuts and services work without changing the system cli
   await expect(footer.getByRole("status")).toHaveText("Email copied");
   await footer.getByRole("link", { name: "View all services" }).click();
   await expect(page).toHaveURL("/services");
+});
+
+test("Footer text underlines grow from the left without an instant second line", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  for (const selector of [
+    ".footer-all",
+    ".footer-company a",
+    ".footer-email a",
+    ".foot-end nav a",
+  ]) {
+    const link = page.locator(selector).first();
+    const label = link.locator(".footer-label");
+    await expect(label).toHaveCSS("background-size", "0% 1px");
+    await link.hover();
+    const widths = await label.evaluate((el) => {
+      const line = el
+        .getAnimations()
+        .find(
+          (a) =>
+            a instanceof CSSTransition &&
+            a.transitionProperty === "background-size",
+        )!;
+      line.pause();
+      return [0, 100, 200, 350].map((ms) => {
+        line.currentTime = ms;
+        return parseFloat(getComputedStyle(el).backgroundSize);
+      });
+    });
+    expect(widths[0]).toBe(0);
+    expect(widths[1]).toBeGreaterThan(0);
+    expect(widths[2]).toBeGreaterThan(widths[1]);
+    expect(widths[2]).toBeLessThan(100);
+    expect(widths[3]).toBe(100);
+    await expect(label).toHaveCSS("background-position-x", /^0(px|%)$/);
+    await expect(link).toHaveCSS("text-decoration-line", "none");
+  }
 });
 
 test("The footer lights follow the waves at desktop and phone widths", async ({

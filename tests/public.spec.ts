@@ -212,7 +212,7 @@ test("All accordion panels close their predecessor with mouse and keyboard", asy
   ]) {
     await page.goto(path);
     const items = page.locator("main details");
-    expect(await items.count(), path).toBeGreaterThan(1);
+    await expect(items.nth(1), path).toBeAttached();
     const opened = page.locator("main details[open]");
     expect(await opened.count()).toBeLessThanOrEqual(1);
     for (let index = 0; index < (await items.count()); index++) {

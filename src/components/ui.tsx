@@ -171,14 +171,14 @@ export function Footer() {
             <address>
               <div className="footer-email">
                 <a id="footer-email" href={"mailto:" + site.email}>
-                  {site.email}
+                  <span className="footer-label">{site.email}</span>
                   <ArrowUpRight size={20} aria-hidden />
                 </a>
                 <CopyEmail />
               </div>
               <a href={"tel:" + site.phone.replaceAll(" ", "")}>
                 <Phone size={17} aria-hidden />
-                {site.phone}
+                <span className="footer-label">{site.phone}</span>
               </a>
               <a
                 className="footer-location"
@@ -189,10 +189,13 @@ export function Footer() {
               >
                 <MapPin size={19} aria-hidden />
                 <span>
-                  {site.office[0]},{" "}
-                  <span className="inline-block">{site.office[1]}</span>
-                  <br />
-                  {site.office[2]} <ArrowUpRight size={15} aria-hidden />
+                  <span className="footer-label">
+                    {site.office[0]},{" "}
+                    <span className="inline-block">{site.office[1]}</span>
+                    <br />
+                    {site.office[2]}
+                  </span>{" "}
+                  <ArrowUpRight size={15} aria-hidden />
                 </span>
               </a>
             </address>
@@ -211,7 +214,7 @@ export function Footer() {
               ].map(([url, label]) => (
                 <li key={url}>
                   <Link href={url}>
-                    {label}
+                    <span className="footer-label">{label}</span>
                     <ArrowUpRight size={16} aria-hidden />
                   </Link>
                 </li>
@@ -234,7 +237,7 @@ export function Footer() {
               })}
               <li>
                 <Link className="footer-all" href="/services">
-                  View all services
+                  <span className="footer-label">View all services</span>
                   <ArrowRight size={18} aria-hidden />
                 </Link>
               </li>
@@ -250,11 +253,11 @@ export function Footer() {
         <nav aria-label="Website policies">
           <Link href="/privacy">
             <ShieldCheck size={17} aria-hidden />
-            Privacy
+            <span className="footer-label">Privacy</span>
           </Link>
           <Link href="/accessibility">
             <Accessibility size={18} aria-hidden />
-            Accessibility
+            <span className="footer-label">Accessibility</span>
           </Link>
         </nav>
         <a href="#top" className="footer-up" aria-label="Back to top">

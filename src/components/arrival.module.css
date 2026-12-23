@@ -36,9 +36,17 @@
   place-items: center;
   animation: settle var(--duration) both;
 }
-.halo svg {
+.mark {
+  position: relative;
   width: 34%;
-  overflow: visible;
+  aspect-ratio: 631.3 / 757.6;
+}
+.trace,
+.mark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .halo::before,
 .halo::after,
@@ -71,26 +79,31 @@
   background: currentColor;
   box-shadow: 0 0 12px 2px currentColor;
 }
-.diagonal,
-.leg {
-  stroke: inherit;
-  stroke-width: 156;
-  stroke-linecap: square;
-  fill: none;
-  stroke-dasharray: 1200;
-  animation: draw var(--duration) cubic-bezier(0.4, 0, 0.2, 1) both;
+/* Move the window and artwork in opposite directions. The mark stays in
+   place and the browser can reveal it without repainting SVG strokes. */
+.trace {
+  overflow: hidden;
+  --start: -100%;
 }
-.leg {
-  animation-name: branch;
+.trace svg {
+  --start: 100%;
+}
+.trace,
+.trace svg {
+  animation: draw var(--duration) cubic-bezier(0.36, 0, 0.36, 1) both;
 }
 .first,
 .second {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 10% 8.333%;
   animation: assemble var(--duration) cubic-bezier(0.22, 0.75, 0.24, 1) both;
 }
 .second {
+  transform-origin: 50% 8.333%;
   animation-delay: 105ms;
+}
+:global(html[data-first-paint]) .arrival,
+:global(html[data-first-paint]) .arrival * {
+  animation-play-state: paused;
 }
 @keyframes uncover {
   0%,
@@ -110,7 +123,7 @@
 @keyframes settle {
   0% {
     transform: scale(0.78);
-    opacity: 0;
+    opacity: 0.3;
   }
   28%,
   82% {
@@ -132,28 +145,18 @@
 }
 @keyframes draw {
   0%,
-  5% {
-    stroke-dashoffset: 1200;
-  }
-  41%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes branch {
-  0%,
-  19% {
-    stroke-dashoffset: 1200;
+  4% {
+    transform: translateY(var(--start));
   }
   42%,
   100% {
-    stroke-dashoffset: 690;
+    transform: none;
   }
 }
 @keyframes assemble {
   0%,
   7% {
-    transform: translateY(120%) scale(0.4);
+    transform: translateY(20%) scale(0.4);
     opacity: 0;
   }
   29%,
