@@ -838,6 +838,11 @@
 .service-learning .svc-track > div:first-child {
   mix-blend-mode: multiply;
 }
+@media (min-width: 961px) {
+  .service-learning .chapters-track > div:not(:last-child) {
+    padding-bottom: clamp(4.5rem, 10svh, 7rem);
+  }
+}
 .chapters-track > div {
   position: relative;
   padding: 0 0 3rem 2.3rem;

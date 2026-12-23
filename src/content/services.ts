@@ -108,19 +108,27 @@ export const services: Service[] = [
     scope: [
       [
         "Courses ready for term",
-        "Set up templates, organise weekly content, check links and make course navigation consistent. Roll modules forward while keeping previous submissions separate.",
+        "We build each module from the course template and check the weekly materials, dates and links. Students can find their first reading and seminar in the same place across modules.",
       ],
       [
         "Class lists and permissions",
-        "Process bulk enrolments, assign tutors and groups, and investigate differences between the student record and the learning platform. Check what each role can see.",
+        "We check bulk enrolments against student records, assign tutors and confirm group access. If a student joins late, we make sure they can find materials from the weeks they missed.",
       ],
       [
         "Assessment and marks",
-        "Configure assignments, quizzes, marking criteria and grade calculations to the academic team’s instructions. Rehearse submission, marking and publication using test accounts.",
+        "We set up assignments and quizzes using the module lead’s marking criteria. A test submission lets the tutor check that work reaches the right marker and carries the agreed weight in the final grade.",
       ],
       [
         "Support for teaching teams",
-        "Investigate access problems, maintain approved learning tools, prepare activity reports and run practical refresher sessions. Document common fixes so tutors can reuse them.",
+        "If tutors can open a recording that students can’t, we test the link with a student account and correct the permissions. We use cases like this in short refresher sessions for staff.",
+      ],
+      [
+        "Feedback and resubmissions",
+        "We check that students can see their own feedback when marks are released. For a resubmission, we test who can upload a new attempt and whether the marker can still open the original.",
+      ],
+      [
+        "Review before the next intake",
+        "We review activity reports and recurring helpdesk questions with the course team. If several groups struggled to find an assignment brief, we give it a clearer place in the next course template.",
       ],
     ],
     handover:
