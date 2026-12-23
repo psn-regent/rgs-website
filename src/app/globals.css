@@ -270,7 +270,7 @@ a svg {
     }
   }
 }
-/* The header and footer share the primary mark. */
+/* Both SVG wordmarks share a viewBox, so the masthead can crossfade in place. */
 .logo {
   display: flex;
   align-items: center;
@@ -279,19 +279,10 @@ a svg {
   flex-shrink: 0;
   position: relative;
 }
-.logo:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  mask: url("/regent.png") center/contain no-repeat;
-  background: white;
-  clip-path: inset(0 0 0 29%);
-  transition: opacity 0.2s ease;
-}
 .logo img {
-  filter: brightness(1.35);
   width: 100%;
   height: auto;
+  transition: opacity 0.2s ease;
 }
 dialog {
   margin: auto;

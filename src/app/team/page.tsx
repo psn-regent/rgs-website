@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  ArrowRight,
+  ArrowDown,
   MessagesSquare,
   Lightbulb,
   Handshake,
@@ -12,6 +12,9 @@ import { Questions } from "@/components/chapters";
 import { Crumbs, Enquire } from "@/components/ui";
 import { pages, number } from "@/content/site";
 import { meta } from "@/lib/seo";
+import { Flow, Light } from "@/components/currents";
+import { Teamwork } from "./teamwork";
+import styles from "./team.module.css";
 
 export const metadata = meta("/team", pages.team, "workshop");
 
@@ -72,50 +75,33 @@ export default function Team() {
           <div>
             <p className="kicker">People at RGS</p>
             <h1>{pages.team.h1}</h1>
+            <p className="lead">
+              We bring developers, designers, analysts and service specialists
+              to the same table. The people who build your systems work with the
+              people who use them to support your customers.
+            </p>
+            <div className={styles.jump}>
+              <a className="pill" href="#teams">
+                Explore our teams <ArrowDown size={18} />
+              </a>
+              <a className="text-link" href="#leadership">
+                CEO’s message <ArrowDown size={18} />
+              </a>
+            </div>
           </div>
-          <p className="lead">
-            Our colleagues in Kochi build software, run business processes,
-            support customers and shape digital campaigns. What brings us
-            together is a curiosity about how other people work.
-          </p>
-        </div>
-        <div className="leadership">
-          <div className="portrait">
+          <div className={styles.heroPhoto}>
             <Image
-              src="/icon.png"
+              src="/art/workshop.webp"
+              width={1536}
+              height={1024}
               alt=""
-              width={432}
-              height={432}
-              className="portrait-mark"
               unoptimized
-              priority
+              loading="eager"
             />
-          </div>
-          <div className="story">
-            <p className="kicker">Executive leadership</p>
-            <h2>Manoj George</h2>
-            <strong className="director-role">
-              Chief Executive Officer &amp; Director
-            </strong>
-            <p>
-              Manoj leads Regent Global Services in Kochi, bringing together the
-              teams responsible for technology, operations, digital services and
-              IT infrastructure.
-            </p>
-            <p>
-              His priorities include the direction of the business,
-              relationships with clients and the growth of the people who
-              deliver the work. That means bringing the right specialists into a
-              conversation early and keeping responsibility clear as a project
-              grows.
-            </p>
-            <Link className="text-link" href="/about">
-              How we work <ArrowRight size={18} />
-            </Link>
           </div>
         </div>
       </section>
-      <section className="night">
+      <section className="night" id="teams">
         <div className="wrap section team-journey">
           <div data-reveal>
             <p className="kicker">Our team at a glance</p>
@@ -125,14 +111,6 @@ export default function Team() {
               colleagues in HR and business support. Together they deliver nine
               services and develop EmpSure, our people management platform.
             </p>
-            <Image
-              src="/art/workshop.webp"
-              width={1536}
-              height={1024}
-              alt=""
-              unoptimized
-              className="photo"
-            />
             <Link className="text-link mt-4" href="/products/empsure">
               Discover EmpSure <ArrowUpRight size={18} />
             </Link>
@@ -155,6 +133,7 @@ export default function Team() {
           </div>
         </div>
       </section>
+      <Teamwork />
       <section className="wrap section">
         <div className="section-top" data-reveal>
           <div>
@@ -172,6 +151,97 @@ export default function Team() {
             example,
           }))}
         />
+      </section>
+      <section className={`leadership night ${styles.letter}`} id="leadership">
+        <Flow className={styles.lines} viewBox="0 0 900 330">
+          {Array.from({ length: 13 }, (_, i) => {
+            const d = `M-20 ${40 + i * 14} C300 ${410 - i * 9} 470 ${-80 + i * 19} 920 ${310 + i * 11}`;
+            return (
+              <g key={i}>
+                <path d={d} stroke="#6ce8df" strokeOpacity=".25" />
+                {i % 4 === 0 && (
+                  <Light path={d} phase={12 + i * 5} seconds={23 + i} />
+                )}
+              </g>
+            );
+          })}
+        </Flow>
+        <div className={`wrap section ${styles.correspondence}`}>
+          <div data-reveal>
+            <Image
+              src="/regent-mark-white.svg"
+              alt=""
+              width={45}
+              height={54}
+              unoptimized
+            />
+            <h2>
+              A message from <em className="ink">our CEO.</em>
+            </h2>
+            <p className={styles.byline}>
+              <strong>Manoj George</strong>
+              Chief Executive Officer &amp; Director
+            </p>
+          </div>
+          <div className={styles.message} data-reveal>
+            <p>
+              Much of the work we do at Regent Global Services carries our
+              clients’ names. It is their reputation that people associate with
+              the quality of that work. I consider the trust they place in us to
+              be our greatest responsibility.
+            </p>
+            <p>
+              Our experience in education has shaped my view of what a
+              technology partner should be. When an institution changes the way
+              it serves its students, the decisions made by its leadership, the
+              systems it chooses and the people who run them must work in
+              concert. We have built RGS around that understanding, bringing
+              technology and business operations together in one team.
+            </p>
+            <p>
+              With EmpSure, we have taken a further step. Building a product of
+              our own gives our people a voice in the future of the technology
+              they create. It also gives us a deeper appreciation of the
+              decisions our clients face when they invest in a platform they
+              will depend on for years.
+            </p>
+            <p>
+              My ambition is to build a company that offers talented people in
+              Kochi the opportunity to shape how organisations around the world
+              work. To our colleagues and to the clients who have entrusted us
+              with a part of their business, thank you for making that ambition
+              possible.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section className={`wrap section ${styles.coaching}`}>
+        <div data-reveal>
+          <p className="kicker">Learning from each other</p>
+          <h2>
+            What makes a useful <em className="editorial">handover?</em>
+          </h2>
+          <p className="lead">
+            One way to coach a new colleague is to swap seats. Read their notes
+            as the person starting the next shift. Can you keep a promise to a
+            customer without asking them to tell the story again?
+          </p>
+        </div>
+        <div className={styles.notes} data-reveal>
+          <h3>A practice case</h3>
+          <p>“Customer called about a return. Waiting for the warehouse.”</p>
+          <h3>After a colleague’s review</h3>
+          <p>
+            “The courier collected the parcel on Tuesday. The warehouse will
+            check the returns register by 2 pm UK time. The afternoon support
+            lead will call the customer by 3 pm, even if the search is still
+            open.”
+          </p>
+          <p>
+            One detail matters most here. The customer knows when they’ll hear
+            from us, even if we’re still looking for an answer.
+          </p>
+        </div>
       </section>
       <div className="tint">
         <Questions

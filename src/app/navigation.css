@@ -65,11 +65,14 @@ html.contrast .header {
 .header .logo {
   width: calc(var(--logo-width) + (6rem - var(--logo-width)) * var(--collapse));
 }
-.header[data-tone="light"] .logo::after {
-  opacity: 0;
+.header .logo-reverse {
+  position: absolute;
+  inset: 0;
+  margin-block: auto;
 }
-.header[data-tone="light"] .logo img {
-  filter: none;
+.header[data-tone="light"] .logo-reverse,
+.header[data-tone="dark"] .logo img:first-child {
+  opacity: 0;
 }
 
 #main-nav {
@@ -300,8 +303,8 @@ html.contrast .header {
   transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.27, 1);
 }
 .orbit-mark img {
-  width: 53%;
-  filter: brightness(1.85);
+  width: 45%;
+  height: auto;
 }
 .all-link:is(:hover, :focus-visible) .orbit-mark {
   transform: scale(1.1) rotate(-7deg);

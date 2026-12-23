@@ -37,7 +37,7 @@ export const provider = {
   "@id": site.origin + "/#organisation",
   name: site.name,
   url: site.origin,
-  logo: site.origin + "/regent.png",
+  logo: site.origin + "/regent.svg",
   email: site.email,
   telephone: site.phone,
 };

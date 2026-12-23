@@ -64,7 +64,7 @@ export const pages = {
     title: "Our Team & Leadership",
     h1: "Meet the team.",
     description:
-      "Get to know the leadership, departments, values and culture behind Regent Global Services in Kochi, India.",
+      "Meet the people behind Regent Global Services, see how our teams work together and read CEO Manoj George’s vision for RGS and EmpSure.",
   },
   sustainability: {
     title: "Sustainability & Responsible Business",

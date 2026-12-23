@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.2.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 631.3 757.6" style="enable-background:new 0 0 631.3 757.6;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:url(#SVGID_1_);}
+	.st1{fill:url(#SVGID_00000152250100868321366390000013320103917864993698_);}
+	.st2{fill:url(#SVGID_00000112591113025946169900000005969320740330756237_);}
+</style>
+<g>
+	<radialGradient id="SVGID_1_" cx="-51.6461" cy="-130.8584" r="1199.4061" gradientUnits="userSpaceOnUse">
+		<stop  offset="0" style="stop-color:#50C1BA"/>
+		<stop  offset="1" style="stop-color:#134A82"/>
+	</radialGradient>
+	<rect x="252.5" class="st0" width="126.3" height="126.3"/>
+
+		<radialGradient id="SVGID_00000052066429286135962440000003898223292434861490_" cx="-51.6461" cy="-130.8584" r="1199.4061" gradientUnits="userSpaceOnUse">
+		<stop  offset="0" style="stop-color:#50C1BA"/>
+		<stop  offset="1" style="stop-color:#134A82"/>
+	</radialGradient>
+	<polygon style="fill:url(#SVGID_00000052066429286135962440000003898223292434861490_);" points="605.1,0 505,0 505,100.1
+		315.6,289.5 226.4,378.8 126.3,478.9 0,605.1 0,757.6 26.1,757.6 126.3,657.4 315.6,468.1 505,657.4 605.1,757.6 631.3,757.6
+		631.3,605.1 505,478.9 404.9,378.8 505,278.7 631.3,152.4 631.3,126.3 631.3,0 	"/>
+
+		<radialGradient id="SVGID_00000126287676848569741330000011348659118748924079_" cx="-51.6461" cy="-130.8584" r="1199.4061" gradientUnits="userSpaceOnUse">
+		<stop  offset="0" style="stop-color:#50C1BA"/>
+		<stop  offset="1" style="stop-color:#134A82"/>
+	</radialGradient>
+	<polygon style="fill:url(#SVGID_00000126287676848569741330000011348659118748924079_);" points="126.3,100.1 126.3,0 26.1,0 0,0
+		0,126.3 126.3,126.3 	"/>
+</g>
+</svg>

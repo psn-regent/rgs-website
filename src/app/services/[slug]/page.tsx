@@ -1,6 +1,9 @@
 import { Opening, Example, Capabilities } from "./chapters";
 import { Brief } from "@/components/brief";
 import { pilots } from "@/content/pilots";
+import { delivery } from "@/content/delivery";
+import { Delivery } from "./delivery";
+import { Review } from "./review";
 import { articles } from "@/content/articles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,6 +30,7 @@ export default async function Detail({
 }: PageProps<"/services/[slug]">) {
   const s = await get(params);
   const pilot = pilots[s.slug];
+  const practice = delivery[s.layout];
   const guide = articles.find((a) => a.slug === pilot.guide)!;
   const path = "/services/" + s.slug;
   const scopeFirst = [
@@ -51,6 +55,7 @@ export default async function Detail({
         <Opening s={s} />
         {scopeFirst ? <Capabilities s={s} /> : <Example s={s} />}
         {scopeFirst ? <Example s={s} /> : <Capabilities s={s} />}
+        <Delivery practice={practice} />
         <div
           className={
             ["records", "web", "campus-support"].includes(s.layout)
@@ -74,6 +79,7 @@ export default async function Detail({
           </div>
         </div>
 
+        <Review key={s.slug} review={practice.review} />
         <div className="wrap section split questions">
           <section data-reveal>
             <p className="kicker">Getting started</p>

@@ -156,9 +156,9 @@ export function Footer() {
             <div>
               <Link href="/" className="logo">
                 <Image
-                  src="/regent.png"
-                  width={1099}
-                  height={354}
+                  src="/regent-white.svg"
+                  width={1005}
+                  height={324}
                   alt="Regent Global Services home"
                   unoptimized
                 />

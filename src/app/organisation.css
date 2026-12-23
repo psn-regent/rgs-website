@@ -41,7 +41,6 @@
   padding-block: 1.4rem clamp(4rem, 7.3vw, 8.2rem);
 }
 .people-title,
-.leadership,
 .team-journey,
 .eco-hero,
 .product-grid,
@@ -56,44 +55,6 @@
 .product-grid > div:first-child {
   animation: enter 0.62s both;
 }
-.people-title {
-  align-items: end;
-  margin-bottom: clamp(2.25rem, 4.4vw, 5rem);
-}
-.people-title .lead {
-  margin-top: 0;
-}
-.leadership {
-  background: linear-gradient(130deg, #e5f5f9, #f4f9fd 55%, #e4f6f5);
-  border-radius: 2rem;
-  grid-template-columns: 41% minmax(0, 1fr);
-  gap: 0;
-  overflow: hidden;
-  animation: enter 0.65s 0.12s backwards;
-}
-.leadership .story {
-  padding: clamp(2rem, 4.65vw, 5.5rem);
-}
-.director-role {
-  display: block;
-  margin-top: 0.9rem;
-  color: var(--blue);
-  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
-  font-weight: 600;
-}
-.portrait {
-  align-self: stretch;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  min-height: 24rem;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 95% 0, #167184, transparent 68%),
-    linear-gradient(140deg, #113c6b, #04172c 75%);
-}
-.portrait:before,
 .signal:before {
   position: absolute;
   content: "";
@@ -108,22 +69,6 @@
   );
   transition: transform 1.4s;
 }
-.portrait:before {
-  width: 240%;
-  transform: translate(-11%, 15%);
-}
-.leadership:hover .portrait:before {
-  transform: translate(-6%, 10%) scale(1.12);
-}
-.portrait-mark {
-  width: 42%;
-  height: auto;
-  filter: brightness(1.65) drop-shadow(0 22px 20px #01223680);
-  transition: transform 0.6s;
-}
-.leadership:hover .portrait-mark {
-  transform: translateY(-6px);
-}
 .team-journey {
   align-items: start;
   grid-template-columns: 38% minmax(0, 1fr);
@@ -132,12 +77,6 @@
 .team-journey > div:first-child {
   position: sticky;
   top: calc(var(--header) + 2rem);
-}
-.team-journey .photo {
-  margin-top: 2rem;
-  width: 100%;
-  aspect-ratio: 1.8;
-  object-fit: cover;
 }
 .team-entry {
   display: grid;
@@ -384,9 +323,6 @@
   .team-journey > div:first-child {
     position: static;
   }
-  .leadership {
-    grid-template-columns: 34% minmax(0, 1fr);
-  }
   .eco-hero img {
     aspect-ratio: 1.9;
   }
@@ -398,19 +334,8 @@
   }
 }
 @media (max-width: 740px) {
-  .leadership,
   .recovery {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .portrait {
-    min-height: 0;
-    aspect-ratio: 1.65;
-  }
-  .portrait-mark {
-    width: 30%;
-  }
-  .leadership .story {
-    padding: 1.6rem;
   }
   .team-entry {
     gap: 0.85rem;

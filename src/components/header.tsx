@@ -82,7 +82,13 @@ function ServiceMenu({ pathname }: { pathname: string }) {
             ))}
           </Flow>
           <div className="orbit-mark">
-            <Image src="/icon.png" width={52} height={52} alt="" unoptimized />
+            <Image
+              src="/regent-mark-white.svg"
+              width={50}
+              height={60}
+              alt=""
+              unoptimized
+            />
           </div>
         </div>
         <strong>
@@ -152,12 +158,21 @@ export function Logo() {
   return (
     <HeaderLink href="/" className="logo" aria-label={site.name + " home"}>
       <Image
-        src="/regent.png"
-        width={1099}
-        height={354}
+        src="/regent.svg"
+        width={1005}
+        height={324}
         loading="eager"
         unoptimized
         alt={site.name}
+      />
+      <Image
+        className="logo-reverse"
+        src="/regent-white.svg"
+        width={1005}
+        height={324}
+        loading="eager"
+        unoptimized
+        alt=""
       />
     </HeaderLink>
   );

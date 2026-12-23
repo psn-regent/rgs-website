@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
+import { Arrival } from "./arrival";
 import { MotionConfig } from "framer-motion";
 import { gsap } from "gsap";
 import { X, Check, Accessibility } from "lucide-react";
@@ -137,6 +138,7 @@ export function Experience({ children }: { children: ReactNode }) {
   return (
     <Prefs.Provider value={{ enabled, toggle, reduce, ready }}>
       <MotionConfig reducedMotion="user">
+        <Arrival key={path} home={path === "/"} />
         {!reduce && !enabled.includes("contrast") && <PointerLight />}
         <div className="reading-line" aria-hidden="true" />
         {children}
