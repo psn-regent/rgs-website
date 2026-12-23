@@ -838,30 +838,70 @@
 .service-learning .svc-track > div:first-child {
   mix-blend-mode: multiply;
 }
-.chapters-track > div {
+.chapters-track {
   position: relative;
+  --rail: #9dc5cb;
+  --lit: #008683;
+  --ring: #42c8bd;
+}
+.night .chapters-track {
+  --rail: #396477;
+  --lit: var(--mint);
+  --ring: #39e4d3;
+}
+.chapters-track > li {
+  position: relative;
+  max-width: none;
+  color: inherit;
   padding: 0 0 3rem 2.3rem;
-  border-left: 1px solid #64b7b4;
 }
 @media (min-width: 961px) {
-  .chapters-track > div:not(:last-child) {
+  .chapters-track > li:not(:last-child) {
     padding-bottom: clamp(4.5rem, 10svh, 7rem);
   }
 }
-.chapters-track > div:last-child {
+.chapters-track > li:last-child {
   padding-bottom: 0;
-  border-color: transparent;
 }
-.chapters-track > div:before {
+.chapters-track > li:not(:last-child)::before,
+.chapters-track[data-progress]::after {
   content: "";
   position: absolute;
-  left: -0.56rem;
-  top: 0.45rem;
-  width: 1.1rem;
-  height: 1.1rem;
+  top: 1rem;
+  left: -1px;
+  width: 2px;
+  height: 100%;
+  background: var(--rail);
+}
+.chapters-track[data-progress]::after {
+  height: var(--length, 0px);
+  transform-origin: top;
+  transform: scaleY(var(--progress, 0));
+  background: linear-gradient(var(--lit), var(--ring) 94%, var(--lit));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ring) 55%, transparent);
+}
+.chapter-dot {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 1rem;
+  width: 1rem;
+  height: 1rem;
+  translate: -50% -50%;
   border-radius: 50%;
-  background: #52bab6;
-  box-shadow: 0 0 0 5px #4ababa29;
+  background: var(--lit);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--ring) 18%, transparent),
+    0 0 19px color-mix(in srgb, var(--ring) 65%, transparent);
+  transition:
+    scale 0.32s,
+    background-color 0.24s,
+    box-shadow 0.32s;
+}
+.chapters-track[data-progress] .chapter-dot:not([data-reached]) {
+  background: var(--rail);
+  scale: 0.68;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rail) 25%, transparent);
 }
 .chapters-track h3 {
   margin: 1rem 0;

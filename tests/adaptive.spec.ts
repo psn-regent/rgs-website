@@ -101,10 +101,77 @@ test("Returning to the homepage top covers the header slot on the very first fra
   }
 });
 
+test("Every homepage hero slide fits above the fold in both orientations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const hero = page.locator("main .hero");
+  const next = hero.getByRole("button", { name: "Next slide" });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [
+    [1920, 900],
+    [1366, 768],
+    [1280, 640],
+    [768, 1024],
+    [390, 844],
+    [320, 568],
+    [320, 480],
+    [568, 320],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height });
+    for (let i = 1; i <= 3; i++) {
+      await expect(hero.getByRole("status")).toContainText(i + " of 3");
+      const bottom = await hero.evaluate(
+        (el) => el.getBoundingClientRect().bottom + window.scrollY,
+      );
+      expect(bottom, `${width}×${height}, slide ${i}`).toBeLessThanOrEqual(
+        height + 0.02,
+      );
+      await expect(next).toBeInViewport({ ratio: 1 });
+      await expect(hero.locator(".hero-buttons")).toBeInViewport({ ratio: 1 });
+      await expect(hero.locator(".object")).toBeInViewport({ ratio: 1 });
+      await next.click();
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  }
+});
+
 for (const [slug, title] of [
   ["digital-learning", "Inside a teaching term"],
   ["data-management", "From raw data to a reliable report"],
 ]) {
+  test(`The ${slug} timeline fills and lights each marker in both scroll directions`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/services/" + slug);
+    const track = page.locator("main .chapters-track");
+    await expect(track).toHaveAttribute("data-progress", "true");
+    await page.evaluate(() => document.fonts.ready);
+    const dots = track.locator(".chapter-dot");
+    const reached = track.locator("[data-reached]");
+    await expect(reached).toHaveCount(0);
+    for (const i of [0, 1, 2, 3, 4, 5, 1]) {
+      const marker = dots.nth(i);
+      await marker.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" }),
+      );
+      await expect(reached).toHaveCount(i + 1);
+      await expect(marker).toHaveAttribute("data-reached", "");
+      const fill = await track.evaluate((el) =>
+        parseFloat(el.style.getPropertyValue("--progress")),
+      );
+      if (i === 5) expect(fill).toBe(1);
+      else {
+        expect(fill).toBeGreaterThan(0);
+        expect(fill).toBeLessThan(1);
+      }
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(track).not.toHaveAttribute("data-progress", "true");
+  });
+
   test(`The ${slug} timeline keeps its heading and illustration in view on desktop`, async ({
     page,
   }) => {

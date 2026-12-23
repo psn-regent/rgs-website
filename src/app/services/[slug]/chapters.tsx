@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Crumbs, Art } from "@/components/ui";
 import { PlatformLink } from "./platforms";
+import { ChapterTrack } from "./chapter-track";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
 import { BuildStages, CasePath, SystemMap } from "./showcase";
@@ -252,7 +253,7 @@ export function Capabilities({ s }: { s: Service }) {
               {title}
               <Art image={s.image} />
             </div>
-            <div className="chapters-track">{entries}</div>
+            <ChapterTrack>{entries}</ChapterTrack>
           </div>
         </section>
       );
