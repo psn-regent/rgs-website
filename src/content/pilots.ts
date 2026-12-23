@@ -15,8 +15,7 @@ export const pilots: Record<string, Pilot> = {
       "Can registry confirm the enrolment, the lecturer find the student and the helpdesk explain what went wrong? We record the test results, agree which issues must be fixed before launch and leave staff with a short troubleshooting guide.",
     priorities: [
       "Plan an implementation or data migration",
-      "Develop a portal or approval workflow",
-      "Connect student records to other systems",
+      "Develop a portal, workflow or integration",
       "Arrange ongoing helpdesk support",
     ],
     guide: "programme-transfer",
