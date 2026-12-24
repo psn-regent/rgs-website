@@ -4,7 +4,7 @@ The public site uses Next.js App Router, TypeScript, Tailwind, Framer Motion and
 
 ## GitHub and VM deployment
 
-Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the shared source. Start work with `git pull --ff-only` and push verified changes to the repository. Keep the [Actions variable](https://github.com/psn-regent/rgs-website/settings/variables/actions) `VM_ONLY` set to `true` to skip Vercel publishing.
+Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the shared source. Start work with `git pull --ff-only` and push verified changes to the repository. The workflow has no external hosting job. Keep the repository variable `VM_ONLY=true` for compatibility with older workflow revisions.
 
 For each push to `main`, the [website workflow](https://github.com/psn-regent/rgs-website/actions/workflows/website.yml) runs the checks and packages the tested source for the VM. A manual workflow dispatch or pull request does not create that VM package. The VM polls for a successful push, verifies the package and builds the site.
 

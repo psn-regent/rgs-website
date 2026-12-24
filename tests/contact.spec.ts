@@ -231,7 +231,6 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
       TURNSTILE_SITE_KEY: available.siteKey,
       TURNSTILE_SECRET_KEY: "",
     };
-    delete process.env.VERCEL;
     expect(readMailSettings()).toMatchObject({
       from: "contact-form@rgsin.com",
       to: "hello@rgsin.com",

@@ -1,4 +1,4 @@
-name: Website CI and production
+name: Regent website checks and VM package
 on:
   push:
     branches: [main]
@@ -13,8 +13,6 @@ env:
 
 jobs:
   check:
-    outputs:
-      website_changed: ${{ steps.changes.outputs.changed }}
     name: Check and test website
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -22,19 +20,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Avoid redeploying Vercel for test and workflow-only pushes
-        id: changes
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          changed=true
-          if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" =~ ^[0-9a-f]{40}$ ]] &&
-             git cat-file -e "$BEFORE^{commit}" 2>/dev/null &&
-             git diff --quiet "$BEFORE" "$GITHUB_SHA" -- . ':(exclude).github/workflows/**' ':(exclude)tests/**'; then
-            changed=false
-          fi
-          echo "changed=$changed" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -44,57 +29,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm test
-
-  deploy:
-    name: Release current main to Vercel
-    needs: check
-    if: vars.VM_ONLY != 'true' && needs.check.outputs.website_changed == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'psn-regent/rgs-website'
-    concurrency:
-      group: rgs-production
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: production
-      url: ${{ vars.VERCEL_PRODUCTION_URL }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm install --global vercel@69.6.0
-      - name: Deploy the tested revision
-        id: publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-          VERCEL_TEAM_SLUG: ${{ vars.VERCEL_TEAM_SLUG }}
-          PRODUCTION_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
-        run: |
-          set -euo pipefail
-          : "${VERCEL_ORG_ID:?Missing team ID}"
-          : "${VERCEL_PROJECT_ID:?Missing project ID}"
-          : "${VERCEL_TEAM_SLUG:?Missing team slug}"
-          : "${PRODUCTION_URL:?Missing production alias}"
-          : "${VERCEL_TOKEN:?Create the project-scoped VERCEL_TOKEN repository secret and rerun this job}"
-          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
-            echo "A newer commit is on main. Skipping this revision." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          vercel deploy --prod --yes --scope "$VERCEL_TEAM_SLUG" --token "$VERCEL_TOKEN" --build-env RGS_REVISION="$GITHUB_SHA" --meta githubCommitSha="$GITHUB_SHA"
-          echo "released=true" >> "$GITHUB_OUTPUT"
-      - name: Verify the public production alias
-        if: steps.publish.outputs.released == 'true'
-        env:
-          PRODUCTION_URL: ${{ vars.VERCEL_PRODUCTION_URL }}
-        run: |
-          node scripts/check-production.mjs "$PRODUCTION_URL" "$GITHUB_SHA"
-          echo "Released $GITHUB_SHA to $PRODUCTION_URL" >> "$GITHUB_STEP_SUMMARY"
 
   vm-source:
     name: Package tested source for rgntweb

@@ -44,9 +44,7 @@ function limited(request: Request) {
     total = 0;
     resetAt = now + 600_000;
   }
-  const address = request.headers.get(
-    process.env.VERCEL ? "x-vercel-forwarded-for" : "x-real-ip",
-  );
+  const address = request.headers.get("x-real-ip");
   const key = address && isIP(address) ? address : "unknown";
   const count = attempts.get(key) ?? 0;
   if (count >= 5 || total >= 60) return true;
