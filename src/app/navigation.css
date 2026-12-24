@@ -2,7 +2,7 @@
 .header {
   --collapse: 0;
   --bar-height: calc(
-    var(--header) + (4.05rem - var(--header)) * var(--collapse)
+    var(--header) + (var(--compact-header) - var(--header)) * var(--collapse)
   );
   --logo-width: 7.45rem;
   --surface: var(--night);

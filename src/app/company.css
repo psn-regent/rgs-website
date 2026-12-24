@@ -1,7 +1,6 @@
 /* Company and contact pages */
-.about-intro,
-.contact-intro {
-  padding-top: 1.4rem;
+.about-intro {
+  --opening-space: 0.7rem;
 }
 .company-title {
   display: grid;
@@ -144,7 +143,7 @@
   background:
     radial-gradient(ellipse 55% 64% at 89% 48%, #c9f4ec, transparent),
     linear-gradient(130deg, white 38%, #eef7fb);
-  padding-bottom: clamp(4rem, 7vw, 7.5rem);
+  --opening-space: clamp(2.7rem, 0.7rem + 3.5vw, 4.45rem);
 }
 .contact-intro .crumbs {
   margin-bottom: clamp(1.5rem, 2.7vw, 3rem);
@@ -483,10 +482,12 @@
     padding: 1.35rem;
   }
   .visit img {
-    mask-image: linear-gradient(0deg, #000 26%, transparent 52%);
+    top: auto;
+    height: min(48%, 23rem);
+    mask-image: linear-gradient(0deg, #000 28%, #0002 52%, transparent 85%);
   }
   .visit .wrap {
-    padding-bottom: 19rem;
+    --section-space: 11.5rem;
   }
   .contact-title .kicker {
     font-size: 0.71rem;

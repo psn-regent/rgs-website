@@ -5,7 +5,7 @@
   --line: #adc4d7;
 }
 .svc-top {
-  padding: 1.4rem 0 clamp(4rem, 6.2vw, 7rem);
+  --opening-space: clamp(2.7rem, 0.7rem + 3.1vw, 4.2rem);
   isolation: isolate;
   overflow: clip;
 }
@@ -175,7 +175,7 @@
   line-height: 1.25;
 }
 .client-spotlight {
-  padding-block: clamp(3.5rem, 5vw, 6rem);
+  --section-space: clamp(3.5rem, 5vw, 6rem);
 }
 .client-spotlight h2 {
   font-size: clamp(2rem, 2.8vw, 3rem);
@@ -460,7 +460,7 @@
   mask-image: linear-gradient(90deg, transparent 0%, black 48%);
 }
 .incident {
-  padding-block: clamp(3rem, 5.5vw, 6rem);
+  --section-space: clamp(3rem, 5.5vw, 6rem);
   width: 51%;
 }
 .impact {
@@ -1119,13 +1119,13 @@
   }
   .it-lab img {
     width: 100%;
-    height: 21rem;
+    height: min(38%, 16rem);
     inset: auto 0 0;
-    mask-image: linear-gradient(0deg, black 20%, transparent 75%);
+    mask-image: linear-gradient(0deg, black 14%, #0002 48%, transparent 90%);
   }
   .incident {
     width: 100%;
-    padding-bottom: 15rem;
+    --section-space: 9rem;
   }
   .service-it .svc-matrix > div > div {
     grid-template-columns: auto 1fr;

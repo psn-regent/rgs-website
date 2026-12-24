@@ -6,7 +6,9 @@
 .intro {
   min-height: var(--section-height);
   align-content: center;
-  padding-block: clamp(1.7rem, 3vw, 3.8rem) clamp(3rem, 5vw, 5.5rem);
+  --space: calc((clamp(1.7rem, 3vw, 3.8rem) + clamp(3rem, 5vw, 5.5rem)) / 2);
+  margin-top: calc(-1 * var(--header));
+  padding-block: calc(var(--header) + var(--space)) var(--space);
 }
 .heading {
   display: grid;
@@ -58,14 +60,17 @@
 }
 .layout {
   min-height: var(--section-height);
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 26% minmax(0, 46rem);
+  align-items: start;
+  align-content: center;
   gap: clamp(2.5rem, 7vw, 7.5rem);
   justify-content: center;
-  padding-block: clamp(3rem, 6vw, 6.5rem);
+  --space: clamp(3rem, 6vw, 6.5rem);
+  padding-block: calc(var(--space) + var(--section-shift, 0px))
+    calc(var(--space) - var(--section-shift, 0px));
 }
 .index {
-  width: 26%;
   position: sticky;
   top: calc(var(--header) + 1.6rem);
   max-height: calc(100svh - var(--header) - 3.5rem);
@@ -187,7 +192,7 @@
     max-width: 15rem;
   }
   .layout {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
   }
   .index {
     position: static;

@@ -7,7 +7,9 @@
   display: grid;
   min-height: var(--section-height);
   align-items: center;
-  padding-block: max(6rem, 13svh) max(7rem, 16svh);
+  --space: max(6.5rem, 14.5svh);
+  padding-block: calc(var(--space) + var(--section-shift, 0px))
+    calc(var(--space) - var(--section-shift, 0px));
   background:
     radial-gradient(ellipse 60% 35% at 80% 105%, #0a515f, transparent),
     radial-gradient(ellipse 70% 60% at 0 0, #0c2a4a, transparent);

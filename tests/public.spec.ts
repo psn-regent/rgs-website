@@ -93,7 +93,7 @@ test("Page sections fill at least one screen and longer content flows normally",
       await page.setViewportSize({ width, height });
       const issues = await page.evaluate(() => {
         const sections = document.querySelectorAll<HTMLElement>(
-          "main > section, main .section, .service-page > section, main > article > div, footer section, .footer-directory",
+          "main > section, main .section, .service-page > section, main > article > div",
         );
         return Array.from(sections)
           .filter((el) => el.offsetHeight < innerHeight)
@@ -109,6 +109,47 @@ test("Page sections fill at least one screen and longer content flows normally",
         expect(row.y + row.height).toBeLessThanOrEqual(box.y + box.height);
       }
     }
+  }
+});
+
+test("Short sections are centred below the visible header and the footer stays content-sized", async ({
+  page,
+}) => {
+  const expectCentred = async (selector: string) => {
+    await expect
+      .poll(() =>
+        page.locator(selector).evaluateAll((items) => {
+          const boxes = items.map((el) => el.getBoundingClientRect());
+          const header = document
+            .querySelector(".header-in")!
+            .getBoundingClientRect();
+          const above = Math.min(...boxes.map((b) => b.top)) - header.bottom;
+          const below = innerHeight - Math.max(...boxes.map((b) => b.bottom));
+          return Math.abs(above - below);
+        }),
+      )
+      .toBeLessThan(3);
+  };
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/insights");
+    await page.evaluate(() => document.fonts.ready);
+    await expectCentred(".inner-head > .wrap");
+    await page
+      .locator(".enquire")
+      .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+    await expectCentred(".enquire > .wrap");
+    if (width === 1440) {
+      for (const selector of [".time-bridge", ".footer-directory"]) {
+        const box = (await page.locator(selector).boundingBox())!;
+        expect(box.height).toBeLessThan(height);
+      }
+    }
+    await page.goto("/services/digital-learning#ukcbc");
+    await expectCentred("#ukcbc > [data-reveal]");
   }
 });
 

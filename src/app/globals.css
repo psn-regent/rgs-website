@@ -26,6 +26,7 @@
   --mist: #f0f8fc;
   --accent: #50c2bb;
   --header: clamp(5.3rem, 6.2vw, 6.15rem);
+  --compact-header: 4.05rem;
   --night: #04172c;
   --mint: #83eee2;
   --gutter: 7vw;
@@ -127,22 +128,48 @@ a svg {
   width: min(calc(100% - var(--gutter) * 2), 90rem);
   margin-inline: auto;
 }
-.section {
-  padding-block: clamp(4rem, 7.6vw, 8.5rem);
+/* Move half the sticky bar's height from the lower gap to the upper one.
+   The total spacing stays the same, including on long sections. */
+:where(.section, .enquire, .client-spotlight, .incident) {
+  --section-space: clamp(4rem, 7.6vw, 8.5rem);
+  padding-block: calc(var(--section-space) + var(--section-shift, 0px))
+    calc(var(--section-space) - var(--section-shift, 0px));
 }
 /* Only page sections get a screen of their own. Nested cards, form panels
    and rows share the section's space. Long content stays in normal flow. */
 @media screen {
   :root {
     --section-height: 100dvh;
+    --section-shift: calc(var(--compact-header) / 2);
   }
   main .section,
   main > section,
-  .service-page > section,
-  .time-bridge,
-  .footer-directory {
+  .service-page > section {
     min-height: var(--section-height);
     align-content: center;
+  }
+  /* The first screen includes the expanded header's slot in the page flow. */
+  :is(
+    .inner-head,
+    .svc-top,
+    .people-top,
+    .eco-top,
+    .product-top,
+    .contact-intro,
+    .about-intro
+  ) {
+    margin-top: calc(-1 * var(--header));
+    padding-block: calc(var(--header) + var(--opening-space))
+      var(--opening-space);
+  }
+  .recovery {
+    --section-shift: calc(var(--header) / -2);
+  }
+  /* Whole panels already allow room for the header. Keep the standard
+     anchor offset for headings and other targets inside them. */
+  :is(main, .service-page) > :is(section, .section) {
+    scroll-margin-top: calc(-1 * var(--header));
+    scroll-margin-top: calc(-1 * round(down, var(--header), 1px));
   }
 }
 .tint {
@@ -397,16 +424,24 @@ dialog h2 {
   color: var(--night);
 }
 .hero-wrap {
+  --controls-gap: min(3.6svh, 3.65rem);
+  --control-size: 3.05rem;
   display: flex;
   flex-direction: column;
   min-height: calc(var(--section-height) - var(--header));
+}
+/* Balance the controls below the slide with a matching, shrinkable gap
+   above it. On short screens the content gets the space first. */
+.hero-wrap::before {
+  content: "";
+  flex: 0 1 calc(var(--control-size) + var(--controls-gap));
 }
 .hero-stage {
   display: grid;
   grid-template-columns: 52% 48%;
   align-items: center;
   flex: 1 0 auto;
-  padding-block: min(4svh, 4rem) min(2.5svh, 2.5rem);
+  padding-block: min(1.5svh, 1.5rem);
 }
 .hero-content {
   position: relative;
@@ -552,7 +587,11 @@ dialog h2 {
   }
 }
 .hero-base {
-  padding-bottom: min(3.6svh, 3.65rem);
+  padding-bottom: var(--controls-gap);
+}
+.slide-controls .circle {
+  height: var(--control-size);
+  width: var(--control-size);
 }
 .scroll-link {
   gap: 0.9rem;
@@ -761,6 +800,7 @@ dialog h2 {
   object-position: 72% center;
 }
 .enquire {
+  --section-space: clamp(4rem, 6vw, 7.5rem);
   position: relative;
   isolation: isolate;
   background:
@@ -782,9 +822,6 @@ dialog h2 {
   html:not(.still) .enquire:is(:hover, :focus-within) .ribbons {
     transform: scaleY(1.12);
   }
-}
-.enquire .wrap {
-  padding-block: clamp(4rem, 6vw, 7.5rem);
 }
 .enquire h2 {
   max-width: 18ch;
@@ -852,19 +889,20 @@ dialog h2 {
     gap: 0.35rem;
     flex-shrink: 0;
   }
-  .hero-base {
-    padding-bottom: min(2.4svh, 1.5rem);
-  }
-  .slide-controls .circle {
-    height: 44px;
-    width: 44px;
+  .hero-wrap {
+    --controls-gap: min(2.4svh, 1.5rem);
+    --control-size: 44px;
   }
 }
 @media (max-width: 740px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
+  /* The stacked slide includes the controls in its centred group. */
+  .hero-wrap::before {
+    content: none;
+  }
   .hero-stage {
     display: flex;
     flex-direction: column;
-    padding-block: 3svh 0;
+    padding-block: var(--controls-gap) 0;
     gap: 1.6svh;
   }
   .hero h1 {
@@ -996,6 +1034,9 @@ dialog h2 {
   }
 }
 @media (max-width: 740px) and (max-height: 640px) {
+  .hero-wrap {
+    --controls-gap: 2svh;
+  }
   .hero-stage {
     padding-bottom: 0;
   }
@@ -1030,6 +1071,9 @@ dialog h2 {
 }
 /* Short landscape displays use the area beneath the illustration for controls. */
 @media (min-width: 520px) and (max-height: 550px) {
+  .hero-wrap::before {
+    content: none;
+  }
   .hero-wrap {
     width: min(92%, 90rem);
     display: grid;

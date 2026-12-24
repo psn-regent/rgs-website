@@ -38,7 +38,7 @@
 .people-top,
 .eco-top,
 .product-top {
-  padding-block: 1.4rem clamp(4rem, 7.3vw, 8.2rem);
+  --opening-space: clamp(2.7rem, 0.7rem + 3.65vw, 4.8rem);
 }
 .people-title,
 .team-journey,
@@ -345,7 +345,6 @@
   }
   .recovery {
     gap: 1rem;
-    padding-top: 2rem;
   }
   .signal {
     grid-row: 1;
