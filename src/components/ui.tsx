@@ -1,4 +1,4 @@
-import { FooterTide, EnquiryRibbons, RingLights } from "./currents";
+import { FooterTide, EnquiryRibbons } from "./currents";
 import { CopyEmail, FooterRule } from "./footer-controls";
 import { categories } from "./service-menu";
 import { TimeBridge } from "./time-bridge";
@@ -106,7 +106,6 @@ export function PageHead({
 }) {
   return (
     <section className="tint inner-head">
-      {image && <RingLights />}
       <div className="wrap">
         <Crumbs items={[[label, path]]} />
         <div className="inside-head">

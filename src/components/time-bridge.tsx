@@ -1,5 +1,5 @@
 "use client";
-import { Flow, Light } from "./currents";
+import { LineArt } from "./line-art";
 import { useState, useEffect } from "react";
 import { Sun, Moon, MoveRight, RotateCcw, Pause, Play } from "lucide-react";
 const cities = [
@@ -62,8 +62,7 @@ export function TimeBridge() {
   return (
     <section className="time-bridge" aria-label="Compare local times">
       <div>
-        <Flow
-          paused={paused}
+        <LineArt
           className="meridians"
           viewBox="0 0 400 400"
           preserveAspectRatio="xMidYMid meet"
@@ -87,10 +86,7 @@ export function TimeBridge() {
             <circle fill="currentColor" cx="118" cy="103" r="5" />
             <circle fill="currentColor" cx="286" cy="214" r="5" />
           </g>
-          <g stroke="none">
-            <Light path={route} phase={28} seconds={9} size={1.45} />
-          </g>
-        </Flow>
+        </LineArt>
         <p className="kicker">UK & India</p>
         <h2>
           Find a time to <em>talk.</em>

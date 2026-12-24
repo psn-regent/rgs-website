@@ -259,25 +259,15 @@ footer a:is(:hover, :focus-visible) .footer-label {
   position: absolute;
   inset: 0;
   opacity: 0;
-  background:
-    radial-gradient(ellipse 5px 1.5px at 50%, white 25%, transparent),
-    radial-gradient(ellipse 10px 4px at 50%, #d3ffffd9, transparent),
-    radial-gradient(
-      ellipse clamp(34px, 4.5vw, 92px) 7px at 50%,
-      #71eefc5e,
+  background: linear-gradient(
+      90deg,
+      transparent,
+      #78deff77 26%,
+      #ecffff 50%,
+      #9ffbffb8 66%,
       transparent
-    ),
-    linear-gradient(
-        90deg,
-        transparent,
-        #78deff77 42%,
-        #ecffff 65%,
-        #fff 68%,
-        #9ffbffb8 76%,
-        transparent
-      )
-      calc(50% - var(--trail)) center / calc(var(--trail) * 6) 1px no-repeat;
-  --trail: clamp(20px, 2.1vw, 50px);
+    )
+    center / clamp(10rem, 20vw, 24rem) 1px no-repeat;
 }
 .footer-rule[data-lit] span::after {
   animation: footer-glint 12s linear 0.35s infinite;

@@ -2,70 +2,11 @@
 
 import { useId, type ComponentPropsWithoutRef } from "react";
 import { useVisibleMotion } from "./experience";
+import { LineArt } from "./line-art";
 
-export function Flow({
-  className,
-  paused,
-  ...props
-}: ComponentPropsWithoutRef<"svg"> & { paused?: boolean }) {
-  const ref = useVisibleMotion<SVGSVGElement>(paused);
-  return (
-    <svg
-      ref={ref}
-      className={`flow ${className}`}
-      aria-hidden="true"
-      fill="none"
-      preserveAspectRatio="none"
-      {...props}
-    />
-  );
-}
-
-// The offset path uses the same viewBox and parent transform as the ink.
-// phase is the distance along the line at rest, also used for the first frame.
-export function Light({
-  path,
-  phase,
-  seconds,
-  size = 1,
-}: {
-  path: string;
-  phase: number;
-  seconds: number;
-  size?: number;
-}) {
-  const glow = useId();
-  return (
-    <g
-      className="flow-light"
-      style={{
-        offsetPath: `path("${path}")`,
-        offsetDistance: phase + "%",
-        animationDuration: seconds + "s",
-        animationDelay: (-seconds * phase) / 100 + "s",
-      }}
-    >
-      <defs>
-        <radialGradient id={glow}>
-          <stop stopColor="#f6ffff" />
-          <stop offset=".14" stopColor="#a3fff9" />
-          <stop offset=".28" stopColor="#53edea" stopOpacity=".44" />
-          <stop offset="1" stopColor="#46dbff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <g transform={`scale(${size})`}>
-        <ellipse
-          cx="-9"
-          rx="16"
-          ry="1.25"
-          fill={`url(#${glow})`}
-          opacity=".58"
-        />
-        <circle r="13" fill={`url(#${glow})`} />
-        <circle r="2" fill="#d7fffe" />
-      </g>
-    </g>
-  );
+export function Flow(props: ComponentPropsWithoutRef<"svg">) {
+  const ref = useVisibleMotion<SVGSVGElement>();
+  return <LineArt ref={ref} {...props} />;
 }
 
 const strands = [
@@ -101,15 +42,10 @@ export function FooterTide() {
       </defs>
       <g className="swell">
         <use href={`#${lines}`} />
-        {[6, 46, 70, 94].map((phase, i) => (
-          <Light key={phase} path={strands[i]} phase={phase} seconds={54} />
-        ))}
       </g>
       <g className="swell counter">
         <g transform="translate(0 36) scale(1 .84)" opacity=".82">
           <use href={`#${lines}`} />
-          <Light path={strands[3]} phase={21} seconds={67} size={0.9} />
-          <Light path={strands[5]} phase={81} seconds={67} size={0.9} />
         </g>
         <path
           d="M-10 136 Q142 32 342 112T735 160T1098 153T1610 102"
@@ -156,12 +92,6 @@ export function HeroCurrents() {
                 />
               ),
           )}
-          <Light
-            path={currents[layer ? 16 : 4]}
-            phase={layer ? 68 : 84}
-            seconds={layer ? 46 : 53}
-            size={0.85}
-          />
         </g>
       ))}
     </Flow>
@@ -191,11 +121,6 @@ export function EnquiryRibbons() {
               d={d}
             />
           ))}
-          <Light
-            path={ribbons[layer * 10 + 3]}
-            phase={[62, 38, 87][layer]}
-            seconds={23 + layer * 3}
-          />
         </g>
       ))}
     </Flow>
@@ -222,36 +147,6 @@ export function FinderThreads() {
               strokeOpacity=".34"
             />
           ))}
-          <Light
-            path={threads[layer ? 11 : 3]}
-            phase={layer ? 83 : 61}
-            seconds={layer ? 30 : 26}
-            size={1.16}
-          />
-        </g>
-      ))}
-    </Flow>
-  );
-}
-
-// The pale page headers already have rings at 3.625rem intervals.
-export function RingLights() {
-  return (
-    <Flow className="ring-lights" viewBox="0 0 580 580">
-      {[3, 4, 5].map((ring, i) => (
-        <g
-          key={ring}
-          className="orbit-track"
-          style={{
-            animationDuration: [80, 110, 125][i] + "s",
-            animationDelay: [-11, -96, -68][i] + "s",
-          }}
-        >
-          <g transform={`translate(290 ${291 - 58 * ring})`}>
-            <circle r="10" fill="#30b8bd" opacity=".1" />
-            <circle r="4" fill="#2a95aa" opacity=".72" />
-            <circle r="1.5" fill="white" />
-          </g>
         </g>
       ))}
     </Flow>

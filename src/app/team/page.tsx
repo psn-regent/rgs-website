@@ -12,7 +12,7 @@ import { Questions } from "@/components/chapters";
 import { Crumbs, Enquire } from "@/components/ui";
 import { pages, number } from "@/content/site";
 import { meta } from "@/lib/seo";
-import { Flow, Light } from "@/components/currents";
+import { LineArt } from "@/components/line-art";
 import { Teamwork } from "./teamwork";
 import styles from "./team.module.css";
 
@@ -153,19 +153,17 @@ export default function Team() {
         />
       </section>
       <section className={`leadership night ${styles.letter}`} id="leadership">
-        <Flow className={styles.lines} viewBox="0 0 900 330">
+        <LineArt
+          className={styles.lines}
+          viewBox="0 0 900 330"
+          stroke="#6ce8df"
+          strokeOpacity=".25"
+        >
           {Array.from({ length: 13 }, (_, i) => {
             const d = `M-20 ${40 + i * 14} C300 ${410 - i * 9} 470 ${-80 + i * 19} 920 ${310 + i * 11}`;
-            return (
-              <g key={i}>
-                <path d={d} stroke="#6ce8df" strokeOpacity=".25" />
-                {i % 4 === 0 && (
-                  <Light path={d} phase={12 + i * 5} seconds={23 + i} />
-                )}
-              </g>
-            );
+            return <path key={i} d={d} />;
           })}
-        </Flow>
+        </LineArt>
         <div className={`wrap section ${styles.correspondence}`}>
           <div data-reveal>
             <Image

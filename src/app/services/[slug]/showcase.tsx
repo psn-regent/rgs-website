@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { number } from "@/content/site";
 import type { Service } from "@/content/services";
-import { Flow, Light } from "@/components/currents";
+import { LineArt } from "@/components/line-art";
 
 type Chapter = { heading: string; scope: Service["scope"] };
 
@@ -396,7 +396,7 @@ export function SystemMap({ heading, scope }: Chapter) {
           role="group"
           aria-label="Explore the system connections"
         >
-          <Flow className="map-wires" viewBox="0 0 620 316">
+          <LineArt className="map-wires" viewBox="0 0 620 316">
             {connections.map(({ path }, i) => (
               <path
                 key={path}
@@ -406,14 +406,7 @@ export function SystemMap({ heading, scope }: Chapter) {
                 strokeDasharray={active === i ? undefined : "4 5"}
               />
             ))}
-            <Light
-              key={active}
-              path={connections[active].path}
-              phase={32}
-              seconds={3}
-              size={0.95}
-            />
-          </Flow>
+          </LineArt>
           <Image
             src="/art/platforms.webp"
             width={627}

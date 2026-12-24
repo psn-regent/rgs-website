@@ -67,18 +67,6 @@
   border-color: currentColor transparent transparent;
   animation: sweep var(--duration) cubic-bezier(0.22, 0.62, 0.26, 1) both;
 }
-.orbit::before {
-  content: "";
-  position: absolute;
-  top: 14.64%;
-  right: 14.64%;
-  transform: translate(50%, -50%);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 12px 2px currentColor;
-}
 /* Move the window and artwork in opposite directions. The mark stays in
    place and the browser can reveal it without repainting SVG strokes. */
 .trace {

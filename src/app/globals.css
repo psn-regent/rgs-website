@@ -574,19 +574,6 @@ dialog h2 {
   filter: invert(1) hue-rotate(180deg) saturate(1.45) brightness(1.24);
   width: 103%;
 }
-.spark {
-  animation: glow 2.8s both;
-}
-@keyframes glow {
-  0%,
-  100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 8px #82fffc);
-  }
-}
 .hero-base {
   padding-bottom: var(--controls-gap);
 }

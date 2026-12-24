@@ -18,7 +18,7 @@ import {
   UsersRound,
   Leaf,
 } from "lucide-react";
-import { Flow, Light } from "./currents";
+import { LineArt } from "./line-art";
 import { PreferencesButton, usePreferences } from "./experience";
 import { menuServices } from "@/content/services";
 import { categories } from "./service-menu";
@@ -68,19 +68,16 @@ function ServiceMenu({ pathname }: { pathname: string }) {
         aria-current={pathname === "/services" ? "page" : undefined}
       >
         <div className="service-orbit" aria-hidden="true">
-          <Flow viewBox="0 0 300 200" className="menu-trails">
-            {orbits.map((path, i) => (
-              <g key={path}>
-                <path
-                  d={path}
-                  stroke="#71e7ed"
-                  strokeWidth=".8"
-                  opacity=".48"
-                />
-                <Light path={path} seconds={5 + i * 1.3} phase={20 + i * 26} />
-              </g>
+          <LineArt
+            viewBox="0 0 300 200"
+            className="menu-trails"
+            stroke="#71e7ed"
+            strokeWidth=".8"
+          >
+            {orbits.map((path) => (
+              <path key={path} d={path} opacity=".48" />
             ))}
-          </Flow>
+          </LineArt>
           <div className="orbit-mark">
             <Image
               src="/regent-mark-white.svg"

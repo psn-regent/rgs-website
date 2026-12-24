@@ -5,7 +5,8 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { home, number } from "@/content/site";
-import { HeroCurrents, Flow, Light } from "./currents";
+import { HeroCurrents } from "./currents";
+import { LineArt } from "./line-art";
 import { usePreferences } from "./experience";
 
 export function Hero() {
@@ -83,7 +84,7 @@ export function Hero() {
               className="orbit"
               style={reduce ? {} : { x: dx, y: dy }}
             >
-              <Flow
+              <LineArt
                 className="celestial"
                 viewBox="0 0 720 680"
                 preserveAspectRatio="xMidYMid meet"
@@ -106,33 +107,7 @@ export function Hero() {
                     opacity=".24"
                   />
                 </g>
-                <g className="orbit-track">
-                  {[
-                    [122, 135],
-                    [462, 43],
-                    [661, 428],
-                    [205, 613],
-                  ].map(([cx, cy], i) => (
-                    <g
-                      key={cx}
-                      className="spark"
-                      style={{ animationDelay: i * 0.44 + "s" }}
-                      fill="#80efe8"
-                    >
-                      <circle cx={cx} cy={cy} r="9" opacity=".11" />
-                      <circle cx={cx} cy={cy} r="3" />
-                    </g>
-                  ))}
-                </g>
-                <g transform="rotate(-24 360 340)">
-                  <Light
-                    path="M-82 340 A442 187 0 1 1 802 340 A442 187 0 1 1 -82 340"
-                    phase={46}
-                    seconds={94}
-                    size={1.3}
-                  />
-                </g>
-              </Flow>
+              </LineArt>
             </motion.div>
             <motion.div
               className="object"

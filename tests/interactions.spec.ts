@@ -8,6 +8,9 @@ test("The statement after services reveals in both directions and releases into 
   const panel = statement.locator(":scope > div");
   const start = statement.locator("h2 span").first();
   const end = statement.locator("em span").last();
+  const light = statement.locator("path[stroke-linecap='round']");
+  const position = () =>
+    light.evaluate((el) => getComputedStyle(el).strokeDashoffset);
   const colour = (word: Locator) =>
     word.evaluate((el) => getComputedStyle(el).color);
   const seek = (fraction: number) =>
@@ -27,11 +30,14 @@ test("The statement after services reveals in both directions and releases into 
     await page.goto("/");
     await expect(panel).toHaveCSS("position", "sticky");
     await seek(0.1);
+    const initial = await position();
+    await expect(light).toHaveCSS("animation-name", "none");
     await expect(page.locator("header")).toHaveAttribute("data-tone", "dark");
     const muted = await colour(end);
     const bright = await colour(start);
     expect(muted).not.toBe(bright);
     await seek(0.55);
+    expect(await position()).not.toBe(initial);
     await expect
       .poll(() => colour(statement.locator("p span").first()))
       .toBe(bright);
@@ -40,6 +46,7 @@ test("The statement after services reveals in both directions and releases into 
     await expect.poll(() => colour(end)).not.toBe(muted);
     expect((await panel.boundingBox())!.y).toBeCloseTo(0, 0);
     await seek(0.1);
+    expect(await position()).toBe(initial);
     await expect.poll(() => colour(end)).toBe(muted);
     await seek(1.7);
     await expect(page.getByText("Working across time zones")).toBeInViewport();

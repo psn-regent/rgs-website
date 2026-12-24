@@ -30,10 +30,10 @@ const Prefs = createContext({
 export const usePreferences = () => useContext(Prefs);
 
 // A decorative animation should only advance while somebody can see it.
-export function useVisibleMotion<T extends Element>(paused = false) {
+export function useVisibleMotion<T extends Element>() {
   const ref = useRef<T>(null);
   const { reduce, enabled } = usePreferences();
-  const disabled = paused || reduce || enabled.includes("contrast");
+  const disabled = reduce || enabled.includes("contrast");
   useEffect(() => {
     const element = ref.current;
     if (!element || disabled || !("IntersectionObserver" in window)) return;

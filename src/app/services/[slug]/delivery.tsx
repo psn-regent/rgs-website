@@ -1,6 +1,6 @@
 import { ClipboardCheck, Clock3, FileText, Check } from "lucide-react";
 import type { Delivery as Practice } from "@/content/delivery";
-import { Flow, Light } from "@/components/currents";
+import { LineArt } from "@/components/line-art";
 import styles from "./delivery.module.css";
 
 export function Delivery({ practice }: { practice: Practice }) {
@@ -30,24 +30,17 @@ export function Delivery({ practice }: { practice: Practice }) {
         </div>
       </div>
       <article className={styles.sheet} data-reveal>
-        <Flow className={styles.traces} viewBox="0 0 320 190">
+        <LineArt
+          className={styles.traces}
+          viewBox="0 0 320 190"
+          stroke="#7bf2e5"
+          strokeOpacity=".32"
+        >
           {Array.from({ length: 10 }, (_, i) => {
             const path = `M${24 + i * 15} -12 Q${110 + i * 5} 132 330 ${55 + i * 12}`;
-            return (
-              <g key={i}>
-                <path d={path} stroke="#7bf2e5" strokeOpacity=".32" />
-                {i % 4 === 0 && (
-                  <Light
-                    path={path}
-                    phase={30 + i * 6}
-                    seconds={12 + i}
-                    size={0.78}
-                  />
-                )}
-              </g>
-            );
+            return <path key={i} d={path} />;
           })}
-        </Flow>
+        </LineArt>
         <div className={styles.sampleLabel}>
           <Icon aria-hidden size={21} />
           Illustrative example
