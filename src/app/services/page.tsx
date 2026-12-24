@@ -14,6 +14,7 @@ export default function Services() {
         label="Services"
         {...pages.services}
         image="platforms"
+        action={["Find a service for your situation", "#service-finder"]}
       />
       <Explorer />
       <Schema

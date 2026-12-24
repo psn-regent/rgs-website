@@ -1,0 +1,163 @@
+.reading-links {
+  flex: 0 0 43%;
+  width: 100%;
+}
+.reading-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #aacbd8;
+  color: var(--ink);
+  font-weight: 620;
+  font-size: clamp(1.08rem, 1.45vw, 1.45rem);
+  line-height: 1.35;
+}
+.reading-links small {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.94rem;
+  color: var(--blue);
+}
+.reading-links a:is(:hover, :focus-visible) {
+  color: var(--teal);
+  border-color: currentColor;
+}
+.reading-links a:hover svg {
+  transform: translate(3px, -3px);
+}
+.reading-links a[href^="#"]:hover svg {
+  transform: translateY(3px);
+}
+@media (max-width: 740px) {
+  .reading-links a {
+    padding-block: 0.75rem;
+  }
+}
+/* Examples alongside the question list. */
+.split.question-guide {
+  --section-space: clamp(4rem, 5vw, 6rem);
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+}
+.questions.question-guide > :first-child::after {
+  content: none;
+}
+.question-intro {
+  margin-top: 1.4rem;
+  font-size: clamp(1.08rem, 1.35vw, 1.35rem);
+  text-wrap: pretty;
+}
+.field-note {
+  margin-top: clamp(1.6rem, 3vw, 3rem);
+  padding-left: clamp(1rem, 1.7vw, 1.9rem);
+  border-left: 2px solid #35aaa6;
+  max-width: 55ch;
+}
+.field-note h3 {
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.65rem;
+}
+.field-note p {
+  text-wrap: pretty;
+}
+.story .field-note:first-child {
+  margin-top: 0;
+}
+.story .field-note p:not(.kicker) {
+  margin-top: 0.6rem;
+}
+
+/* Visitors can open a blank message or take one prompt to the contact form. */
+.enquiry-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.enquiry-grid .kicker {
+  color: var(--mint);
+}
+.enquiry-intro {
+  font-size: clamp(1.05rem, 1.35vw, 1.38rem);
+  color: #e1f2fc;
+  margin-block: 1.65rem 2rem;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.enquiry-choices {
+  background: linear-gradient(114deg, #0b3055f5, #062039f2);
+  border: 1px solid #a0ede75c;
+  box-shadow: 0 2rem 4rem -2rem #03112394;
+  border-radius: 1.7rem;
+  padding: clamp(1.25rem, 2.2vw, 2.7rem);
+}
+.enquiry-choices h3 {
+  color: var(--mint);
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.025em;
+}
+.enquiry-choices a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.75rem, 1.35vw, 1.5rem);
+  padding-block: clamp(1rem, 1.4vw, 1.65rem);
+  border-top: 1px solid #b7dedf45;
+  color: #dbecfb;
+  font-size: 1rem;
+  line-height: 1.48;
+}
+.enquiry-choices a:last-child {
+  padding-bottom: 0;
+}
+.enquiry-choices strong {
+  display: block;
+  font-size: clamp(1.12rem, 1.4vw, 1.44rem);
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.15rem;
+  transition: color 0.25s;
+}
+.enquiry-choices svg,
+.enquiry-choices a:is(:hover, :focus-visible) strong {
+  color: var(--mint);
+}
+.enquiry-choices a:is(:hover, :focus-visible) svg:last-child {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 900px) {
+  .split.question-guide,
+  .enquiry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .enquiry-grid .kicker {
+    margin-bottom: 0.75rem;
+  }
+  .enquiry-grid {
+    gap: 1.4rem;
+  }
+  .enquiry-intro {
+    margin-block: 1rem 1.3rem;
+    font-size: 1rem;
+    max-width: 58ch;
+  }
+  .enquiry-choices {
+    border-radius: 1.15rem;
+    padding: 1.15rem;
+  }
+  .enquiry-choices a {
+    padding-block: 0.54rem;
+    font-size: 0.94rem;
+  }
+  .enquiry-choices strong {
+    font-size: 1rem;
+  }
+  .enquiry-choices h3 {
+    margin-bottom: 0.6rem;
+  }
+}

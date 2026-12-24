@@ -226,6 +226,11 @@ export default function Team() {
             as the person starting the next shift. Can you keep a promise to a
             customer without asking them to tell the story again?
           </p>
+          <p className="mt-5">
+            Try covering the original email. If the next person cannot tell who
+            is due to call, by when and with what information, put those details
+            in the first line of the handover.
+          </p>
         </div>
         <div className={styles.notes} data-reveal>
           <h3>A practice case</h3>
@@ -247,6 +252,11 @@ export default function Team() {
         <Questions
           label="Life at RGS"
           heading="How we work and grow together"
+          intro="A colleague who’s new to a task often notices the step everyone else takes for granted. Asking them to explain it back gives both people a chance to improve the instructions."
+          example={[
+            "A useful question in a review",
+            "“How would I know this worked?” A developer might show a successful submission. A support colleague can check whether the confirmation tells the customer what happens next.",
+          ]}
           items={[
             [
               "Collaboration across disciplines",
@@ -271,16 +281,37 @@ export default function Team() {
         <div data-reveal>
           <p className="kicker">Careers in Kochi</p>
           <h2>Where would you step in?</h2>
-        </div>
-        <div data-reveal>
-          <p>
-            Perhaps you’re the person who spots a mismatch between two lists, or
-            the one who finds a clearer way to explain an offer. Explore the
-            work our colleagues do and see which roles are open.
+          <p className="lead">
+            A customer books a visit, picks a time and gets two reminders with
+            different addresses. Which part of the problem would you tackle
+            first?
           </p>
           <Link href="/careers" className="text-link">
             Explore careers <ArrowUpRight size={19} />
           </Link>
+        </div>
+        <div data-reveal>
+          <div className="field-note">
+            <h3>Help the person on the phone</h3>
+            <p>
+              Confirm the right location with the branch, send the directions
+              and check whether anyone else is travelling there today.
+            </p>
+          </div>
+          <div className="field-note">
+            <h3>Trace the difference</h3>
+            <p>
+              Compare the address in the booking with the one the reminder uses.
+              An old template can survive a change of premises.
+            </p>
+          </div>
+          <div className="field-note">
+            <h3>Make the next visit easier</h3>
+            <p>
+              Put the entrance, map and arrival instructions together. Ask a
+              colleague who has never been there to follow them.
+            </p>
+          </div>
         </div>
       </section>
       <Enquire />

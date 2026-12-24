@@ -184,6 +184,26 @@
   color: var(--blue);
   margin-top: 1rem;
 }
+.support-example {
+  background: linear-gradient(125deg, var(--mist), #e3f7f4);
+  border-radius: 1.5rem;
+  padding: clamp(1.2rem, 3vw, 3rem);
+}
+.support-example p:not(.kicker) {
+  margin-top: 1rem;
+}
+@media (max-width: 740px) {
+  .support-example .kicker {
+    margin-bottom: 0.8rem;
+  }
+  .support-example p:not(.kicker) {
+    margin-top: 0.75rem;
+  }
+}
+.service-page .story .field-note p {
+  font-size: 1.03rem;
+  margin-top: 0.75rem;
+}
 .map-top:before,
 .preview-area:before {
   content: "";

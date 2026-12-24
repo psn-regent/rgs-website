@@ -74,6 +74,11 @@ export default function Contact() {
               </span>
             ))}
           </address>
+          <p className="office-visit">
+            Planning a visit? Share your preferred date and who you’re meeting
+            so we can confirm the meeting point and any access arrangements
+            before you travel.
+          </p>
           <a
             className="text-link"
             href={
@@ -91,6 +96,11 @@ export default function Contact() {
         <Questions
           label="Planning the conversation"
           heading="Who should be involved?"
+          intro="The colleague who first notices a problem and the person who can approve a change may be in different teams. A short account from each can save a meeting."
+          example={[
+            "A useful first message",
+            "“Our sales team receives quote requests from three branches. Two people sometimes reply to the same buyer. Could we review how enquiries are assigned before our next campaign?”",
+          ]}
           items={[
             [
               "We’re exploring a UK partnership. Where do we begin?",

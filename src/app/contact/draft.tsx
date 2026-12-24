@@ -30,10 +30,11 @@ export function Enquiry() {
           items.includes(String(i)),
         )
       : [];
+  const starter = starters.find((item) => item.id === query.get("starter"));
   const initial = selected.length
     ? "We’d like to discuss the following priorities with your team.\n\n" +
       selected.map((item) => "• " + item).join("\n")
-    : "";
+    : (starter?.text ?? "");
   return <Draft key={topic + initial} topic={topic} initial={initial} />;
 }
 
@@ -63,7 +64,9 @@ export function Draft({
   const [challenge, setChallenge] = useState(0);
   const [body, setBody] = useState(initial);
   const [choosing, setChoosing] = useState(false);
-  const [inserted, setInserted] = useState("");
+  const [inserted, setInserted] = useState(() =>
+    starters.some((s) => s.text === initial) ? initial : "",
+  );
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const [deliveryFailed, setDeliveryFailed] = useState(false);
@@ -326,7 +329,9 @@ export function Draft({
         </div>
         <div className="compose-tools compose-note">
           <p id="message-note">
-            At least 10 characters. Avoid private details.
+            {firstPrompt(body)
+              ? "Replace the text in brackets. Avoid private details."
+              : "At least 10 characters. Avoid private details."}
           </p>
           <span>
             {body.length} / {messageLimit}

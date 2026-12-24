@@ -199,6 +199,14 @@ export default function EmpSure() {
           <div data-reveal>
             <p className="kicker">A closer look</p>
             <h2>Bring a real question to the demo.</h2>
+            <div className="field-note">
+              <h3>A second scenario to try</h3>
+              <p>
+                Move a new starter’s first day back by a week. Ask which
+                onboarding tasks need a new date, who can make that change and
+                what the employee sees afterwards.
+              </p>
+            </div>
           </div>
           <div data-reveal>
             <p>

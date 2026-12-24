@@ -451,6 +451,10 @@
   margin: 1.4rem 0;
   color: #e1ecf6;
 }
+.visit .office-visit {
+  max-width: min(42%, 41ch);
+  margin-bottom: 1.25rem;
+}
 @media (max-width: 960px) {
   .conversation {
     grid-template-columns: minmax(0, 1fr);
@@ -488,6 +492,9 @@
   }
   .visit .wrap {
     --section-space: 11.5rem;
+  }
+  .visit .office-visit {
+    max-width: 38ch;
   }
   .contact-title .kicker {
     font-size: 0.71rem;

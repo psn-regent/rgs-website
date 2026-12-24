@@ -91,6 +91,36 @@ test("Building a brief on mobile and editing it before sending", async ({
   await expect(body).toHaveValue("Sample text for an admissions team");
 });
 
+test("Enquiry links open one replaceable template with the correct service", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const questions = page.locator(".question-guide");
+  await expect(questions.locator("details[open]")).toHaveCount(1);
+  await expect(questions.locator("details[open]")).toContainText(
+    "What happens after we get in touch?",
+  );
+  await page
+    .locator(".enquiry-choices")
+    .getByRole("link", { name: /Arrange a call/ })
+    .click();
+  const message = page.getByLabel("How can we help?");
+  await expect(message).toHaveValue(/^Could we arrange a call/);
+  await page.getByRole("button", { name: "Change template" }).click();
+  await page.getByRole("button", { name: "Solve a problem" }).click();
+  await expect(message).toHaveValue(/^Our team is having trouble/);
+  await expect(message).not.toHaveValue(/arrange a call/);
+  await page.goto("/services/digital-learning");
+  await page
+    .locator(".enquiry-choices")
+    .getByRole("link", { name: /Request a quote/ })
+    .click();
+  await expect(page.getByLabel("Your topic")).toHaveValue(
+    "Learning management systems (LMS)",
+  );
+  await expect(message).toHaveValue(/^Could you estimate the cost/);
+});
+
 test("Exploring teams, searching guides and navigating section links", async ({
   page,
 }) => {

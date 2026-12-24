@@ -9,6 +9,7 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { Arrival } from "./arrival";
+import { enableSectionSnap } from "./section-snap";
 import { MotionConfig } from "framer-motion";
 import { gsap } from "gsap";
 import { X, Check, Accessibility } from "lucide-react";
@@ -63,6 +64,9 @@ export function Experience({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const reduce = system || enabled.includes("still");
   const path = usePathname();
+  useEffect(() => {
+    if (!reduce) return enableSectionSnap();
+  }, [path, reduce]);
   useEffect(() => {
     const match = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setSystem(match.matches);

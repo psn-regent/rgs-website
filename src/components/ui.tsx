@@ -13,7 +13,13 @@ import {
   MapPin,
   ShieldCheck,
   Accessibility,
+  Route,
+  SearchCheck,
+  Calculator,
+  CalendarClock,
+  ArrowDown,
 } from "lucide-react";
+import { starters } from "@/content/enquiries";
 import { Schema } from "@/lib/seo";
 import { site } from "@/content/site";
 import { menuServices } from "@/content/services";
@@ -87,12 +93,16 @@ export function PageHead({
   h1,
   description,
   image,
+  action,
+  links,
 }: {
   path: string;
   label: string;
   h1: string;
   description: string;
   image?: string;
+  action?: [string, string];
+  links?: { title: string; items: [string, string, string][] };
 }) {
   return (
     <section className="tint inner-head">
@@ -103,39 +113,93 @@ export function PageHead({
           <div>
             <h1>{h1}</h1>
             <p className="lead">{description}</p>
+            {action && (
+              <a className="text-link mt-5" href={action[1]}>
+                {action[0]} <ArrowDown aria-hidden size={18} />
+              </a>
+            )}
           </div>
+          {links && (
+            <nav className="reading-links" aria-label={links.title}>
+              <p className="kicker">{links.title}</p>
+              {links.items.map(([topic, title, url]) => (
+                <Link key={url} href={url}>
+                  <span>
+                    <small>{topic}</small>
+                    {title}
+                  </span>
+                  {url.startsWith("#") ? (
+                    <ArrowDown aria-hidden size={19} />
+                  ) : (
+                    <ArrowUpRight aria-hidden size={19} />
+                  )}
+                </Link>
+              ))}
+            </nav>
+          )}
           {image && <Art image={image} priority />}
         </div>
       </div>
     </section>
   );
 }
+const starterIcons = {
+  project: Route,
+  problem: SearchCheck,
+  quote: Calculator,
+  call: CalendarClock,
+};
+
 export function Enquire({ service }: { service?: string }) {
+  const href = service
+    ? "/contact?service=" + encodeURIComponent(service)
+    : "/contact";
   return (
     <section className="enquire">
       <EnquiryRibbons />
-      <div
-        className="wrap flex flex-wrap justify-between items-center gap-8"
-        data-reveal
-      >
-        <h2>
-          {service
-            ? "Talk to us about " +
+      <div className="wrap enquiry-grid">
+        <div data-reveal>
+          <p className="kicker">Get in touch</p>
+          <h2>
+            {service ? (
+              "Talk to us about " +
               service.charAt(0).toLowerCase() +
               service.slice(1) +
               "."
-            : "Where could your team use a hand?"}
-        </h2>
-        <Link
-          href={
-            service
-              ? "/contact?service=" + encodeURIComponent(service)
-              : "/contact"
-          }
-          className="pill light"
-        >
-          Start a conversation <ArrowUpRight />
-        </Link>
+            ) : (
+              <>
+                Where could your team use <em className="ink">a hand?</em>
+              </>
+            )}
+          </h2>
+          <p className="enquiry-intro">
+            {service
+              ? "Tell us what your team handles today and where you need help. We can use a typical case to agree the scope, responsibilities and first steps."
+              : "Where does work slow down? Tell us who’s affected and what a better day would look like for them."}
+          </p>
+          <Link href={href} className="pill light">
+            Start a conversation <ArrowUpRight />
+          </Link>
+        </div>
+        <div className="enquiry-choices" data-reveal>
+          <h3>Or open an editable template</h3>
+          {starters.map(({ id, title, hint }) => {
+            const Icon = starterIcons[id];
+            return (
+              <Link
+                key={id}
+                href={href + (service ? "&" : "?") + "starter=" + id}
+              >
+                <Icon aria-hidden size={23} />
+                <span>
+                  <strong>{title}</strong>
+                  {hint}
+                </span>
+                <ArrowUpRight aria-hidden size={19} />
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

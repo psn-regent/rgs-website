@@ -10,6 +10,26 @@ export default function Accessibility() {
         path="/accessibility"
         label="Accessibility"
         {...pages.accessibility}
+        links={{
+          title: "Using this website",
+          items: [
+            [
+              "Display settings",
+              "Adjust text, contrast and motion",
+              "#reading-preferences",
+            ],
+            [
+              "Keyboard navigation",
+              "Use the menus and interactive sections",
+              "#keyboard",
+            ],
+            [
+              "Get help",
+              "Report a barrier or request another format",
+              "#access-help",
+            ],
+          ],
+        }}
       />
       <div className="wrap section communication">
         <section className="article">
@@ -18,7 +38,7 @@ export default function Accessibility() {
             We are working towards the Web Content Accessibility Guidelines
             (WCAG) 2.2 at Level AAA. A full assessment is still pending.
           </p>
-          <h2>Using this site</h2>
+          <h2 id="keyboard">Using this site</h2>
           <p>
             Press Tab to reach the skip link, menus and page controls. Use Enter
             to follow a link and Escape to close a menu or reading preferences.
@@ -51,12 +71,12 @@ export default function Accessibility() {
           </p>
           <h2>Reading at your own pace</h2>
           <p>
-            Reduce motion turns off moving artwork and animated transitions.
-            Larger text and extra spacing can be used together. High contrast
-            strengthens text and dividing lines. Select a setting again to
-            switch it off.
+            Reduce motion turns off moving artwork, animated transitions and the
+            gentle alignment of short sections after you scroll. Larger text and
+            extra spacing can be used together. High contrast strengthens text
+            and dividing lines. Select a setting again to switch it off.
           </p>
-          <h2>Let us know what got in the way</h2>
+          <h2 id="access-help">Let us know what got in the way</h2>
           <p>
             Email{" "}
             <a
@@ -70,7 +90,7 @@ export default function Accessibility() {
           </p>
         </section>
         <section className="sheet">
-          <h2>Reading preferences</h2>
+          <h2 id="reading-preferences">Reading preferences</h2>
           <Options />
         </section>
       </div>

@@ -83,6 +83,14 @@ export default function Sustainability() {
         <div data-reveal>
           <p className="kicker">Our commitment</p>
           <h2>Who benefits from the change?</h2>
+          <div className="field-note">
+            <h3>Try the whole task on a phone</h3>
+            <p>
+              Open the request, attach a document and keep a copy of the
+              confirmation. Where would someone need a printer, a second device
+              or help from a colleague?
+            </p>
+          </div>
         </div>
         <div data-reveal>
           <p>
@@ -105,6 +113,11 @@ export default function Sustainability() {
         <Questions
           label="Our priorities"
           heading="What guides our decisions"
+          intro="We consider who gains time, who takes on extra work and what happens to the resources we already have. The answers can change which option makes sense."
+          example={[
+            "Before replacing a laptop",
+            "Check which tasks it struggles with, whether a repair would help and how long it can still receive updates. A device that can safely serve another team has a different future from one that can no longer be supported.",
+          ]}
           items={[
             [
               "Environmental responsibility",
@@ -160,6 +173,14 @@ export default function Sustainability() {
         <div data-reveal>
           <p className="kicker">Measuring progress</p>
           <h2>How would we know it helped?</h2>
+          <div className="field-note">
+            <h3>Compare like with like</h3>
+            <p>
+              Suppose paper use falls from 800 sheets to 600. If requests also
+              fall from 400 to 300, each request still takes two sheets. The
+              lower total alone tells us very little about the new form.
+            </p>
+          </div>
         </div>
         <div data-reveal>
           <p>

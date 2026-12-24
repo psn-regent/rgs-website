@@ -216,16 +216,19 @@ export function Incident() {
       "One device",
       "Check the account and device",
       "If colleagues are connected, confirm whether this user can sign in on another approved device before escalating.",
+      "Note the last successful sign-in and whether the same account works elsewhere. This helps the next technician separate an account issue from a device fault.",
     ],
     [
       "One room",
       "Compare nearby rooms",
       "Record the room, time and affected devices. Ask the local technician to check the local connection.",
+      "Offer an alternative room if one is available. Test the original room with the equipment the group will use before sending them back.",
     ],
     [
       "Several rooms",
       "Coordinate a shared incident",
       "Link the reports, notify the network lead and give reception a time for the next update so colleagues can plan around the interruption.",
+      "Keep one incident reference for the building. Ask a colleague in each affected area to confirm service has returned before closing all the reports.",
     ],
   ];
   return (
@@ -254,6 +257,7 @@ export function Incident() {
             <div className="demo-entry" key={level}>
               <h3>{data[level][1]}</h3>
               <p>{data[level][2]}</p>
+              <p className="mt-4">{data[level][3]}</p>
             </div>
           </div>
         </div>
@@ -370,16 +374,19 @@ const outreach = [
     "Attended",
     "Your product guide is ready",
     "Send the information promised at the demonstration and offer a conversation with a specialist.",
+    "Check which product the visitor asked about. A link to the relevant specification saves them searching the full catalogue again.",
   ],
   [
     "Missed it",
     "Watch the demonstration",
     "Share a recording and the next live date. Check preferences before contacting anyone.",
+    "Leave out any reference to a conversation at the event. Give the recipient a choice between watching in their own time and joining the next session.",
   ],
   [
     "Booked",
     "Your call is booked",
     "Confirm the appointment and stop sending invitations to book a call.",
+    "Show the date in the recipient’s time zone and include a way to reschedule. Pass their original question to the colleague taking the call.",
   ],
 ];
 export function FollowUp() {
@@ -405,6 +412,10 @@ export function FollowUp() {
             <Icon size={30} />
             <h3>{outreach[choice][1]}</h3>
             <p>{outreach[choice][2]}</p>
+            <div className="field-note">
+              <h3>Before sending</h3>
+              <p>{outreach[choice][3]}</p>
+            </div>
           </div>
         </div>
       </div>

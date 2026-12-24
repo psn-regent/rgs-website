@@ -87,21 +87,30 @@ export function Approach() {
 export function Questions({
   label,
   heading,
+  intro,
+  example,
   items,
 }: {
   label: string;
   heading: string;
+  intro: string;
+  example: [string, string];
   items: string[][];
 }) {
   return (
-    <section className="wrap section split questions">
-      <div>
+    <section className="wrap section split questions question-guide">
+      <div data-reveal>
         <p className="kicker">{label}</p>
         <h2>{heading}</h2>
+        <p className="question-intro">{intro}</p>
+        <div className="field-note">
+          <h3>{example[0]}</h3>
+          <p>{example[1]}</p>
+        </div>
       </div>
       <div>
-        {items.map(([q, a]) => (
-          <details name="page-accordion" key={q}>
+        {items.map(([q, a], i) => (
+          <details name="page-accordion" key={q} open={i === 0}>
             <summary>
               {q}
               <Plus />

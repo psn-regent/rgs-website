@@ -204,6 +204,11 @@ export default function About() {
         <Questions
           label="Our working principles"
           heading="What we agree with you first"
+          intro="Two people should be able to read the same request and reach the same decision. We test the instructions on an ordinary case and one that sits just outside the rules."
+          example={[
+            "A change after dispatch",
+            "An address correction is routine until a parcel leaves the warehouse. At that point, the team needs to know who can contact the carrier, what to tell the customer and when to check back.",
+          ]}
           items={[
             [
               "Who has the final say?",

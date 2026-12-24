@@ -15,8 +15,9 @@ export default async function Careers() {
         label="Careers"
         {...pages.careers}
         image="admissions"
+        action={["See current opportunities", "#opportunities"]}
       />
-      <div className="wrap section split story items-start">
+      <div className="wrap section split story items-start" id="opportunities">
         <section>
           <p className="kicker">Working at RGS</p>
           <h2>See where your work lands.</h2>
@@ -69,6 +70,15 @@ export default async function Careers() {
                 : "We can’t load current openings. Please check back later or contact us for details."}
             </p>
           )}
+          <p>
+            Before you apply, check the location and closing date on the
+            listing. Choose an example of your work that shows how you would
+            handle one of the responsibilities in the role.
+          </p>
+          <a href="#team-examples" className="text-link">
+            Try a sample task <ArrowUpRight size={18} />
+          </a>
+          <br />
           <a
             className="text-link"
             href={"mailto:" + site.email + "?subject=Careers%20enquiry"}
@@ -81,6 +91,11 @@ export default async function Careers() {
       <Questions
         label="Applying to RGS"
         heading="Preparing to get in touch"
+        intro="Choose one piece of work you know well. Describe what you noticed, the decision you made and how you found out whether it helped. A course project or volunteer role can work just as well."
+        example={[
+          "A portfolio example",
+          "“People kept missing the last step in a booking form. I watched two colleagues use it, changed the button label and tested the revised version on a phone.” A short account like this makes your contribution clear.",
+        ]}
         items={[
           [
             "What should I include in an enquiry?",

@@ -13,7 +13,7 @@ export function Library({ posts }: { posts: Omit<Article, "body">[] }) {
       .includes(term),
   );
   return (
-    <div className="wrap section">
+    <div className="wrap section" id="library">
       <div className="library-bar">
         <label>
           <Search size={22} />

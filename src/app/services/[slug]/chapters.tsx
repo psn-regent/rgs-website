@@ -134,6 +134,14 @@ export function Opening({ s }: { s: Service }) {
               {title}
               {summary}
             </div>
+            <div className="field-note">
+              <h3>Planning a new site?</h3>
+              <p>
+                List the systems that need to work on opening day, who can reach
+                the equipment on site and which tasks can continue if a
+                connection fails. We can use that list to plan a rehearsal.
+              </p>
+            </div>
           </section>
           <Incident />
         </>
@@ -229,6 +237,10 @@ export function Example({ s }: { s: Service }) {
           </p>
           <h2>{s.example[0]}</h2>
           <p>{s.example[1]}</p>
+          <div className="field-note">
+            <h3>What to check next</h3>
+            <p>{s.nextCheck}</p>
+          </div>
         </div>
       </div>
     </section>

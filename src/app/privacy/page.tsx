@@ -5,9 +5,33 @@ export const metadata = meta("/privacy", pages.privacy);
 export default function Privacy() {
   return (
     <>
-      <PageHead path="/privacy" label="Privacy" {...pages.privacy} />
+      <PageHead
+        path="/privacy"
+        label="Privacy"
+        {...pages.privacy}
+        links={{
+          title: "Find an answer",
+          items: [
+            [
+              "Browsing",
+              "What does the site remember on my device?",
+              "#visiting",
+            ],
+            [
+              "Contact and careers",
+              "What happens to my message?",
+              "#enquiries",
+            ],
+            [
+              "Shared computers",
+              "What should I clear when I finish?",
+              "#shared-device",
+            ],
+          ],
+        }}
+      />
       <section className="wrap section article prose-page">
-        <h2>Visiting the website</h2>
+        <h2 id="visiting">Visiting the website</h2>
         <p>
           Regent Global Services Pvt. Ltd. operates this site. Your browser
           sends technical information such as an internet address and the page
@@ -29,10 +53,11 @@ export default function Privacy() {
         <p>
           If you open a brief from a service page, the contact page address
           contains the service name and numbers representing the options you
-          selected. These can appear in browser history and server logs. The
-          message you type is kept out of that page address.
+          selected. A template link includes the name of the chosen template.
+          These can appear in browser history and server logs. The message you
+          type is kept out of that page address.
         </p>
-        <h2>Enquiries and job openings</h2>
+        <h2 id="enquiries">Enquiries and job openings</h2>
         <p>
           When you select Send message, we use your name, email address, topic
           and message to respond to your enquiry. Brevo processes these details
@@ -54,7 +79,7 @@ export default function Privacy() {
           Please keep personal records and sensitive information out of general
           enquiries.
         </p>
-        <h2>Using a shared device</h2>
+        <h2 id="shared-device">Using a shared device</h2>
         <p>
           Copy message puts your enquiry and any contact details you entered on
           your clipboard. On a shared computer, clear the clipboard and remove

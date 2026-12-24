@@ -10,6 +10,7 @@
 @import "./showcase.css";
 @import "./gleam.css";
 @import "./navigation.css";
+@import "./guidance.css";
 
 @theme {
   --font-sans: "DM Sans Variable", "Segoe UI", sans-serif;
@@ -800,7 +801,7 @@ dialog h2 {
   object-position: 72% center;
 }
 .enquire {
-  --section-space: clamp(4rem, 6vw, 7.5rem);
+  --section-space: clamp(3.5rem, 6vw, 7.5rem);
   position: relative;
   isolation: isolate;
   background:
@@ -825,6 +826,7 @@ dialog h2 {
 }
 .enquire h2 {
   max-width: 18ch;
+  font-size: clamp(2.1rem, 4.25vw, 4.7rem);
 }
 .crumbs a:hover {
   text-decoration: underline;

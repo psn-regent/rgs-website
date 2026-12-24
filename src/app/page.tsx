@@ -64,7 +64,16 @@ export default function Home() {
         <Questions
           label="Common questions"
           heading="Before we work together"
+          intro="You can come to us with a problem before you’ve decided what to buy. Pick one recent example and walk us through what happened, from the first request to the final reply."
+          example={[
+            "What counts as a faster reply?",
+            "A buyer asks for a price on Monday. An automatic email arrives in seconds, but the quote takes until Thursday. We’d trace where the request waited and measure the time until the buyer had a price they could act on.",
+          ]}
           items={[
+            [
+              "What happens after we get in touch?",
+              "We’ll ask who handles the work, how often the problem occurs and what you’ve already tried. Together we’ll identify a first task, who needs to be involved and how you’ll judge the result.",
+            ],
             [
               "Do you work outside education?",
               "Yes. Our IT, web development, marketing, data management, customer support and outsourcing services are available across industries. We also specialise in student management systems, learning platforms and admissions for education providers.",
@@ -84,6 +93,10 @@ export default function Home() {
             [
               "What should we share for a first conversation?",
               "A public web page, a blank checklist or an invented example is enough. Please leave personal records, account details and live documents out of the enquiry.",
+            ],
+            [
+              "How do we compare the cost of different options?",
+              "Give us an approximate monthly volume, the busiest period and the hours you need covered. We can then separate the work needed to get started from the support you would need each month.",
             ],
           ]}
         />

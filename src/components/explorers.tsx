@@ -101,7 +101,11 @@ export function Explorer({ careers = false }: { careers?: boolean }) {
   const options = careers ? teams : situations;
   const item = options[index];
   return (
-    <section className="night explorer" aria-labelledby="explore-title">
+    <section
+      className="night explorer"
+      id={careers ? "team-examples" : "service-finder"}
+      aria-labelledby="explore-title"
+    >
       <FinderThreads />
       <div className="wrap section">
         <p className="kicker">

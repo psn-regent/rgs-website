@@ -20,6 +20,7 @@ export type Service = {
   h1: string;
   intro: string;
   example: [string, string];
+  nextCheck: string;
   scope: [string, string][];
   handover: string;
   faq: [string, string][];
@@ -42,6 +43,8 @@ export const services: Service[] = [
     h1: "Student management systems",
     intro:
       "We implement student information systems (SIS) for colleges and universities. Our developers build portals and workflows, and our helpdesk supports staff and students from application to assessment.",
+    nextCheck:
+      "Try the same form with an applicant who does need that field. The form should still ask them for the evidence, and a second click on Submit should never create a second application.",
     example: [
       "An application that won’t submit",
       "An applicant selects Submit and lands back on the same form. Our helpdesk checks whether the application arrived before asking them to try again. A developer repeats the steps with a test account and finds a required field hidden from this type of applicant. We correct the rule, then check that the applicant gets a receipt and admissions staff can open the application.",
@@ -101,6 +104,8 @@ export const services: Service[] = [
     h1: "Learning platform support for colleges and universities",
     intro:
       "On the morning of the first lecture, a tutor should be able to teach. We prepare courses in Moodle and Blackboard, check that students can get in and help teaching teams throughout the term.",
+    nextCheck:
+      "Ask the tutor to open the same seminar roster. If the learner can see the session but the tutor cannot see the learner, attendance and feedback may still go to the wrong group.",
     example: [
       "The seminar that disappeared",
       "A late enrolment shows up in the student system but the student cannot see their seminar. We check when the change was sent, how the module code maps to the course and whether group permissions hide the activity. We test the fix from the learner’s view.",
@@ -160,6 +165,8 @@ export const services: Service[] = [
     h1: "Admissions support for UK education providers",
     intro:
       "For an applicant, waiting for an answer can feel longer than filling in the form. For your team, it might be one missing document among hundreds of files. We help both sides see the next step.",
+    nextCheck:
+      "Check the queue again before sending reminders. An applicant who has already supplied a replacement should receive an acknowledgement, even if the team has yet to review it.",
     example: [
       "A deadline is close and the queue is growing",
       "Take an intake where applicants have uploaded evidence but some files are unreadable. We separate complete cases from those needing attention, send approved requests for replacements and flag deadline-sensitive cases. Your admissions lead can focus on the decisions that need judgement.",
@@ -211,6 +218,8 @@ export const services: Service[] = [
     h1: "Data management & reporting",
     intro:
       "Sales sees two customers. Finance sees one. Before a business review, someone has to explain the gap. We trace each figure back to the record that produced it and help your teams agree what to count.",
+    nextCheck:
+      "Run the next import with both trading names. If a duplicate reappears, the matching rule at the point of entry still needs attention.",
     example: [
       "One supplier, two trading names",
       "A purchasing team receives the same supplier’s new details from two branches. We compare identifiers, mark possible duplicates for review and check outstanding orders before an approved change. The next report shows a single supplier and preserves the order history.",
@@ -270,6 +279,8 @@ export const services: Service[] = [
     h1: "Managed IT & infrastructure",
     intro:
       "The first person to report a connection problem may be the only one affected, or the first of fifty. We help your team tell the difference and coordinate the response across locations.",
+    nextCheck:
+      "Compare the failed transactions with the orders that reached the central system. Give the branch a list of the ones to retry so customers avoid duplicate orders.",
     example: [
       "When a branch loses its connection",
       "A branch reports failed logins while other locations are working normally. We group the tickets, check the affected services and pass the local team a focused list of checks. Once access returns, someone at the branch confirms that a normal transaction goes through.",
@@ -321,6 +332,8 @@ export const services: Service[] = [
     h1: "Customer & switchboard support",
     intro:
       "A customer has already explained the problem once. When the right colleague calls back, they should know the question, what’s been tried and what the caller was promised.",
+    nextCheck:
+      "Check whether the revised time still works for the site visit. If the customer has to rearrange access, agree when dispatch will call them back before closing the case.",
     example: [
       "A rescheduled delivery",
       "A customer needs an order before a site visit. We check the latest approved delivery update, log the deadline and send the question to dispatch. If the delivery time changes, the colleague making the callback has the original request and the new information together.",
@@ -372,6 +385,8 @@ export const services: Service[] = [
     h1: "Website design & development",
     intro:
       "Your visitor has found the right service on a phone between meetings. Can they see where it’s available, what to expect and how to book without scrolling back to the top?",
+    nextCheck:
+      "Try the same journey after switching models and using the browser’s Back button. The product shown to the buyer should match the one in the sales inbox.",
     example: [
       "A quote request that arrives with context",
       "A parts supplier receives enquiries with no model number. We add a quote action to the product page, carry the selected model into the form and route it to the relevant sales team. A confirmation tells the buyer when to expect a reply.",
@@ -423,6 +438,8 @@ export const services: Service[] = [
     h1: "Digital marketing & creative services",
     intro:
       "The advert worked. The visitor clicked. Now the landing page has to answer the question that earned that click. We plan the campaign, creative work and follow-up together.",
+    nextCheck:
+      "Ask sales to record why they decline enquiries for a week. Compare those reasons with the advert people saw before deciding which message to change.",
     example: [
       "A better question for a launch review",
       "A sales team has plenty of enquiries for a new product, yet few suitable buyers. We compare the advert with the sales team’s first questions. Adding the intended use and service area to the landing page gives visitors a chance to decide whether the product fits.",
@@ -474,6 +491,8 @@ export const services: Service[] = [
     h1: "Business process outsourcing",
     intro:
       "A new order arrives with a delivery date that differs from the purchase order. Who checks the paperwork, and who can agree a change? We handle the routine steps and flag the decisions that need your authority.",
+    nextCheck:
+      "Look back at the orders that missed collection. Separate late arrivals from orders that were ready but waiting for approval. Each delay calls for a different change.",
     example: [
       "One inbox, two deadlines",
       "A UK distributor needs to release orders before the afternoon collection. Our team in Kochi can sort incoming requests by dispatch time, check the documents and prepare routine updates. The UK lead receives the exceptions while there is still time to resolve them.",

@@ -1,5 +1,42 @@
 import { test, expect, type Page } from "@playwright/test";
 
+test("Wheel movement settles short sections in both directions and leaves long sections alone", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator("#service-statement")).toHaveAttribute(
+    "data-pinned",
+  );
+  const position = () => page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 710);
+  await expect.poll(position).toBe(900);
+  await page.mouse.wheel(0, -710);
+  await expect.poll(position).toBe(0);
+
+  // A pause shortly before a long directory must not pull it into place.
+  await page
+    .locator(".explorer")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  const start = await position();
+  await page.mouse.wheel(0, 710);
+  await expect.poll(position).toBe(start + 710);
+  await page.waitForTimeout(550);
+  expect(await position()).toBe(start + 710);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("#service-statement")).not.toHaveAttribute(
+    "data-pinned",
+  );
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.mouse.wheel(0, 710);
+  await expect.poll(position).toBe(710);
+  await page.waitForTimeout(550);
+  expect(await position()).toBe(710);
+});
+
 async function checkBar(page: Page, tone: "dark" | "light") {
   await expect(page.locator("header")).toHaveAttribute("data-tone", tone);
   // Check the painted bar too, since the compact and light selectors overlap.
