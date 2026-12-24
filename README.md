@@ -2,11 +2,13 @@
 
 The public site uses Next.js App Router, TypeScript, Tailwind, Framer Motion and GSAP. Fonts and artwork are local. The public pages do not load trackers or third-party font scripts. Service examples are illustrative. No client names, proposal documents, negotiated targets, testimonials or client counts are needed to run this site.
 
-## GitHub and Vercel
+## GitHub and VM deployment
 
-Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the shared source. Start work with `git pull --ff-only` and push verified changes to the repository. The [website workflow](https://github.com/psn-regent/rgs-website/actions/workflows/website.yml) tests pull requests and main. Only the current main revision can deploy after passing its checks. To redeploy, run the workflow on main.
+Use [psn-regent/rgs-website](https://github.com/psn-regent/rgs-website) as the shared source. Start work with `git pull --ff-only` and push verified changes to the repository. Keep the [Actions variable](https://github.com/psn-regent/rgs-website/settings/variables/actions) `VM_ONLY` set to `true` to skip Vercel publishing.
 
-GitHub Actions uses a project-specific `VERCEL_TOKEN` secret and the repository variables `VERCEL_ORG_ID`, `VERCEL_TEAM_SLUG`, `VERCEL_PROJECT_ID` and `VERCEL_PRODUCTION_URL`. Keep the token private. Rotate it in Vercel and update the Actions secret before it expires. Git-based automatic deployments in Vercel are disabled to keep the release behind the GitHub checks. The production job sends the tested source revision to Vercel for a clean build and verifies public pages against the revision header.
+For each push to `main`, the [website workflow](https://github.com/psn-regent/rgs-website/actions/workflows/website.yml) runs the checks and packages the tested source for the VM. A manual workflow dispatch or pull request does not create that VM package. The VM polls for a successful push, verifies the package and builds the site.
+
+Check that the installed revision in Deployment Centre and the `X-RGS-Revision` response header on the [homepage](https://website.rgsin.com/) match the push. Confirm that [/site-id.txt](https://website.rgsin.com/site-id.txt) returns exactly `Regent Global Services` and that [/contact](https://website.rgsin.com/contact) loads. The identifier checks which site answered. It stays the same across releases.
 
 The website has no staff sign-in, publishing service or database. Public pages are pre-rendered with the current configuration. EmpSure owns staff permissions and future publishing. Keep feeds disconnected until deployment and review. The intended canonical domain remains www.rgsin.com.
 
