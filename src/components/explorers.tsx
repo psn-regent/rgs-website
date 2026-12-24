@@ -106,7 +106,7 @@ export function Explorer({ careers = false }: { careers?: boolean }) {
       id={careers ? "team-examples" : "service-finder"}
       aria-labelledby="explore-title"
     >
-      <FinderThreads />
+      {careers && <FinderThreads />}
       <div className="wrap section">
         <p className="kicker">
           {careers ? "Inside the work" : "Service finder"}
