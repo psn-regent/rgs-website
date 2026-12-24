@@ -79,6 +79,39 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
   expect(errors).toEqual([]);
 });
 
+test("Page sections fill at least one screen and longer content flows normally", async ({
+  page,
+}) => {
+  for (const path of [...paths, "/missing-page"]) {
+    await page.goto(path);
+    await expect(page.locator("main h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const issues = await page.evaluate(() => {
+        const sections = document.querySelectorAll<HTMLElement>(
+          "main > section, main .section, .service-page > section, main > article > div, footer section, .footer-directory",
+        );
+        return Array.from(sections)
+          .filter((el) => el.offsetHeight < innerHeight)
+          .map((el) => [el.id || el.className, el.offsetHeight]);
+      });
+      expect.soft(issues, path + " at " + width).toEqual([]);
+      if (path === "/") {
+        const list = page.locator("#services");
+        const last = list.locator(".service-band").last();
+        const box = (await list.boundingBox())!;
+        const row = (await last.boundingBox())!;
+        expect(box.height).toBeGreaterThan(height);
+        expect(row.y + row.height).toBeLessThanOrEqual(box.y + box.height);
+      }
+    }
+  }
+});
+
 test("320px reflow and text spacing", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   for (const path of paths) {

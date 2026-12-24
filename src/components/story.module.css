@@ -4,6 +4,8 @@
   overflow-wrap: anywhere;
 }
 .intro {
+  min-height: var(--section-height);
+  align-content: center;
   padding-block: clamp(1.7rem, 3vw, 3.8rem) clamp(3rem, 5vw, 5.5rem);
 }
 .heading {
@@ -55,6 +57,7 @@
   object-fit: contain;
 }
 .layout {
+  min-height: var(--section-height);
   display: flex;
   align-items: flex-start;
   gap: clamp(2.5rem, 7vw, 7.5rem);

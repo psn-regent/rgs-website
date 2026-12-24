@@ -273,9 +273,6 @@
   align-items: start;
 }
 /* Recovery */
-.recovery {
-  min-height: calc(88svh - var(--header));
-}
 .signal {
   display: flex;
   align-items: center;
@@ -348,7 +345,6 @@
   }
   .recovery {
     gap: 1rem;
-    min-height: auto;
     padding-top: 2rem;
   }
   .signal {

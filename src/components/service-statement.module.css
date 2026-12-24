@@ -5,6 +5,7 @@
 .panel {
   position: relative;
   display: grid;
+  min-height: var(--section-height);
   align-items: center;
   padding-block: max(6rem, 13svh) max(7rem, 16svh);
   background:
@@ -63,7 +64,6 @@
   .track[data-pinned] .panel {
     position: sticky;
     top: 0;
-    min-height: 100svh;
   }
   /* Overlap adjacent words, leaving a short hold before the panel releases. */
   .track[data-pinned] .copy span {

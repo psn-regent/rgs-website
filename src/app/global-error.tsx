@@ -19,6 +19,9 @@ export default function GlobalError({ retry }: { retry: () => void }) {
         <main
           style={{
             maxWidth: "40rem",
+            minHeight: "100dvh",
+            boxSizing: "border-box",
+            alignContent: "center",
             margin: "auto",
             padding: "16vh 7vw",
             overflowWrap: "anywhere",

@@ -130,6 +130,21 @@ a svg {
 .section {
   padding-block: clamp(4rem, 7.6vw, 8.5rem);
 }
+/* Only page sections get a screen of their own. Nested cards, form panels
+   and rows share the section's space. Long content stays in normal flow. */
+@media screen {
+  :root {
+    --section-height: 100dvh;
+  }
+  main .section,
+  main > section,
+  .service-page > section,
+  .time-bridge,
+  .footer-directory {
+    min-height: var(--section-height);
+    align-content: center;
+  }
+}
 .tint {
   background: linear-gradient(118deg, #f7fafc, #edf7fb 60%, #e4f6f5);
 }
@@ -337,8 +352,9 @@ dialog h2 {
 }
 /* The first view */
 .hero {
-  /* Back the original header slot even during a compositor scroll jump. */
-  box-shadow: 0 calc(-1 * var(--header)) var(--night);
+  /* The backdrop fills the screen behind the header. Keep the slide below it. */
+  margin-top: calc(-1 * var(--header));
+  padding-top: var(--header);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -383,8 +399,7 @@ dialog h2 {
 .hero-wrap {
   display: flex;
   flex-direction: column;
-  /* Normal viewports fit one screen. Enlarged text can grow the stage. */
-  min-height: calc(100svh - var(--header));
+  min-height: calc(var(--section-height) - var(--header));
 }
 .hero-stage {
   display: grid;
