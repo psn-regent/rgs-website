@@ -26,10 +26,6 @@
     transform: translate(0.3%, 1.5%) scale(1.02, 0.94) skewY(0.38deg);
   }
 }
-.explorer {
-  position: relative;
-  isolation: isolate;
-}
 .finder-threads {
   position: absolute;
   z-index: -1;

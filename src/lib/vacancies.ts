@@ -1,3 +1,4 @@
+import { readFeed } from "./empsure.ts";
 import { z } from "zod";
 
 const text = z.string().trim().min(1);
@@ -48,44 +49,6 @@ export function parseOpenings(input: unknown, date = today()): Vacancy[] {
       closing,
     }));
 }
-export async function vacancies(): Promise<Vacancy[] | null> {
-  const url = process.env.EMPSURE_PUBLIC_JOBS_URL;
-  if (!url) return [];
-  return readEmpSure(url, process.env.EMPSURE_FEED_TOKEN);
-}
-
-// Server-side snapshot. A failed feed must never revive withdrawn website jobs.
-export async function readEmpSure(
-  url: string,
-  token?: string,
-  request: typeof fetch = fetch,
-): Promise<Vacancy[] | null> {
-  try {
-    const endpoint = new URL(url);
-    if (
-      endpoint.protocol !== "https:" ||
-      endpoint.username ||
-      endpoint.password ||
-      endpoint.search ||
-      endpoint.hash
-    )
-      return null;
-    const response = await request(endpoint, {
-      redirect: "error",
-      cache: "no-store",
-      signal: AbortSignal.timeout(4000),
-      headers: token ? { Authorization: "Bearer " + token } : {},
-    });
-    if (
-      !response.ok ||
-      !response.headers
-        .get("content-type")
-        ?.toLowerCase()
-        .startsWith("application/json")
-    )
-      return null;
-    return parseOpenings(await response.json());
-  } catch {
-    return null;
-  }
+export function vacancies() {
+  return readFeed("jobs", parseOpenings);
 }

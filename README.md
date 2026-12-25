@@ -10,7 +10,7 @@ For each push to `main`, the [website workflow](https://github.com/psn-regent/rg
 
 Check that the installed revision in Deployment Centre and the `X-RGS-Revision` response header on the [homepage](https://website.rgsin.com/) match the push. Confirm that [/site-id.txt](https://website.rgsin.com/site-id.txt) returns exactly `Regent Global Services` and that [/contact](https://website.rgsin.com/contact) loads. The identifier checks which site answered. It stays the same across releases.
 
-The website has no staff sign-in, publishing service or database. Public pages are pre-rendered with the current configuration. EmpSure owns staff permissions and future publishing. Keep feeds disconnected until deployment and review. The intended canonical domain remains www.rgsin.com.
+The website has no staff sign-in, publishing service or database. EmpSure controls publication of roles and articles. Careers, the homepage, Insights and the sitemap read current data at request time. The intended canonical domain remains www.rgsin.com.
 
 ## Local preview
 
@@ -36,14 +36,14 @@ The default browser tests expect Chrome, a production build and a free loopback 
 
 ## Public content
 
-Insights currently serves the built-in guides from `src/content/articles.ts`. The build generates each guide and the sitemap. The Next.js contact endpoint at `/api/contact` verifies Cloudflare Turnstile and uses Brevo’s transactional email API. A persistent directory on the VM limits the website to ten sending attempts per UTC day. Visitors can copy their message whenever sending is unavailable. See [VM setup for Turnstile and Brevo](docs/contact.md). The website does not receive job applications.
+Insights combines the built-in guides from `src/content/articles.ts` with published EmpSure articles. Careers lists approved vacancies. See [publishing and VM setup](docs/empsure.md). The Next.js contact endpoint at `/api/contact` verifies Cloudflare Turnstile and uses Brevo’s transactional email API. A persistent directory on the VM limits the website to ten sending attempts per UTC day. Visitors can copy their message whenever sending is unavailable. See [VM setup for Turnstile and Brevo](docs/contact.md). The website does not receive job applications.
 
-Future integrations with EmpSure must expose only approved public content. Never put a portal credential in browser code. See the [handoff](docs/empsure.md).
+Never put a portal credential in browser code.
 
 ## Editing and launch
 
 - [Page and SEO field map](docs/content.md)
-- [Vacancy integration contract](docs/empsure.md)
+- [EmpSure vacancies and articles](docs/empsure.md)
 - [Accessibility review guide](docs/accessibility.md)
 - [Original artwork and prompts](docs/artwork.md)
 

@@ -19,6 +19,10 @@ export default defineConfig({
       "node node_modules/next/dist/bin/next start -H 127.0.0.1 -p " + port,
     url,
     reuseExistingServer: false,
-    env: { EMPSURE_PUBLIC_JOBS_URL: "" },
+    env: {
+      EMPSURE_PUBLIC_JOBS_URL: "",
+      EMPSURE_FEED_TOKEN: "",
+      EMPSURE_INSIGHTS_FEED_TOKEN: "",
+    },
   },
 });

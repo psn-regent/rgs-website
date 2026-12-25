@@ -1,27 +1,22 @@
 import { Library } from "./library";
 import { Enquire, PageHead } from "@/components/ui";
 import { pages } from "@/content/site";
-import { articles } from "@/content/articles";
+import { readingList } from "@/lib/publications";
 import { meta } from "@/lib/seo";
 export const metadata = meta("/insights", pages.insights, "learning");
-export default function Insights() {
+export default async function Insights() {
+  const articles = await readingList();
   return (
     <>
       <PageHead
         path="/insights"
         label="Insights"
         {...pages.insights}
-        action={["Search all guides", "#library"]}
+        action={["Search all insights", "#library"]}
         links={{
           title: "Suggested reading",
           items: articles
-            .filter((article) =>
-              [
-                "campaign-handover",
-                "service-interruption",
-                "first-week-access",
-              ].includes(article.slug),
-            )
+            .slice(0, 3)
             .map((article) => [
               article.category,
               article.title,
@@ -29,17 +24,7 @@ export default function Insights() {
             ]),
         }}
       />
-      <Library
-        posts={articles.map(
-          ({ slug, title, description, category, image }) => ({
-            slug,
-            title,
-            description,
-            category,
-            image,
-          }),
-        )}
-      />
+      <Library posts={articles} />
       <Enquire />
     </>
   );

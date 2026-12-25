@@ -1,49 +1,42 @@
-# EmpSure handoff
+# EmpSure publishing on Regent
 
-The public website has no publishing accounts or database. EmpSure owns authentication, permissions, authoring and storage. Wait for the VM and portal deployment before enabling either feed. Public guides remain in source control.
+EmpSure owns access, approvals and storage. The website reads public snapshots over HTTPS on each request. It has no staff login, publishing database or write access to EmpSure. A visitor can refresh an open page to see the latest changes.
 
-## Insights
+## Publishing a role
 
-The EmpSure development chat received the article editor and workflow requirements. The prior editor is available for reference in website commit `797d17d5a51ebbc655859f3db162aceedb331108`. Use its structured document format as a starting point. Reserve slugs already used in `src/content/articles.ts`.
+1. In EmpSure open **Hiring & onboarding → Openings**. Edit an open role with available places.
+2. Enable **Publish on RGS website**. Supply a location, a public description and application instructions. Save the opening.
+3. Open [Careers](https://website.rgsin.com/careers#opportunities) and check **Open roles**. To remove the listing, turn off publication, pause or close it. Expiry and filling the last place also remove it. The closing day is inclusive in India. Reopening requires fresh approval.
 
-Proposed read-only endpoint `GET /api/public/rgs-insights` returns an `articles` array. Each item may include the public slug, title, category, description, approved cover ID, public author, related service slug, search title and description, first publication time and structured document. Confirm the contract before integration. Keep drafts, staff identities, permissions, private content and secrets inside EmpSure. Keep typography and page structure in the front end. Check publication, edits, withdrawal and sitemap changes before launch.
+The website reads `/api/public/rgs-vacancies` and rechecks the approval flag, status, capacity and closing date. Only the title, location, public text including application instructions, closing date and listing ID reach the template. The website does not accept applications. If the feed fails it offers a contact option.
 
-## Vacancies
+## Publishing an article
 
-Once EmpSure is deployed and connected, the RGS website reads a fresh list each time the server renders Careers. Until then, Careers shows no openings. The portal owns the approval decision. No sync worker, job import or shared user database is required.
+In EmpSure open **RGS Insights**. Super Admins can grant writer or publisher access under **Manage access**. Writers can edit drafts. Publishers can publish and withdraw. Saving a new draft of an existing post leaves the published version intact.
 
-## Portal implementation and rollout
+Use the approved cover catalogue and only a public byline. Leave the byline blank to use Regent Global Services. Start with an introduction, add at least one H2 section and put text under each heading. The public layout supports H3 subsections, paragraphs, lists, quotes, line breaks, emphasis and HTTPS or site-relative links.
 
-The expected endpoint is `GET /api/public/rgs-vacancies` on the deployed EmpSure API. Confirm this endpoint is available before enabling the feed. Keep the authenticated recruitment workspace private. It includes applicant, interviewer and employee information.
+The website reads `/api/public/rgs-insights`. The latest articles appear first on [Insights](https://website.rgsin.com/insights) and fill the three homepage cards before the original guides. Each article has its own `/insights/<slug>` page, optional related service, metadata, publication date, estimated reading time and section links. Withdrawal removes the page and sitemap entry. The nine original guides remain available from `src/content/articles.ts` even if EmpSure is unavailable. Their slugs are reserved.
 
-1. Give users who can already manage openings a **Publish on RGS website** checkbox. Leave it off for all existing and new openings. Require a location and separate public description with application instructions when checked. Never prefill it from internal notes.
-2. Return only approved open roles with remaining places. Count completed hires on the server. Omit expired roles after their closing day in India, and omit closed, paused, filled or withdrawn roles immediately. Turn approval off on closure, pause or final hire. Require fresh approval to reopen.
-3. Require a dedicated random bearer credential of at least 32 characters in the API's `RGS_JOBS_FEED_TOKEN` and return `401` if unset or invalid. Use TLS and `Cache-Control: private, no-store`. Return at most 200 unique jobs with the exact fields below. Use an ISO calendar date or `null` for no closing date. No internal notes or candidate records belong in this feed.
+## Server configuration
 
-This example is synthetic.
+The fixed API origin is `https://portal.rgsin.com`. Each feed needs its own random credential of at least 32 characters. Keep both entirely server-side. Never use a personal login or a public Next.js variable. The API and the site share each value under the following names.
 
-```json
-{
-  "jobs": [
-    {
-      "id": 7,
-      "title": "Example vacancy",
-      "location": "Kochi",
-      "description": "Approved public description and application instructions.",
-      "closing": "2099-01-01",
-      "status": "Open",
-      "published": true,
-      "places": 1,
-      "filled": 0
-    }
-  ]
-}
-```
+| Purpose | EmpSure API | RGS server |
+| --- | --- | --- |
+| Openings | `RGS_JOBS_FEED_TOKEN` | `EMPSURE_FEED_TOKEN` |
+| Posts | `RGS_INSIGHTS_FEED_TOKEN` | `EMPSURE_INSIGHTS_FEED_TOKEN` |
 
-## Website configuration
+The legacy setting `EMPSURE_PUBLIC_JOBS_URL` is optional. If present it must be exactly `https://portal.rgsin.com/api/public/rgs-vacancies`. Redirects, unexpected response formats and duplicate IDs or slugs are rejected. Requests time out after four seconds. Each feed is limited to 12 MiB. No previous snapshots are replayed.
 
-Test in isolation before switching production. Set `EMPSURE_PUBLIC_JOBS_URL` to the exact HTTPS URL with no redirects, query strings, fragments or embedded credentials. Set the server-only `EMPSURE_FEED_TOKEN` to the matching value through the secret manager. Run `npm run jobs:check` with these process variables to validate the response. This reports only the count of eligible roles. Verify one synthetic listing through publication, withdrawal, expiry, pause, closure and final hire. Remove test data before enabling the live endpoint.
+## VM operations
 
-Once the VM and EmpSure are ready, set the two server-only variables on the VM for the Regent website service and recreate that service. Historical website listings are retained but never displayed. The [reader](../src/lib/vacancies.ts) checks the fields again and returns only title, location, public description, closing date and ID to Careers. Visitors see changes on their next page request. If the feed fails, Careers offers a contact option and does not republish old vacancies.
+The website workflow supplies application source. The host keeps its own pinned Compose controls. [One-time activation](../scripts/activate-feeds.py) is for the public rgntweb stack with the existing contact, PITR and Deployment Centre overlays. Run the reviewed script on the VM with sudo in a maintenance window. It checks the deployment lock, running services, image tags and settings. It creates a private recovery directory under `/opt/rgntweb/shared`, generates separate credentials in `vm.env`, and maps them to the website service under `services.rgs.environment` in the active `public.yml`. Docker compares a preview before any live write. Only the API and RGS website containers are recreated. A failed rollout or authenticated probe restores the previous files and affected containers.
 
-To pause the feed, remove both variables and redeploy. The empty state returns without restoring historical listings.
+The script refuses to replace existing keys. Keep the two environment mappings when replacing pinned VM controls. To disable a feed remove its key from the root-only `vm.env` during maintenance. To rotate it, replace only that key with a fresh random 32-byte hex value. Use the existing managed deployment procedures to refresh the API and RGS services and verify both. Do not restore an old copy of the full environment after unrelated configuration changes.
+
+## Verification
+
+- Run `npm.cmd run typecheck`, `npm.cmd run build` and `npm.cmd test -- tests/feeds.spec.ts tests/public.spec.ts tests/explorers.spec.ts`. The browser tests use a separate local server and synthetic data. The feed test requires loopback port 3241 in addition to 3240.
+- Check that the public website revision matches the VM package. Verify authenticated feed counts from the website container, then check Careers and Insights. Zero is a valid count. Never paste raw API responses or environment files into chat.
+- To verify an actual publication, use approved public content. Compare the public role or post with its portal snapshot, then check an authorised edit or withdrawal. A withdrawn article should be absent from Home, Insights and the sitemap, and its detail URL should return 404.

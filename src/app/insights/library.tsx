@@ -26,7 +26,7 @@ export function Library({ posts }: { posts: Omit<Article, "body">[] }) {
           />
         </label>
         <p aria-live="polite">
-          {results.length} {results.length === 1 ? "guide" : "guides"}{" "}
+          {results.length} {results.length === 1 ? "article" : "articles"}{" "}
           {term ? "found" : "to explore"}
         </p>
         {query && (

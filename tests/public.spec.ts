@@ -3,7 +3,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { services } from "../src/content/services";
 import { pages, site } from "../src/content/site";
 import { articles } from "../src/content/articles";
-import { parseOpenings, readEmpSure } from "../src/lib/vacancies";
+import { parseOpenings } from "../src/lib/vacancies";
+import { readFeed } from "../src/lib/empsure";
 const paths = [
   "/",
   ...Object.keys(pages).map((k) => "/" + k),
@@ -341,7 +342,8 @@ test("Service visitors reach industry-neutral pages from old URLs", async ({
 });
 
 test("EmpSure requests a fresh snapshot and removes a role as soon as the portal closes it", async () => {
-  const url = "https://portal.example/api/public/rgs-vacancies";
+  const url = "https://portal.rgsin.com/api/public/rgs-vacancies";
+  const env = { EMPSURE_FEED_TOKEN: "j".repeat(64) };
   const job = {
     id: 12,
     title: "Writer",
@@ -354,14 +356,15 @@ test("EmpSure requests a fresh snapshot and removes a role as soon as the portal
     published: true,
   };
   const request: typeof fetch = async (_url, init) => {
+    expect(_url).toBe(url);
     expect(init?.cache).toBe("no-store");
     expect(init?.redirect).toBe("error");
     expect(new Headers(init?.headers).get("authorization")).toBe(
-      "Bearer example",
+      "Bearer " + env.EMPSURE_FEED_TOKEN,
     );
     return Response.json({ jobs: [job] });
   };
-  const read = () => readEmpSure(url, "example", request);
+  const read = () => readFeed("jobs", parseOpenings, request, env);
   expect(await read()).toEqual([
     {
       id: 12,
@@ -377,10 +380,14 @@ test("EmpSure requests a fresh snapshot and removes a role as soon as the portal
   job.published = false;
   expect(await read()).toEqual([]);
   const failed: typeof fetch = async () => new Response(null, { status: 503 });
-  expect(await readEmpSure(url, undefined, failed)).toBeNull();
+  expect(await readFeed("jobs", parseOpenings, failed, env)).toBeNull();
   expect(
-    await readEmpSure(url, "example", async () =>
-      Response.json({ jobs: [{ ...job, privateNotes: "Internal only" }] }),
+    await readFeed(
+      "jobs",
+      parseOpenings,
+      async () =>
+        Response.json({ jobs: [{ ...job, privateNotes: "Internal only" }] }),
+      env,
     ),
   ).toBeNull();
   for (const endpoint of [
@@ -388,6 +395,11 @@ test("EmpSure requests a fresh snapshot and removes a role as soon as the portal
     "https://user:password@portal.example",
     url + "?token=no",
   ]) {
-    expect(await readEmpSure(endpoint, "example", request)).toBeNull();
+    expect(
+      await readFeed("jobs", parseOpenings, request, {
+        ...env,
+        EMPSURE_PUBLIC_JOBS_URL: endpoint,
+      }),
+    ).toBeNull();
   }
 });

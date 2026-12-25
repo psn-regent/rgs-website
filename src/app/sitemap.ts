@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site, pages } from "@/content/site";
 import { services } from "@/content/services";
-import { articles } from "@/content/articles";
-export default function sitemap(): MetadataRoute.Sitemap {
+import { readingList } from "@/lib/publications";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await readingList();
   return [
     "",
     ...Object.keys(pages),

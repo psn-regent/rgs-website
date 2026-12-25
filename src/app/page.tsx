@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { readingList } from "@/lib/publications";
 import { Journey, Explorer } from "@/components/explorers";
 import { Approach, PostGrid, Questions } from "@/components/chapters";
 import { articles } from "@/content/articles";
@@ -10,6 +12,10 @@ import { Hero } from "@/components/hero";
 import { ServiceStatement } from "@/components/service-statement";
 import { meta } from "@/lib/seo";
 export const metadata = meta("/", home, home.slides[0].image);
+async function RecentInsights() {
+  const posts = await readingList();
+  return <PostGrid posts={posts.slice(0, 3)} home />;
+}
 export default function Home() {
   return (
     <>
@@ -58,7 +64,9 @@ export default function Home() {
             Browse all insights <ArrowRight size={20} />
           </Link>
         </div>
-        <PostGrid posts={articles.slice(0, 3)} home />
+        <Suspense fallback={<PostGrid posts={articles.slice(0, 3)} home />}>
+          <RecentInsights />
+        </Suspense>
       </section>
       <div className="border-t border-[#c8d9e5]">
         <Questions
