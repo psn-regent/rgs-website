@@ -1,6 +1,7 @@
 node_modules/
 .next/
 tmp/
+output/
 test-results/
 playwright-report/
 .env*

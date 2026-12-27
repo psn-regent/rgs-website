@@ -1,5 +1,7 @@
 # EmpSure publishing on Regent
 
+See [chapter 09](handbook.md#09-publish-through-empsure) for the full field contracts, safe VM diagnostic and withdrawal checks.
+
 EmpSure owns access, approvals and storage. The website reads public snapshots over HTTPS on each request. It has no staff login, publishing database or write access to EmpSure. A visitor can refresh an open page to see the latest changes.
 
 ## Publishing a role

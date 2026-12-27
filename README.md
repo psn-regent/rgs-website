@@ -1,5 +1,7 @@
 # Regent Global Services website
 
+**[Open the developer and operations handbook](docs/handbook.md)** for the complete onboarding guide, worked page example, route and service maps, EmpSure publishing, security controls, monitoring, deployment and recovery. [Chapter 17](docs/handbook.md#17-maintain-this-handbook-and-the-sharepoint-copy) explains how to regenerate the Word and PDF editions for SharePoint.
+
 The public site uses Next.js App Router, TypeScript, Tailwind, Framer Motion and GSAP. Fonts and artwork are local. The public pages do not load trackers or third-party font scripts. Service examples are illustrative. No client names, proposal documents, negotiated targets, testimonials or client counts are needed to run this site.
 
 ## GitHub and VM deployment
@@ -40,11 +42,12 @@ Insights combines the built-in guides from `src/content/articles.ts` with publis
 
 Never put a portal credential in browser code.
 
-## Editing and launch
+## Editing and operations
 
 - [Page and SEO field map](docs/content.md)
+- [Contact setup and monitoring](docs/contact.md)
 - [EmpSure vacancies and articles](docs/empsure.md)
 - [Accessibility review guide](docs/accessibility.md)
 - [Original artwork and prompts](docs/artwork.md)
 
-The homepage features a curated selection from source control. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Pull the latest main branch in the other folder after pushing changes.
+The homepage takes the first three entries from the portal-first reading list, with built-in guides as fallback. Keep one source tree authoritative when editing. The htdocs copy and the original workspace are separate Git checkouts. Check local work and fetch main before switching folders.
