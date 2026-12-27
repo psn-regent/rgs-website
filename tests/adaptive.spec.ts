@@ -1,8 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-test("Wheel movement settles short sections in both directions and leaves long sections alone", async ({
-  page,
-}) => {
+async function openHome(page: Page) {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
@@ -10,27 +8,110 @@ test("Wheel movement settles short sections in both directions and leaves long s
   await expect(page.locator("#service-statement")).toHaveAttribute(
     "data-pinned",
   );
+  await page.mouse.move(65, 435);
+}
+
+test("One small wheel step advances one screen, even into a long section", async ({
+  page,
+}) => {
+  await openHome(page);
   const position = () => page.evaluate(() => window.scrollY);
-  await page.mouse.wheel(0, 710);
+  await page.mouse.wheel(0, 45);
   await expect.poll(position).toBe(900);
-  await page.mouse.wheel(0, -710);
+  await page.mouse.wheel(0, -45);
   await expect.poll(position).toBe(0);
 
-  // A pause shortly before a long directory must not pull it into place.
   await page
     .locator(".explorer")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await page.mouse.wheel(0, 55);
+  const list = page.locator("#services");
+  await expect
+    .poll(() =>
+      list.evaluate((el) => Math.round(el.getBoundingClientRect().top)),
+    )
+    .toBe(0);
   const start = await position();
-  await page.mouse.wheel(0, 710);
-  await expect.poll(position).toBe(start + 710);
-  await page.waitForTimeout(550);
-  expect(await position()).toBe(start + 710);
+  await page.mouse.wheel(0, 170);
+  await expect.poll(position).toBe(start + 170);
+  await page.waitForTimeout(600);
+  expect(await position()).toBe(start + 170);
+});
 
+test("The fading tail of one trackpad flick cannot advance two sections", async ({
+  page,
+}) => {
+  await openHome(page);
+  await page.evaluate(async () => {
+    // Keep sending tiny deltas for half a second after the first landing.
+    // A fixed cooldown alone would treat the tail as a new scroll.
+    const flick = (deltaY: number) =>
+      document.body.dispatchEvent(
+        new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY }),
+      );
+    flick(85);
+    let landed = 0;
+    const deadline = performance.now() + 3000;
+    while (performance.now() < deadline) {
+      await new Promise(requestAnimationFrame);
+      if (!landed && scrollY === 900) landed = performance.now();
+      if (landed && performance.now() - landed > 500) break;
+      flick(1);
+    }
+  });
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(900);
+  await page.mouse.wheel(0, 60);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1800);
+});
+
+test("Long sections hand over near their edges without skipping the scroll reveal", async ({
+  page,
+}) => {
+  await openHome(page);
+  const statement = page.locator("#service-statement");
+  const edges = await statement.evaluate((el) => {
+    const bounds = el.getBoundingClientRect();
+    return {
+      top: Math.round(bounds.top + scrollY),
+      bottom: Math.round(bounds.bottom + scrollY),
+    };
+  });
+  const position = () => page.evaluate(() => window.scrollY);
+  const move = (top: number) =>
+    page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+  await move(edges.top - 900 - 135);
+  await page.mouse.wheel(0, 105);
+  await expect.poll(position).toBe(edges.top);
+  await page.mouse.wheel(0, 215);
+  await expect.poll(position).toBe(edges.top + 215);
+
+  await move(edges.bottom - 900 - 55);
+  await page.mouse.wheel(0, 25);
+  await expect.poll(position).toBe(edges.bottom - 900 - 30);
+  await page.waitForTimeout(600);
+  expect(await position()).toBe(edges.bottom - 900 - 30);
+  await page.mouse.wheel(0, 90);
+  await expect.poll(position).toBe(edges.bottom);
+
+  // Returning to a long section shows its last screen.
+  await page.mouse.wheel(0, -90);
+  await expect.poll(position).toBe(edges.bottom - 900);
+});
+
+test("A scroll transition can reverse and reduced motion leaves the wheel native", async ({
+  page,
+}) => {
+  await openHome(page);
+  const position = () => page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 80);
+  await expect.poll(position, { intervals: [30, 40, 60] }).toBeGreaterThan(100);
+  await page.mouse.wheel(0, -90);
+  await expect.poll(position).toBe(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("#service-statement")).not.toHaveAttribute(
     "data-pinned",
   );
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.mouse.wheel(0, 710);
   await expect.poll(position).toBe(710);
   await page.waitForTimeout(550);

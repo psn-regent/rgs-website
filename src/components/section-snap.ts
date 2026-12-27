@@ -1,80 +1,170 @@
-// Finish a wheel or touch gesture only when the next panel is mostly in view.
-// Native proximity can pull a small wheel step back to its starting point.
+// These are the page-level sections, including wrappers for service chapters
+// and articles. Cards, the contact strip in the footer and the footer itself
+// aren't scroll destinations.
+const sections = [
+  "main > section",
+  "main > .section",
+  "main > div:not(.service-page) > .section",
+  ".service-page > section",
+  ".service-page > .section",
+  ".service-page > div > .section",
+  "main > article > div",
+].join(",");
+
+function nextScreen(direction: number) {
+  const height = document.documentElement.clientHeight;
+  const panels = document.querySelectorAll(sections);
+  // Read live positions so expanded answers, font changes and the pinned
+  // statement count towards the length of the section we're leaving.
+  const first = direction > 0 ? 1 : panels.length - 1;
+  for (let i = first; i > 0 && i < panels.length; i += direction) {
+    const below = panels[i];
+    const boundary = below.getBoundingClientRect().top;
+    const distance = direction > 0 ? boundary : height - boundary;
+    if (distance <= 1 || distance > height + 64) continue;
+
+    const current = direction > 0 ? panels[i - 1] : below;
+    const box = current.getBoundingClientRect();
+    if (box.height < height - 2) continue;
+    // Let the scroll-driven reading panel complete its entire reveal.
+    const margin =
+      box.height <= height + 1 || current.hasAttribute("data-pinned")
+        ? 1
+        : Math.min(height * 0.07, 64);
+    if (distance > height + margin) continue;
+    // When going back, land at the bottom of a tall chapter, not its start.
+    return direction * distance;
+  }
+  return 0;
+}
+
+function ignore(event: Event) {
+  if (window.visualViewport && window.visualViewport.scale !== 1) return true;
+  if (event.defaultPrevented || document.querySelector("dialog[open]"))
+    return true;
+  if (!(event.target instanceof Element)) return false;
+  if (event.target.closest("textarea,select,dialog,.nav-panel")) return true;
+  // Leave internally scrolling menus and indexes in control of their own input.
+  const nav = event.target.closest("nav");
+  return (
+    !!nav &&
+    nav.scrollHeight > nav.clientHeight + 1 &&
+    /auto|scroll/.test(getComputedStyle(nav).overflowY)
+  );
+}
+
 export function enableSectionSnap() {
-  let timer = 0;
-  let direction = 0;
-  let touchOrigin = 0;
-  let touching = false;
+  let frame = 0;
+  let glide = 0;
+  let lastWheel = 0;
+  let lastSpeed = 0;
+  let tailUntil = 0;
+  let nativeDirection = 0;
+  let nativeUntil = 0;
+  let touch: Touch | undefined;
 
   function cancel() {
-    window.clearTimeout(timer);
-    direction = 0;
-    touching = false;
+    cancelAnimationFrame(frame);
+    frame = glide = nativeDirection = tailUntil = 0;
+    touch = undefined;
   }
 
-  function settle() {
-    const travel = direction;
-    cancel();
-    if (!travel || document.querySelector("dialog[open]")) return;
-    const height = document.documentElement.clientHeight;
-    if (window.visualViewport && window.visualViewport.scale !== 1) return;
-
-    // Measure after the gesture so reflow, expanded answers and the pinned
-    // statement all count at their current height. Never target the footer.
-    const panels = document.querySelectorAll(
-      "main > section, main > .section, main > div:not(.service-page) > .section, " +
-        ".service-page > section, .service-page > .section, .service-page > div > .section, main > article > div",
-    );
-    for (const panel of panels) {
-      const box = panel.getBoundingClientRect();
-      const distance = travel * box.top;
-      if (distance <= 1 || distance > height * 0.38) continue;
-      if (Math.abs(box.height - height) < 1) {
-        window.scrollBy({ top: box.top, behavior: "smooth" });
-      }
-      break;
+  function advance(direction: number) {
+    const distance = nextScreen(direction);
+    if (!distance) return false;
+    nativeDirection = 0;
+    glide = direction;
+    const from = window.scrollY;
+    const start = performance.now();
+    const duration =
+      260 + 280 * Math.min(1, Math.abs(distance) / window.innerHeight);
+    function move(now: number) {
+      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const eased = t * t * (3 - 2 * t);
+      window.scrollTo({ top: from + distance * eased, behavior: "instant" });
+      frame = t < 1 ? requestAnimationFrame(move) : 0;
+      if (!frame) tailUntil = now + 230;
     }
+    frame = requestAnimationFrame(move);
+    return true;
   }
 
-  function schedule() {
-    if (!direction || touching) return;
-    window.clearTimeout(timer);
-    timer = window.setTimeout(settle, 140);
-  }
   function wheel(event: WheelEvent) {
     if (
       event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-      (event.target instanceof Element &&
-        event.target.closest("textarea,select,dialog"))
+      !event.cancelable ||
+      ignore(event)
     ) {
       cancel();
       return;
     }
-    // A passive wheel event can arrive after the compositor has scrolled.
-    direction = Math.sign(event.deltaY);
-    schedule();
+    const direction = Math.sign(event.deltaY);
+    const now = performance.now();
+    // Absorb the low-speed tail of a trackpad flick without imposing a
+    // cooldown on the next wheel step. Reversing direction always interrupts.
+    const speed = Math.abs(event.deltaY);
+    const gap = now - lastWheel;
+    if (speed < lastSpeed && gap < 120) tailUntil = now + 230;
+    const tail =
+      event.deltaMode === 0 &&
+      (speed <= 3
+        ? gap < 240
+        : gap < 120 && now < tailUntil && speed < 32 && speed <= lastSpeed + 1);
+    lastWheel = now;
+    lastSpeed = speed;
+    if (glide === direction && (frame || tail)) {
+      event.preventDefault();
+      return;
+    }
+    cancel();
+    if (advance(direction)) {
+      event.preventDefault();
+      return;
+    }
+    // In a long section the browser owns scrolling. Check again as the
+    // native movement crosses the boundary, even for a single wheel notch.
+    nativeDirection = direction;
+    nativeUntil = now + 180;
   }
+
+  function onScroll() {
+    if (nativeDirection && performance.now() < nativeUntil)
+      advance(nativeDirection);
+  }
+
   function start(event: TouchEvent) {
     cancel();
-    if (event.touches.length === 1) {
-      touching = true;
-      touchOrigin = window.scrollY;
-    }
+    if (event.touches.length === 1 && !ignore(event)) touch = event.touches[0];
   }
-  function end() {
-    if (!touching) return;
-    direction = Math.sign(window.scrollY - touchOrigin);
-    touching = false;
-    schedule();
+
+  function end(event: TouchEvent) {
+    if (!touch || !event.changedTouches.length) return;
+    const finger = event.changedTouches[0];
+    const dy = touch.clientY - finger.clientY;
+    const dx = touch.clientX - finger.clientX;
+    touch = undefined;
+    if (Math.abs(dy) < 14 || Math.abs(dy) <= Math.abs(dx) || ignore(event))
+      return;
+    // Keep dragging native and finish a vertical swipe only after release.
+    const direction = Math.sign(dy);
+    if (advance(direction)) {
+      if (event.cancelable) event.preventDefault();
+    } else {
+      nativeDirection = direction;
+      nativeUntil = performance.now() + 400;
+    }
   }
 
   const controller = new AbortController();
   const options = { passive: true, signal: controller.signal };
-  window.addEventListener("wheel", wheel, options);
-  window.addEventListener("scroll", schedule, options);
+  window.addEventListener("wheel", wheel, { ...options, passive: false });
+  window.addEventListener("scroll", onScroll, options);
   window.addEventListener("touchstart", start, options);
-  window.addEventListener("touchend", end, options);
+  window.addEventListener("touchend", end, { ...options, passive: false });
   for (const type of [
     "touchcancel",
     "keydown",
@@ -83,6 +173,8 @@ export function enableSectionSnap() {
     "focusin",
     "popstate",
     "hashchange",
+    "resize",
+    "pagehide",
   ]) {
     window.addEventListener(type, cancel, options);
   }
