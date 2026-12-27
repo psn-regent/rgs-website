@@ -102,6 +102,48 @@ test("The booking sample reflows without splitting its title or covering the cap
   }
 });
 
+test("The nine service icons animate in place on hover or keyboard focus and respect reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".pointer-light")).toBeAttached();
+  const rows = page.locator("#services .service-band a");
+  await expect(rows).toHaveCount(9);
+  for (const row of await rows.all()) {
+    await page.mouse.move(5, 150);
+    await row.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const art = row.locator("img");
+    await art.evaluate((img: HTMLImageElement) => img.decode());
+    await row.hover();
+    const layer = row.locator("canvas");
+    await expect(layer).toBeVisible();
+    await expect(row.locator(".glass")).toHaveCSS("transform", "none");
+    expect(
+      await layer.evaluate((el: HTMLCanvasElement) => {
+        const icon = el.parentElement!.querySelector("img")!;
+        return (
+          el.width === icon.naturalWidth &&
+          el.clientWidth === icon.clientWidth &&
+          el.clientHeight === icon.clientHeight
+        );
+      }),
+    ).toBe(true);
+  }
+  await expect(page.locator(".service-band canvas:visible")).toHaveCount(0);
+  await page.mouse.move(5, 150);
+  await rows.nth(7).focus();
+  await page.keyboard.press("Tab");
+  await expect(rows.last()).toBeFocused();
+  await expect(rows.last().locator("canvas")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".pointer-light")).toHaveCount(0);
+  await rows.first().hover();
+  await expect(page.locator(".service-band canvas:visible")).toHaveCount(0);
+});
+
 test("The project, case and system controls expose one stage at a time", async ({
   page,
 }) => {

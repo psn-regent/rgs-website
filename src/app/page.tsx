@@ -4,10 +4,11 @@ import { readingList } from "@/lib/publications";
 import { Journey, Explorer } from "@/components/explorers";
 import { Approach, PostGrid, Questions } from "@/components/chapters";
 import { articles } from "@/content/articles";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { home, number } from "@/content/site";
 import { services } from "@/content/services";
-import { Art, Enquire } from "@/components/ui";
+import { Enquire } from "@/components/ui";
+import { ServiceRow } from "@/components/service-row";
 import { Hero } from "@/components/hero";
 import { ServiceStatement } from "@/components/service-statement";
 import { meta } from "@/lib/seo";
@@ -34,19 +35,15 @@ export default function Home() {
         </div>
         <div>
           {services.map((s, i) => (
-            <section key={s.slug} className="service-band" data-reveal>
-              <Link href={"/services/" + s.slug}>
-                <span className="index" aria-hidden="true">
-                  {number(i)}
-                </span>
-                <Art image={s.image} />
-                <h3>{s.name}</h3>
-                <p>{s.summary}</p>
-                <span className="circle">
-                  <ArrowUpRight />
-                </span>
-              </Link>
-            </section>
+            <ServiceRow
+              key={s.slug}
+              index={number(i)}
+              slug={s.slug}
+              name={s.name}
+              summary={s.summary}
+              image={s.image}
+              layout={s.layout}
+            />
           ))}
         </div>
       </section>

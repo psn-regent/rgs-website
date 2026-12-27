@@ -758,9 +758,6 @@ dialog h2 {
   width: min(100%, 11rem);
   margin: auto;
 }
-.service-band a:hover .glass {
-  transform: translateY(-6px) rotate(-5deg) scale(1.08);
-}
 .service-band a:hover .circle svg {
   transform: rotate(45deg);
 }
