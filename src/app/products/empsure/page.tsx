@@ -1,8 +1,8 @@
+import { AccordionItem } from "@/components/accordion-item";
 import { Highlights } from "@/components/highlights";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Plus,
   UsersRound,
   CalendarDays,
   ReceiptText,
@@ -183,14 +183,18 @@ export default function EmpSure() {
         </div>
         <div data-reveal>
           {areas.map(([title, body], i) => (
-            <details name="page-accordion" key={title} open={i === 0}>
-              <summary>
-                <span className="index">{number(i)}</span>
-                {title}
-                <Plus size={21} />
-              </summary>
+            <AccordionItem
+              key={title}
+              initialOpen={i === 0}
+              label={
+                <>
+                  <span className="index">{number(i)}</span>
+                  {title}
+                </>
+              }
+            >
               <p>{body}</p>
-            </details>
+            </AccordionItem>
           ))}
         </div>
       </section>

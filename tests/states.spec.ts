@@ -373,6 +373,23 @@ test("The globe turns by drag or keyboard and resets without changing slides", a
   await expect.poll(difference).toBeGreaterThan(5);
   await globe.press("Home");
   await expect.poll(difference).toBeLessThan(2);
+
+  // With motion enabled a drag settles back on both routes by itself.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".pointer-light")).toBeAttached();
+  await page.mouse.move(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.25,
+    bounds.y + bounds.height * 0.55,
+    { steps: 6 },
+  );
+  await page.mouse.up();
+  await expect.poll(difference).toBeGreaterThan(5);
+  await expect.poll(difference, { timeout: 8500 }).toBeLessThan(2);
   await expect(page.locator(".hero").getByRole("status")).toContainText(
     "1 of 3",
   );

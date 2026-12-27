@@ -9,7 +9,8 @@ import { Review } from "./review";
 import { articles } from "@/content/articles";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Plus, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { AccordionItem } from "@/components/accordion-item";
 import { Enquire } from "@/components/ui";
 import { services, serviceBySlug } from "@/content/services";
 import { site } from "@/content/site";
@@ -105,13 +106,9 @@ export default async function Detail({
           <section data-reveal>
             <h2>Common questions</h2>
             {s.faq.map(([question, answer]) => (
-              <details name="page-accordion" key={question}>
-                <summary>
-                  {question}
-                  <Plus />
-                </summary>
+              <AccordionItem key={question} label={question}>
                 <p>{answer}</p>
-              </details>
+              </AccordionItem>
             ))}
           </section>
         </div>

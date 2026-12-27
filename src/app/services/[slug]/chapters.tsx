@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AccordionItem } from "@/components/accordion-item";
 import { Crumbs, Art } from "@/components/ui";
 import { PlatformLink } from "./platforms";
 import { ChapterTrack } from "./chapter-track";
@@ -320,14 +321,18 @@ export function Capabilities({ s }: { s: Service }) {
           </div>
           <div>
             {s.scope.map(([name, body], i) => (
-              <details name="page-accordion" key={name} open={i === 0}>
-                <summary>
-                  <span className="index">{number(i)}</span>
-                  {name}
-                  <Plus size={22} />
-                </summary>
+              <AccordionItem
+                key={name}
+                initialOpen={i === 0}
+                label={
+                  <>
+                    <span className="index">{number(i)}</span>
+                    {name}
+                  </>
+                }
+              >
                 <p>{body}</p>
-              </details>
+              </AccordionItem>
             ))}
           </div>
         </section>

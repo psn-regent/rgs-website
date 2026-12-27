@@ -1,7 +1,8 @@
 import { Explorer } from "@/components/explorers";
 import { connection } from "next/server";
 import { Questions } from "@/components/chapters";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AccordionItem } from "@/components/accordion-item";
 import { vacancies } from "@/lib/vacancies";
 import { PageHead } from "@/components/ui";
 import { pages, site } from "@/content/site";
@@ -46,11 +47,7 @@ export default async function Careers() {
           <h2 className="mb-6">Open roles</h2>
           {jobs?.length ? (
             jobs.map((j) => (
-              <details name="page-accordion" key={j.id}>
-                <summary>
-                  {j.title}
-                  <Plus />
-                </summary>
+              <AccordionItem key={j.id} label={j.title}>
                 <p>
                   {j.location}
                   {j.closing &&
@@ -72,7 +69,7 @@ export default async function Careers() {
                 >
                   Ask about this role <ArrowUpRight size={18} />
                 </a>
-              </details>
+              </AccordionItem>
             ))
           ) : (
             <p className="vacancy-notice">

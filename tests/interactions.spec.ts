@@ -304,3 +304,54 @@ test("The mouse light and drifting dots respect keyboard use and motion preferen
   await expect(orbit).toHaveCount(0);
   await expect(dust).toHaveCSS("animation-name", "none");
 });
+
+test("Accordion answers move smoothly through the last part of opening and closing", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const [path, selector] of [
+    ["/services/business-process-outsourcing", ".questions details"],
+    ["/about", ".worked-example"],
+    ["/products/empsure", ".product-areas details"],
+  ]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("[data-arrival]")).toBeHidden();
+    const item = page.locator(selector).first();
+    await item.locator("summary").focus();
+    // Sample both directions midway and just before completion. Stretch
+    // time and start at the sample point so slow CI frames cannot skip it.
+    const samples = await item.evaluate(async (el) => {
+      const height = () => el.getBoundingClientRect().height;
+      const results = [];
+      for (const fraction of [0.5, 0.5, 0.99, 0.99]) {
+        const style = document.createElement("style");
+        style.textContent = `details[name]::details-content {
+          transition-duration: 1000s !important;
+          transition-delay: -${1000 * fraction}s !important;
+          transition-timing-function: linear !important;
+        }`;
+        document.head.append(style);
+        const before = height();
+        el.querySelector("summary")!.click();
+        // Chrome resolves the native disclosure's new visibility on the next frame.
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const during = height();
+        style.textContent =
+          "details[name]::details-content { transition: none !important; }";
+        const after = height();
+        style.remove();
+        results.push({ fraction, before, during, after });
+      }
+      return results;
+    });
+    for (const { fraction, before, during, after } of samples) {
+      expect(Math.abs(after - before), path).toBeGreaterThan(10);
+      expect((during - before) / (after - before), path).toBeCloseTo(
+        fraction,
+        2,
+      );
+    }
+  }
+});

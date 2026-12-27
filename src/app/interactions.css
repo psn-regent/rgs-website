@@ -61,7 +61,7 @@
   border-color: #6ebbbc;
   box-shadow: 0 18px 46px -22px #09497255;
 }
-.highlights:has([open]) article {
+.highlights article:has(.worked-example) {
   align-self: start;
 }
 .emblem {
@@ -372,30 +372,36 @@ details[open] summary svg {
 details[open] summary svg {
   transform: rotate(135deg);
 }
-details[name] > p,
-details[name] > a {
+/* Keep every margin inside a single grid row for the full transition,
+   including the final frame and the closing animation. */
+.accordion-body {
+  min-height: 0;
+  overflow: hidden;
+}
+.accordion-body > p,
+.accordion-body > a {
   margin: 0 clamp(1rem, 1.6vw, 1.7rem) 1.35rem;
 }
-details[name] > p {
+.accordion-body > p {
   max-width: none;
   line-height: 1.7;
 }
-details[open] > p {
-  animation: enter 0.36s ease-out both;
-}
 details[name]::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  block-size: 0;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  transition:
-    block-size 0.36s cubic-bezier(0.2, 0.72, 0.34, 1),
-    opacity 0.26s,
-    content-visibility 0.36s allow-discrete;
 }
 details[name][open]::details-content {
-  block-size: auto;
+  grid-template-rows: 1fr;
   opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) details[name]::details-content {
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.35, 0, 0.2, 1),
+      opacity 0.3s ease,
+      content-visibility 0.4s allow-discrete;
+  }
 }
 details.worked-example,
 details.worked-example[open] {
@@ -411,7 +417,7 @@ details.worked-example[open] {
   color: var(--blue);
   font-size: 1rem;
 }
-.worked-example[open] > p {
+.worked-example .accordion-body > p {
   margin: 1rem 0 0;
   border-left: 2px solid var(--accent);
   padding-left: 1rem;

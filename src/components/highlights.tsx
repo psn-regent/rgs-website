@@ -1,4 +1,5 @@
-import { ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import { AccordionItem } from "./accordion-item";
 import Link from "next/link";
 import { number } from "@/content/site";
 import { Flow } from "./currents";
@@ -60,14 +61,17 @@ export function Highlights({ items }: { items: Highlight[] }) {
             <h3>{item.title}</h3>
             <p>{item.body}</p>
             {"example" in item ? (
-              <details name="page-accordion" className="worked-example">
-                <summary>
-                  See an example
-                  <span className="sr-only"> of {item.title}</span>
-                  <Plus aria-hidden />
-                </summary>
+              <AccordionItem
+                className="worked-example"
+                label={
+                  <>
+                    See an example
+                    <span className="sr-only"> of {item.title}</span>
+                  </>
+                }
+              >
                 <p>{item.example}</p>
-              </details>
+              </AccordionItem>
             ) : (
               <Link className="text-link" href={item.href}>
                 {item.label}

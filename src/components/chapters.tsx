@@ -1,11 +1,6 @@
+import { AccordionItem } from "./accordion-item";
 import { Highlights } from "@/components/highlights";
-import {
-  ArrowUpRight,
-  Clock3,
-  CheckCheck,
-  MessagesSquare,
-  Plus,
-} from "lucide-react";
+import { ArrowUpRight, Clock3, CheckCheck, MessagesSquare } from "lucide-react";
 import Link from "next/link";
 import { Art } from "./ui";
 import type { Article } from "@/content/articles";
@@ -110,13 +105,9 @@ export function Questions({
       </div>
       <div>
         {items.map(([q, a], i) => (
-          <details name="page-accordion" key={q} open={i === 0}>
-            <summary>
-              {q}
-              <Plus />
-            </summary>
+          <AccordionItem key={q} label={q} initialOpen={i === 0}>
             <p>{a}</p>
-          </details>
+          </AccordionItem>
         ))}
       </div>
     </section>

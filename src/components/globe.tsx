@@ -1,13 +1,24 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import coast from "@/content/land.json";
+import { usePreferences } from "./experience";
 import styles from "./globe.module.css";
 
 type Point = [number, number, number];
 const rad = Math.PI / 180;
 const home = [37, 23] as const;
+const limitLatitude = (lat: number) => Math.max(-88, Math.min(88, lat));
+type Drag = {
+  id: number;
+  x: number;
+  y: number;
+  time: number;
+  vx: number;
+  vy: number;
+};
 function sphere(lon: number, lat: number): Point {
   const r = Math.cos(lat * rad);
   return [
@@ -222,26 +233,95 @@ function draw(canvas: HTMLCanvasElement, longitude: number, latitude: number) {
 }
 
 export function Globe() {
+  const { reduce } = usePreferences();
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<{ lon: number; lat: number }>({
     lon: home[0],
     lat: home[1],
   });
-  const drag = useRef<{ x: number; y: number; id: number } | null>(null);
+  const drag = useRef<Drag | null>(null);
+  const motion = useRef<gsap.core.Timeline | null>(null);
   const frame = useRef(0);
 
+  function stopMotion() {
+    motion.current?.kill();
+    motion.current = null;
+  }
+
+  function paint() {
+    if (canvas.current)
+      draw(canvas.current, view.current.lon, view.current.lat);
+  }
+
   function turn(lon: number, lat: number) {
-    view.current = { lon: lon % 360, lat: Math.max(-88, Math.min(88, lat)) };
+    stopMotion();
+    view.current = { lon: lon % 360, lat: limitLatitude(lat) };
     if (!frame.current)
       frame.current = requestAnimationFrame(() => {
         frame.current = 0;
-        if (canvas.current)
-          draw(canvas.current, view.current.lon, view.current.lat);
+        paint();
       });
   }
+
+  function release(pointerId: number, time: number) {
+    const last = drag.current;
+    if (!last || last.id !== pointerId) return;
+    drag.current = null;
+    if (reduce) return;
+
+    // A pause before letting go removes momentum. Cap even a fast flick
+    // at 22 degrees, preserving the direction of a diagonal drag.
+    const speed = Math.hypot(last.vx, last.vy);
+    const drift =
+      Math.min(22, speed * 200) *
+      Math.exp(-Math.max(0, time - last.time - 24) / 45);
+    const scale = speed > 0 ? drift / speed : 0;
+    const current = view.current;
+    const lon = current.lon + last.vx * scale;
+    const lat = limitLatitude(current.lat + last.vy * scale);
+    // Return via the nearest equivalent longitude, even across the date line.
+    const target = home[0] + 360 * Math.round((lon - home[0]) / 360);
+    if (!speed && current.lon === target && current.lat === home[1]) return;
+
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        motion.current = null;
+        current.lon = home[0];
+        current.lat = home[1];
+        paint();
+      },
+    });
+    motion.current = timeline;
+    if (drift > 0.05) {
+      timeline.to(current, {
+        lon,
+        lat,
+        duration: 0.8,
+        ease: "power3.out",
+        onUpdate: paint,
+      });
+    }
+    timeline.to(
+      current,
+      {
+        lon: target,
+        lat: home[1],
+        duration: 1.55,
+        ease: "power2.inOut",
+        onUpdate: paint,
+      },
+      3.2,
+    );
+  }
+
   function step(by: number) {
     turn(view.current.lon + by, view.current.lat);
   }
+  useEffect(() => {
+    if (reduce) stopMotion();
+    return stopMotion;
+  }, [reduce]);
+
   useEffect(() => {
     const el = canvas.current!;
     function render() {
@@ -298,22 +378,36 @@ export function Globe() {
           }}
           onPointerDown={(e) => {
             if (e.button !== 0 || !e.isPrimary) return;
+            stopMotion();
             e.currentTarget.setPointerCapture(e.pointerId);
-            drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+            drag.current = {
+              id: e.pointerId,
+              x: e.clientX,
+              y: e.clientY,
+              time: e.timeStamp,
+              vx: 0,
+              vy: 0,
+            };
           }}
-          onLostPointerCapture={() => {
-            drag.current = null;
+          onPointerUp={(e) => release(e.pointerId, e.timeStamp)}
+          onLostPointerCapture={(e) => {
+            if (drag.current?.id === e.pointerId) drag.current = null;
           }}
           onPointerMove={(e) => {
             const p = drag.current;
             if (!p || p.id !== e.pointerId) return;
             const ratio = 165 / e.currentTarget.clientWidth;
-            turn(
-              view.current.lon - (e.clientX - p.x) * ratio,
-              view.current.lat + (e.clientY - p.y) * ratio,
-            );
+            const dx = (p.x - e.clientX) * ratio;
+            const dy = (e.clientY - p.y) * ratio;
+            const elapsed = Math.max(5, e.timeStamp - p.time);
+            // Smooth recent angular velocity in degrees per millisecond.
+            const weight = 1 - Math.exp(-elapsed / 45);
+            p.vx += (dx / elapsed - p.vx) * weight;
+            p.vy += (dy / elapsed - p.vy) * weight;
+            turn(view.current.lon + dx, view.current.lat + dy);
             p.x = e.clientX;
             p.y = e.clientY;
+            p.time = e.timeStamp;
           }}
         />
       </div>
