@@ -21,6 +21,8 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
   const xml = await (await request.get("/sitemap.xml")).text();
   expect(xml).not.toContain("/studio");
   const titles = new Set<string>();
+  const targets = new Set<string>();
+  const linksByPage = new Map<string, string[]>();
   for (const path of paths) {
     const res = await page.goto(path);
     expect(res?.status(), path).toBe(200);
@@ -41,20 +43,15 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
         ?.length,
     ).toBeGreaterThan(40);
 
-    const broken = await page.evaluate(
-      (paths) =>
-        Array.from(document.links)
-          .map((a) => new URL(a.href))
-          .filter(
-            (a) =>
-              a.origin === location.origin &&
-              (!paths.includes(a.pathname) ||
-                (a.hash && !document.getElementById(a.hash.slice(1)))),
-          )
-          .map((a) => a.href),
-      paths,
-    );
-    expect.soft(broken, path).toEqual([]);
+    const { ids, links } = await page.evaluate(() => ({
+      ids: Array.from(document.querySelectorAll("[id]"), (node) => node.id),
+      links: Array.from(document.links, (a) => new URL(a.href))
+        .filter((url) => url.origin === location.origin)
+        .map((url) => url.pathname + decodeURIComponent(url.hash)),
+    }));
+    targets.add(path);
+    for (const id of ids) targets.add(path + "#" + id);
+    linksByPage.set(path, links);
     const axe = await new AxeBuilder({ page })
       .withTags([
         "wcag2a",
@@ -76,6 +73,15 @@ test("Public pages, canonical metadata, links and WCAG rules", async ({
             .map((n) => n.target.join(",") + " " + n.failureSummary)
             .join(" "),
       );
+  }
+  // A fragment on a cross-page link belongs to the destination document.
+  for (const [source, links] of linksByPage) {
+    expect
+      .soft(
+        links.filter((link) => !targets.has(link)),
+        source,
+      )
+      .toEqual([]);
   }
   expect(errors).toEqual([]);
 });
