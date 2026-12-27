@@ -7,7 +7,7 @@ import styles from "./delivery.module.css";
 
 export function Review({ review }: { review: Delivery["review"] }) {
   const [active, select] = useState(0);
-  const [name, , explanation, next] = review.views[active];
+  const [name, value, explanation, next] = review.views[active];
   return (
     <section className="tint" aria-labelledby="review-title">
       <div className={`wrap section ${styles.compare}`}>
@@ -45,6 +45,9 @@ export function Review({ review }: { review: Delivery["review"] }) {
         <div className={styles.readout} data-reveal>
           <div id="measure-explained" aria-live="polite" aria-atomic="true">
             <div key={name} className={styles.result}>
+              <p className={styles.ratio}>
+                <strong>{value}</strong> of {review.total}
+              </p>
               <h3>{name}</h3>
               <p>{explanation}</p>
               <div className={styles.action}>

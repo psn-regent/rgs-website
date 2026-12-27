@@ -48,6 +48,7 @@ test("Pointer movement respects the reader’s motion preference", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator(".pointer-light")).toBeAttached();
+  await page.getByRole("button", { name: "Next slide" }).click();
   await page.mouse.move(800, 400);
   await page.mouse.move(1200, 100, { steps: 8 });
   await expect
@@ -327,4 +328,52 @@ test("Clock controls work independently of decorative motion preferences", async
   await expect.poll(moving).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(moving).toBe(0);
+});
+
+test("The globe turns by drag or keyboard and resets without changing slides", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const globe = page.locator(".hero canvas");
+  await expect(globe).toBeVisible();
+  await expect
+    .poll(() => globe.evaluate((e: HTMLCanvasElement) => e.width))
+    .toBeGreaterThan(300);
+  // A canvas can change rasterisation backend. Compare the visible map,
+  // allowing small differences in antialiasing between identical views.
+  const frame = () =>
+    globe.evaluate((e: HTMLCanvasElement) => {
+      const sample = document.createElement("canvas");
+      sample.width = sample.height = 72;
+      const ctx = sample.getContext("2d")!;
+      ctx.drawImage(e, 0, 0, 72, 72);
+      return Array.from(ctx.getImageData(0, 0, 72, 72).data);
+    });
+  const home = await frame();
+  const bounds = (await globe.boundingBox())!;
+  await page.mouse.move(
+    bounds.x + bounds.width / 2,
+    bounds.y + bounds.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.8,
+    bounds.y + bounds.height * 0.6,
+    { steps: 6 },
+  );
+  await page.mouse.up();
+  const difference = async () =>
+    (await frame()).reduce((sum, n, i) => sum + Math.abs(n - home[i]), 0) /
+    home.length;
+  await expect.poll(difference).toBeGreaterThan(5);
+  await page.getByRole("button", { name: "Reset view of the globe" }).click();
+  await expect.poll(difference).toBeLessThan(2);
+  await globe.press("ArrowLeft");
+  await expect.poll(difference).toBeGreaterThan(5);
+  await globe.press("Home");
+  await expect.poll(difference).toBeLessThan(2);
+  await expect(page.locator(".hero").getByRole("status")).toContainText(
+    "1 of 3",
+  );
 });

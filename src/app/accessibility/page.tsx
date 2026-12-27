@@ -53,6 +53,12 @@ export default function Accessibility() {
           </p>
           <h2>Exploring the interactive sections</h2>
           <p>
+            On the first homepage slide, drag the globe or use its rotation
+            buttons. With the globe focused, press the arrow keys to turn it.
+            Press Home or select Reset view to return to the routes from Kerala
+            to London and Dubai.
+          </p>
+          <p>
             Use Tab or Shift and Tab to move between choices. Press Space to
             select a stage, choose a challenge or add an item to a brief. In the
             footer, use the arrow keys to compare local times in half-hour

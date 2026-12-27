@@ -83,6 +83,11 @@ export default function Sustainability() {
         <div data-reveal>
           <p className="kicker">Our commitment</p>
           <h2>Who benefits from the change?</h2>
+          <p>
+            Consider a supplier who needs to sign and return a form. Moving it
+            online saves paper in our office. What does the supplier now have to
+            do?
+          </p>
           <div className="field-note">
             <h3>Try the whole task on a phone</h3>
             <p>
@@ -104,6 +109,13 @@ export default function Sustainability() {
             people most affected before deciding whether a change is worth
             keeping.
           </p>
+          <div className="field-note">
+            <h3>If the connection drops</h3>
+            <p>
+              Try again on a slow connection. Can the supplier tell whether the
+              form arrived, or will they send a second copy just in case?
+            </p>
+          </div>
           <Link className="text-link" href="/accessibility">
             Accessibility at RGS <ArrowUpRight size={18} />
           </Link>
@@ -165,6 +177,14 @@ export default function Sustainability() {
               duplicate per request and uses sheets per copy, so count both
               sides of a double-sided sheet as one.
             </p>
+            <div className="field-note">
+              <h3>Before you count the saving</h3>
+              <p>
+                Follow a copy to its last reader. If they use it to approve a
+                payment, agree where they’ll find the approval record once the
+                paper copy goes.
+              </p>
+            </div>
           </div>
           <PaperEstimate />
         </div>
@@ -173,12 +193,39 @@ export default function Sustainability() {
         <div data-reveal>
           <p className="kicker">Measuring progress</p>
           <h2>How would we know it helped?</h2>
+          <table className="usage-comparison">
+            <caption>Example monthly figures</caption>
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Requests</th>
+                <td>400</td>
+                <td>300</td>
+              </tr>
+              <tr>
+                <th scope="row">Sheets used</th>
+                <td>800</td>
+                <td>600</td>
+              </tr>
+              <tr>
+                <th scope="row">Sheets per request</th>
+                <td>2</td>
+                <td>2</td>
+              </tr>
+            </tbody>
+          </table>
           <div className="field-note">
             <h3>Compare like with like</h3>
             <p>
-              Suppose paper use falls from 800 sheets to 600. If requests also
-              fall from 400 to 300, each request still takes two sheets. The
-              lower total alone tells us very little about the new form.
+              The lower total here comes from fewer requests. Each request still
+              takes two sheets. The next place to look is the extra copy made at
+              approval.
             </p>
           </div>
         </div>
@@ -210,6 +257,14 @@ export default function Sustainability() {
               One team can spot an opportunity. Another can check whether it
               works in practice.
             </p>
+            <div className="field-note">
+              <h3>A practical test for a new page</h3>
+              <p>
+                Give someone an older phone and a task, such as finding the
+                right application form. Ask where they had to wait, zoom in or
+                start again. That gives each team something concrete to improve.
+              </p>
+            </div>
             <Link href="/team" className="text-link">
               Meet our team <ArrowUpRight size={18} />
             </Link>

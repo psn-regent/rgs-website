@@ -426,14 +426,6 @@ details.worked-example[open] {
 .questions > * {
   min-width: 0;
 }
-.questions > :first-child::after {
-  content: "";
-  display: block;
-  margin-top: 1.7rem;
-  width: 5rem;
-  height: 2px;
-  background: linear-gradient(90deg, #1d969c, transparent);
-}
 html.contrast :is(details[name], .highlights article) {
   border: 2px solid currentColor;
   background: white;

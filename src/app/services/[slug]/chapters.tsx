@@ -296,6 +296,27 @@ export function Capabilities({ s }: { s: Service }) {
           <div>
             {title}
             <p>{s.overview}</p>
+            <div className="field-note">
+              {s.layout === "marketing" ? (
+                <>
+                  <h3>Before the first advert runs</h3>
+                  <p>
+                    Ask a sales colleague to follow the advert and request a
+                    demonstration. Can they tell which product the visitor saw
+                    and what the invitation promised?
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3>When a call needs a specialist</h3>
+                  <p>
+                    Agree a fallback for a busy line. A colleague who takes over
+                    should know what the caller needs, which checks are complete
+                    and when a reply is due.
+                  </p>
+                </>
+              )}
+            </div>
           </div>
           <div>
             {s.scope.map(([name, body], i) => (

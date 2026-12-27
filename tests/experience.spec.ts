@@ -168,6 +168,18 @@ test("All nine services include a specific work sample and two accessible review
   for (const s of services) {
     await page.goto("/services/" + s.slug);
     const { sample, review } = delivery[s.layout];
+    const hasCollegeClient = !["records", "bpo"].includes(s.layout);
+    await expect(main.locator("#ukcbc")).toHaveCount(hasCollegeClient ? 1 : 0);
+    if (hasCollegeClient)
+      await expect(main.locator("#ukcbc")).toContainText(
+        "UK College of Business and Computing (UKCBC)",
+      );
+    await expect(main.locator(".questions details")).toHaveCount(5);
+    expect(
+      await main
+        .locator(".questions > :first-child")
+        .evaluate((el) => getComputedStyle(el, "::after").content),
+    ).toBe("none");
     await expect(main.locator("[data-delivery] article")).toContainText(
       sample.title,
     );

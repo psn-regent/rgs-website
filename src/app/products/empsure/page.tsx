@@ -199,8 +199,13 @@ export default function EmpSure() {
           <div data-reveal>
             <p className="kicker">A closer look</p>
             <h2>Bring a real question to the demo.</h2>
+            <p>
+              Choose a handover that regularly brings people back to HR. Bring
+              the sequence of events, who should approve each step and the point
+              where people lose track.
+            </p>
             <div className="field-note">
-              <h3>A second scenario to try</h3>
+              <h3>Try changing a start date</h3>
               <p>
                 Move a new starter’s first day back by a week. Ask which
                 onboarding tasks need a new date, who can make that change and
@@ -209,11 +214,17 @@ export default function EmpSure() {
             </div>
           </div>
           <div data-reveal>
+            <h3>Follow a pending approval</h3>
             <p>
               How does a leave request move between two managers when an
               employee changes teams? Pick a situation your team knows well. We
               can walk through it with sample records, from the employee’s view
               to the manager’s next step.
+            </p>
+            <h3 className="mt-8">What to take back to HR</h3>
+            <p>
+              Keep a note of which steps already match your policy, what needs
+              configuration and which questions need a decision from your team.
             </p>
             <p>
               Tell us which process you want to see and roughly how many people

@@ -1,3 +1,4 @@
+import { ClientWork } from "./client-work";
 import { Opening, Example, Capabilities } from "./chapters";
 import { PlatformSupport } from "./platforms";
 import { Brief } from "@/components/brief";
@@ -57,6 +58,7 @@ export default async function Detail({
         {scopeFirst ? <Capabilities s={s} /> : <Example s={s} />}
         <PlatformSupport layout={s.layout} />
         {scopeFirst ? <Example s={s} /> : <Capabilities s={s} />}
+        <ClientWork layout={s.layout} />
         <Delivery practice={practice} />
         <div
           className={
@@ -72,6 +74,10 @@ export default async function Detail({
               <p>{pilot.trial}</p>
               <h3>What to review together</h3>
               <p>{pilot.review}</p>
+              <div className="field-note">
+                <h3>One more test</h3>
+                <p>{pilot.challenge}</p>
+              </div>
             </section>
             <Brief
               key={s.slug}
@@ -89,6 +95,7 @@ export default async function Detail({
             <p>{s.handover}</p>
             <div className="guide">
               <p className="kicker">Related guide</p>
+              <p>{guide.description}</p>
               <Link className="text-link" href={"/insights/" + guide.slug}>
                 {guide.title}
                 <ArrowUpRight size={20} />

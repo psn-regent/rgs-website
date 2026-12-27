@@ -49,6 +49,8 @@ export const home = {
 
 export const pages = {
   services: {
+    introduction:
+      "Start with a problem, such as an enquiry that goes unanswered. The service finder suggests where to look first. You can also browse all nine services by name.",
     title: "Technology, Digital & Business Support Services",
     h1: "Our services",
     description:
@@ -79,12 +81,15 @@ export const pages = {
       "Explore EmpSure, the people management platform from Regent Global Services for hiring, onboarding, attendance, leave and payroll.",
   },
   insights: {
+    introduction: "Choose a guide and try its checks with a colleague.",
     title: "Technology, Business & Education Insights",
     h1: "Insights",
     description:
       "Practical guides to technology, customer service, business operations and the systems behind education.",
   },
   careers: {
+    introduction:
+      "Curious about a role? Try a sample task and see how a developer, a designer and a support colleague might approach the same problem.",
     title: "Careers at RGS",
     h1: "Work with us.",
     description:
@@ -97,12 +102,16 @@ export const pages = {
       "Tell us where your team needs support. We can start with a single process, a platform issue or a busy season.",
   },
   accessibility: {
+    introduction:
+      "Reading preferences are available from the header on every page. You can combine larger text, extra spacing, high contrast and reduced motion.",
     title: "Accessibility & Reading Preferences",
     h1: "Accessibility",
     description:
       "Adjust how you read and navigate this website, learn about our accessibility work and report a barrier.",
   },
   privacy: {
+    introduction:
+      "If you’re planning to send an example, use fictional details. You can describe the problem without sharing customer records, passwords or personal documents.",
     title: "Website Privacy",
     h1: "Website privacy",
     description:

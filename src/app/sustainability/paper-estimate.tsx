@@ -35,6 +35,10 @@ export function PaperEstimate() {
         <strong>{(requests * sheets).toLocaleString("en-GB")}</strong>{" "}
         {requests * sheets === 1 ? "sheet" : "sheets"} potentially saved per
         month
+        <span className="block mt-3">
+          At the same volume for a year, that would save{" "}
+          {(requests * sheets * 12).toLocaleString("en-GB")} sheets.
+        </span>
       </output>
       <button
         type="button"

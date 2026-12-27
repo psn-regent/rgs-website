@@ -399,7 +399,15 @@ export function FollowUp() {
         <div>
           <p className="kicker">Campaign workshop</p>
           <h2>One event. Three different follow-ups.</h2>
-          <p>Choose a visitor’s next step to see how the message changes.</p>
+          <p>
+            A buyer who booked a call during a demonstration is about to get an
+            email asking them to book the same call. Which message should they
+            receive instead?
+          </p>
+          <p className="mb-5">
+            Choose what happened at the event to see a follow-up for that
+            visitor.
+          </p>
           <Choices
             name="Product demonstration outcome"
             items={outreach.map((o) => o[0])}
@@ -410,6 +418,7 @@ export function FollowUp() {
         <div aria-live="polite" className="mail-card">
           <div key={choice} className="demo-entry">
             <Icon size={30} />
+            <p className="kicker">Suggested subject</p>
             <h3>{outreach[choice][1]}</h3>
             <p>{outreach[choice][2]}</p>
             <div className="field-note">

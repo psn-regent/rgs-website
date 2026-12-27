@@ -86,6 +86,10 @@ export const services: Service[] = [
         "Can you support UK reporting cycles?",
         "Your team defines the return, reporting date and sign-off rules. We can prepare extracts, run agreed checks and return exceptions for review. Your institution approves and submits the figures.",
       ],
+      [
+        "How do you test a change to student records?",
+        "We select a few fictional student histories, including a withdrawal and a return to study. Registry staff check both the current status and the history that must remain visible after the change.",
+      ],
     ],
     related: "data-management",
   },
@@ -147,6 +151,18 @@ export const services: Service[] = [
         "Who controls academic decisions?",
         "Your academic team sets assessment rules, confirms marks and authorises publication. We configure the tools and test that they reflect those instructions.",
       ],
+      [
+        "Can you investigate a missing module?",
+        "We compare the student’s enrolment dates, the last update from the student system and the visibility settings on the course. The result tells us which team can restore access.",
+      ],
+      [
+        "How do you protect work from a previous term?",
+        "We agree what tutors need to carry forward and test a rollover on a copy. We check that the new cohort sees the learning materials and that earlier submissions stay with the right group.",
+      ],
+      [
+        "What can tutors check before an assessment opens?",
+        "We can rehearse the submission from a learner’s view, then check how a marker receives it. We include an agreed extension so the team can see which deadline each learner gets.",
+      ],
     ],
     related: "student-management-systems",
   },
@@ -199,6 +215,18 @@ export const services: Service[] = [
       [
         "How would remote access work?",
         "Before live processing, we agree which records and actions staff need, who approves access and how concerns are escalated. Your team reviews data handling arrangements and grants access through approved systems.",
+      ],
+      [
+        "What if an application is incomplete?",
+        "We compare the evidence with your checklist and send one clear request for what’s missing. When the applicant replies, we update the existing case so a colleague can pick it up.",
+      ],
+      [
+        "How do you handle an unusual qualification?",
+        "We record the evidence provided, flag the specific entry requirement in question and refer it to the person you designate. Your admissions team makes the judgement.",
+      ],
+      [
+        "What can we see during a busy intake?",
+        "We can group open cases by deadline, age and reason for delay. That helps you distinguish applications awaiting evidence from those ready for an admissions decision.",
       ],
     ],
     related: "data-management",
@@ -261,6 +289,18 @@ export const services: Service[] = [
         "Do you merge duplicate entries automatically?",
         "We agree which matches are safe to process. If the evidence is incomplete, the two records stay separate until your nominated owner decides.",
       ],
+      [
+        "Why might two reports show different totals?",
+        "A monthly sales report may count invoices issued while finance counts payments received. We agree the date, unit and exclusions, then trace a small sample back to source.",
+      ],
+      [
+        "How can we test a report before it replaces ours?",
+        "Run both versions for the same closed period. We list differences by cause and ask the report owner to approve the figures and definitions before the team switches.",
+      ],
+      [
+        "What happens when a source file changes?",
+        "We check the incoming columns and formats against the agreed structure. A changed field goes back for review before it can silently alter a published total.",
+      ],
     ],
     related: "customer-support",
   },
@@ -313,6 +353,18 @@ export const services: Service[] = [
       [
         "What if someone needs to be on site?",
         "Before support starts, we identify your local contacts and suppliers. We record what has already been checked and coordinate the next visit with them.",
+      ],
+      [
+        "How do you decide what needs attention first?",
+        "We agree priorities with you. A fault that stops a whole branch trading needs a different response from a printer issue with a working alternative. We also take time-critical work into account.",
+      ],
+      [
+        "Who keeps colleagues informed during an outage?",
+        "We agree who sends updates and when the next one is due. Each update covers the impact, any safe workaround and when people can expect to hear more.",
+      ],
+      [
+        "How do you confirm a fix has worked?",
+        "We ask someone affected to repeat the original task, such as opening a shared file from a branch office. We record the result and any follow-up work in the ticket.",
       ],
     ],
     related: "customer-support",
@@ -367,6 +419,18 @@ export const services: Service[] = [
         "What happens when the answer is unclear?",
         "The colleague checks the approved guidance, records the unresolved point and refers it to the person you nominate. The caller gets a realistic time for the next update.",
       ],
+      [
+        "How do you prepare for calls about our services?",
+        "We turn your common enquiries, opening hours and referral rules into a call guide. We rehearse a few difficult examples with your team before taking calls.",
+      ],
+      [
+        "What if the person a caller needs is unavailable?",
+        "We follow your callback procedure, check the best way to respond and record the reason for the call. We only offer a timescale your team has agreed to meet.",
+      ],
+      [
+        "Can we learn from repeat enquiries?",
+        "Yes. We can group calls by topic and look for patterns, such as customers ringing to clarify a delivery message. Your team can then update that message and compare subsequent calls.",
+      ],
     ],
     related: "data-management",
   },
@@ -419,6 +483,18 @@ export const services: Service[] = [
       [
         "Can our team maintain the content?",
         "We plan which fields editors need to change, how publishing should work and what should remain consistent across pages.",
+      ],
+      [
+        "What happens to links when we move to a new site?",
+        "We match existing addresses to their new destinations and test redirects, including links in campaigns and documents. We flag any pages that need a decision before launch.",
+      ],
+      [
+        "How will you check a form works on mobile?",
+        "We complete a test enquiry on a small screen, deliberately make a mistake and correct it. We then check the confirmation and confirm that the right team received the enquiry.",
+      ],
+      [
+        "Can accessibility be part of the design review?",
+        "Yes. We review the reading order, contrast and keyboard journey while changes are still easy to make. Before launch, we check the working pages with your agreed assistive technologies.",
       ],
     ],
     related: "digital-marketing",
@@ -473,6 +549,18 @@ export const services: Service[] = [
         "Can we start with creative work alone?",
         "A launch kit, a landing page or a set of campaign templates can be scoped independently. We agree formats and handover files before design begins.",
       ],
+      [
+        "Who signs off the campaign before launch?",
+        "You nominate the approver for copy, creative work and spend. We bring the advert, landing page and response message together so the approver can check the whole journey.",
+      ],
+      [
+        "Can you work with our in-house marketing team?",
+        "Yes. We can take on a defined part of the work, such as design variants or landing pages. We agree file formats, review dates and ownership of the source files with your team.",
+      ],
+      [
+        "How do we know which enquiries are useful?",
+        "First agree what a useful enquiry looks like with the people who respond. Compare their feedback with the source of each enquiry before deciding where to invest next.",
+      ],
     ],
     related: "web-development",
   },
@@ -525,6 +613,18 @@ export const services: Service[] = [
       [
         "Can we trial one process?",
         "Yes. Start with fictional cases, agree the access needed and review a small batch together before committing to a wider scope.",
+      ],
+      [
+        "Which decisions stay with our team?",
+        "You set the approval limits. We document examples on either side of each limit and agree who can decide an exception before work begins.",
+      ],
+      [
+        "How do you check the quality of completed work?",
+        "We review a sample against the same checklist your team uses. If reviewers disagree, we look at the original instructions together and add a worked example for the next person.",
+      ],
+      [
+        "How can we change the process later?",
+        "We test the revised instructions against recent examples and agree an effective date. We also decide how to finish cases already in progress so they follow a consistent set of rules.",
       ],
     ],
     related: "data-management",

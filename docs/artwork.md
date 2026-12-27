@@ -75,3 +75,23 @@ Original standalone square CGI editorial image for the homepage of a premium int
 ## public/art/launch.webp
 
 Original premium commercial product photograph for an example marketing campaign. Square crop. Close-up of a pair of sculptural, beautiful over-ear headphones with soft deep midnight navy cushions, teal brushed anodized metal outer shells and silver pivots. They are an invented, completely unbranded contemporary design. They hover weightlessly, tilted in a dramatic three-quarter view, with detailed and convincing material textures and golden hour highlights from the right. Dark, atmospheric navy studio with a dramatic diagonal wash of turquoise light coming from the right. Stage the headphones a little to the right and slightly below centre, headband extends to the upper right, two plush circular ear cups at the centre and lower right. Generous empty deep blue negative space in upper left and along bottom edge for later typesetting. The whole product visible within frame. Moody high-end advertising photography, no type, no buttons with lettering, no watermarks, absolutely no logos, no people, no additional objects.
+
+## Interactive globe
+
+The home page draws its own globe and route markers. `src/content/land.json` contains shoreline crossings sampled from [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) via [world-atlas 2.0.2](https://github.com/topojson/world-atlas). Rows step north from 89.75° S at half-degree intervals. Each pair is a land interval in tenths of a degree east of Greenwich. No map requests are made at runtime.
+
+### world-atlas licence
+
+Copyright 2013-2019 Michael Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

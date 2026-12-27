@@ -131,7 +131,7 @@ a svg {
 }
 /* Move half the sticky bar's height from the lower gap to the upper one.
    The total spacing stays the same, including on long sections. */
-:where(.section, .enquire, .client-spotlight, .incident) {
+:where(.section, .enquire, .incident) {
   --section-space: clamp(4rem, 7.6vw, 8.5rem);
   padding-block: calc(var(--section-space) + var(--section-shift, 0px))
     calc(var(--section-space) - var(--section-shift, 0px));
@@ -570,7 +570,7 @@ dialog h2 {
     radial-gradient(ellipse 48% 49% at 50% 50%, #000 74%, transparent 98%);
   mask-composite: add;
 }
-.sculpture:not(.art-lightbook, .art-globe) {
+.sculpture:not(.art-lightbook) {
   filter: invert(1) hue-rotate(180deg) saturate(1.45) brightness(1.24);
   width: 103%;
 }

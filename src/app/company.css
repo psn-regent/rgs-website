@@ -442,7 +442,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 73% center;
-  mask-image: linear-gradient(90deg, transparent 26%, black 75%);
+  mask-image: linear-gradient(90deg, transparent 28%, #0003 46%, black 78%);
   z-index: -1;
 }
 .visit address {
@@ -451,9 +451,27 @@
   margin: 1.4rem 0;
   color: #e1ecf6;
 }
-.visit .office-visit {
+.visit .office-visit,
+.visit .remote-meeting {
   max-width: min(42%, 41ch);
   margin-bottom: 1.25rem;
+}
+.visit .remote-meeting {
+  margin-top: 2rem;
+  border-top: 1px solid #6a94ab;
+  padding-top: 2rem;
+}
+.visit .remote-meeting p {
+  margin: 1rem 0;
+}
+@media (min-width: 981px) {
+  .visit address {
+    font-size: clamp(1.3rem, 1.6vw, 1.65rem);
+  }
+  .visit .office-visit,
+  .visit .remote-meeting {
+    font-size: clamp(1.1rem, 1.24vw, 1.35rem);
+  }
 }
 @media (max-width: 960px) {
   .conversation {
@@ -487,13 +505,14 @@
   }
   .visit img {
     top: auto;
-    height: min(48%, 23rem);
+    height: min(32%, 19rem);
     mask-image: linear-gradient(0deg, #000 28%, #0002 52%, transparent 85%);
   }
   .visit .wrap {
     --section-space: 11.5rem;
   }
-  .visit .office-visit {
+  .visit .office-visit,
+  .visit .remote-meeting {
     max-width: 38ch;
   }
   .contact-title .kicker {

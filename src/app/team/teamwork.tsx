@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Headset, CodeXml, PanelsTopLeft, ClipboardCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Headset,
+  CodeXml,
+  PanelsTopLeft,
+  ClipboardCheck,
+} from "lucide-react";
 import styles from "./team.module.css";
 
 const steps = [
@@ -58,6 +64,15 @@ export function Teamwork() {
             Follow a booking query from the first phone call to the change a
             customer sees in their inbox.
           </p>
+          <div className={styles.messages}>
+            <p className="kicker">The customer’s inbox</p>
+            <p>
+              Booking confirmed <strong>Friday, 10 am</strong>
+            </p>
+            <p>
+              Appointment changed <strong>Friday, 2 pm</strong>
+            </p>
+          </div>
         </div>
         <div className={styles.desk} data-reveal>
           <div
@@ -80,11 +95,25 @@ export function Teamwork() {
           </div>
           <div id="team-example" aria-live="polite" aria-atomic="true">
             <div key={current.role} className={styles.answer}>
+              <p className="kicker">
+                Step {selected + 1} of {steps.length}
+              </p>
               <h3>{current.title}</h3>
               <p>{current.detail}</p>
-              <p>{current.outcome}</p>
+              <p className={styles.outcome}>{current.outcome}</p>
             </div>
           </div>
+          <button
+            type="button"
+            className="text-link mt-5"
+            aria-controls="team-example"
+            onClick={() => select((selected + 1) % steps.length)}
+          >
+            {selected === steps.length - 1
+              ? "Return to the first call"
+              : "Next · " + steps[selected + 1].role}{" "}
+            <ArrowRight size={18} aria-hidden />
+          </button>
         </div>
       </div>
     </section>

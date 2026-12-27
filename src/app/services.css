@@ -174,32 +174,6 @@
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
-.client-spotlight {
-  --section-space: clamp(3.5rem, 5vw, 6rem);
-}
-.client-spotlight h2 {
-  font-size: clamp(2rem, 2.8vw, 3rem);
-}
-.client-spotlight .text-link {
-  color: var(--blue);
-  margin-top: 1rem;
-}
-.support-example {
-  background: linear-gradient(125deg, var(--mist), #e3f7f4);
-  border-radius: 1.5rem;
-  padding: clamp(1.2rem, 3vw, 3rem);
-}
-.support-example p:not(.kicker) {
-  margin-top: 1rem;
-}
-@media (max-width: 740px) {
-  .support-example .kicker {
-    margin-bottom: 0.8rem;
-  }
-  .support-example p:not(.kicker) {
-    margin-top: 0.75rem;
-  }
-}
 .service-page .story .field-note p {
   font-size: 1.03rem;
   margin-top: 0.75rem;
@@ -793,6 +767,10 @@
 .mail-card p {
   color: var(--text);
 }
+.mail-card .kicker {
+  margin: 1.45rem 0 0;
+  color: var(--blue);
+}
 .mail-card h3 {
   margin: 1.35rem 0 1rem;
 }
@@ -804,14 +782,14 @@
   background: linear-gradient(120deg, #f3fbff, #e6f6f6);
 }
 .case-note .glass {
-  width: min(70%, 21rem);
+  width: min(100%, 32rem);
   margin: auto;
 }
 .case-note .split {
   grid-template-columns: 0.76fr 1.24fr;
 }
 .photo-example img {
-  aspect-ratio: 1.42;
+  aspect-ratio: 1.22;
   width: 100%;
 }
 .service-page .story h2 {
@@ -1301,4 +1279,48 @@ html.contrast
   html:is(.large, .spacious) .poster:after {
     transform: rotate(3deg);
   }
+}
+@media (min-width: 981px) {
+  .service-page .story h2,
+  .service-page .pilot h2 {
+    font-size: clamp(2.4rem, 4.1vw, 4.5rem);
+  }
+  .service-page .story p:not(.kicker),
+  .pilot p,
+  .svc-panels > div:first-child p,
+  .pilot label,
+  .platform-work p,
+  .platform-support p:not(.kicker),
+  .outreach p:not(.kicker),
+  .service-page .questions section:first-child p:not(.kicker) {
+    font-size: clamp(1.13rem, 1.27vw, 1.33rem);
+  }
+  .service-page .story .field-note p {
+    font-size: clamp(1.1rem, 1.18vw, 1.25rem);
+  }
+  .service-page .story .field-note {
+    padding-block: 0.65rem;
+  }
+  .brief label {
+    padding-block: 1.4rem;
+  }
+  .platform-work > div {
+    padding-block: 1.45rem;
+  }
+}
+.service-page .guide {
+  padding: clamp(1.4rem, 2.45vw, 2.75rem);
+  border-radius: 1.4rem;
+  background: linear-gradient(132deg, var(--mist), #e8f7f5);
+  border: none;
+}
+.service-page .guide .text-link {
+  margin-top: 1.2rem;
+  line-height: 1.35;
+}
+.service-page .pilot .field-note h3 {
+  margin-top: 0;
+}
+.service-page .pilot .field-note p {
+  margin-top: 0.5rem;
 }

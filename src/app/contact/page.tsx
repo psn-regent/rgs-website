@@ -90,6 +90,17 @@ export default function Contact() {
             View on Google Maps
             <ArrowUpRight size={18} />
           </a>
+          <div className="remote-meeting">
+            <h3>Meeting online?</h3>
+            <p>
+              Include your city and two convenient times in your enquiry. We’ll
+              use your time zone when we agree a meeting.
+            </p>
+            <a className="text-link" href="#times">
+              <Clock3 size={18} aria-hidden />
+              Find a time across time zones
+            </a>
+          </div>
         </div>
       </section>
       <div>

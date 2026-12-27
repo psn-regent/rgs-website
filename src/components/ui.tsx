@@ -92,6 +92,7 @@ export function PageHead({
   label,
   h1,
   description,
+  introduction,
   image,
   action,
   links,
@@ -100,6 +101,7 @@ export function PageHead({
   label: string;
   h1: string;
   description: string;
+  introduction: string;
   image?: string;
   action?: [string, string];
   links?: { title: string; items: [string, string, string][] };
@@ -112,6 +114,7 @@ export function PageHead({
           <div>
             <h1>{h1}</h1>
             <p className="lead">{description}</p>
+            <p className="page-orientation">{introduction}</p>
             {action && (
               <a className="text-link mt-5" href={action[1]}>
                 {action[0]} <ArrowDown aria-hidden size={18} />

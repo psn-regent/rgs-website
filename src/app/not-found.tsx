@@ -21,6 +21,17 @@ export default function Missing() {
               All services <ArrowRight size={18} />
             </Link>
           </div>
+          <nav className="reading-links mt-9" aria-label="Other destinations">
+            <Link href="/insights">
+              Find an article or guide <ArrowRight size={18} aria-hidden />
+            </Link>
+            <Link href="/careers">
+              Check current openings <ArrowRight size={18} aria-hidden />
+            </Link>
+            <Link href="/contact">
+              Report a broken link <ArrowRight size={18} aria-hidden />
+            </Link>
+          </nav>
         </div>
         <div aria-hidden="true" className="signal">
           4<Compass strokeWidth={1.35} />4

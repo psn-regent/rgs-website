@@ -1,0 +1,333 @@
+.feature {
+  --section-space: clamp(4rem, 6vw, 7rem);
+  --space: clamp(1.5rem, 3vw, 3.4rem);
+  --panel-pad: clamp(1.3rem, 3.5vw, 4rem);
+  background: linear-gradient(125deg, #eff8ff, #e6f7f5);
+}
+.feature:global(.night) {
+  background:
+    radial-gradient(ellipse at 9% 94%, #104266, transparent 60%), var(--night);
+}
+.feature:global(.night) em {
+  color: var(--mint);
+}
+.feature:global(.night) h3 {
+  color: white;
+}
+.feature h2 {
+  font-size: clamp(2.4rem, 4.3vw, 5.1rem);
+  text-wrap: balance;
+}
+.feature h3 {
+  font-size: clamp(1.38rem, 1.9vw, 2.15rem);
+}
+.feature h2 + p,
+.feature h2 + p + p,
+.campaign > div > p {
+  font-size: clamp(1.1rem, 1.35vw, 1.42rem);
+  margin-top: 1.6rem;
+}
+.feature h3 + p {
+  margin-top: 0.85rem;
+}
+.feature a {
+  margin-top: 1.8rem;
+}
+.feature :is(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+.registry,
+.diagnostic,
+.site,
+.call,
+.desks,
+.checklist,
+.campaign > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--xgap);
+}
+.file {
+  padding: var(--panel-pad);
+  border: 1px solid #bdd2e0;
+  background: white;
+  border-radius: 0.5rem 2.4rem 0.5rem 0.5rem;
+  box-shadow:
+    -0.6rem 0.6rem #cee6f4,
+    -1.15rem 1.15rem #b6dddf,
+    0 1.2rem 3rem #0b415115;
+}
+.file > p:before {
+  display: none;
+}
+.file dt {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
+  font-weight: 700;
+  font-size: 1.18rem;
+}
+.file dd {
+  margin: 0.35rem 0 1.2rem;
+}
+.file dd:last-child {
+  margin-bottom: 0;
+}
+.classroom {
+  text-align: center;
+}
+.classroom > p {
+  max-width: 62ch;
+  margin-inline: auto;
+  justify-content: center;
+}
+.desks {
+  margin-top: var(--space);
+  padding: var(--space) 0;
+  border-block: 1px solid #71b8c975;
+  text-align: left;
+  align-items: start;
+}
+.desks h3 {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.desks svg,
+.diagnostic svg {
+  color: var(--mint);
+  flex-shrink: 0;
+}
+.admissions h2 {
+  max-width: 24ch;
+}
+.admissions > p {
+  max-width: 77ch;
+}
+.checklist {
+  margin-top: var(--space);
+  padding-left: var(--panel-pad);
+  border-radius: 1.8rem;
+  background: white;
+}
+.checklist li {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: flex-start;
+}
+.checklist li svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.checklist aside {
+  background: var(--blue);
+  border-radius: 1.8rem;
+  color: white;
+  padding: var(--panel-pad);
+}
+.checklist aside p {
+  color: white;
+}
+.checklist aside svg {
+  color: var(--mint);
+  margin-bottom: 1.25rem;
+}
+.diagnostic ol {
+  display: grid;
+  gap: 1rem;
+}
+.diagnostic li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.2vw, 2.75rem);
+  background: #9adfff0b;
+  border: 1px solid #507488;
+  border-radius: 1.25rem;
+}
+.diagnostic li:nth-child(2) {
+  margin-left: 6%;
+}
+.diagnostic li:last-child {
+  margin-left: 12%;
+}
+.diagnostic svg {
+  margin-top: 0.3rem;
+}
+.dialogue p:not(:first-child) {
+  display: flex;
+  gap: 1rem;
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+  padding: 1.35rem;
+  margin: 1rem 10% 0 0;
+  background: white;
+  box-shadow: 0 8px 1.6rem #061e390a;
+}
+.dialogue p:nth-child(3) {
+  margin-inline: 10% 0;
+  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
+  background: var(--blue);
+  color: white;
+}
+.dialogue svg {
+  flex-shrink: 0;
+}
+.call {
+  row-gap: var(--space);
+}
+.handoff {
+  grid-column: 1/-1;
+  border-top: 1px solid #afcdd6;
+  padding-top: var(--space);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--xgap);
+}
+.handoff h3 + p {
+  margin-top: 0;
+}
+.preview {
+  background: #0a2945;
+  color: white;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 1.75rem 3.4rem #061e3924;
+  width: min(100%, 36rem);
+  justify-self: center;
+}
+.preview > p {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: white;
+  padding: 1.2rem 1.6rem;
+}
+.preview > div {
+  padding: var(--panel-pad);
+  background: white;
+  color: var(--ink);
+}
+.preview svg {
+  color: var(--mint);
+}
+.preview > div svg {
+  color: var(--teal);
+  margin-bottom: 1rem;
+}
+.preview dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1.3rem 0 1.65rem;
+}
+.preview :is(dt, dd) {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1rem;
+}
+.preview dd {
+  text-align: right;
+  font-weight: 650;
+}
+.preview > div p {
+  color: var(--blue);
+  font-weight: 650;
+}
+.campaign > div > p {
+  margin: 0;
+}
+.campaign ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: var(--space);
+}
+.campaign li:before {
+  content: "";
+  display: block;
+  aspect-ratio: 2;
+  background: center / cover url("/art/story-open-day.webp");
+  margin-bottom: 1.5rem;
+  border-radius: 1.5rem;
+}
+.campaign li:nth-child(2):before {
+  background-image: url("/art/story-lecture.webp");
+}
+.campaign li:last-child:before {
+  background-image: url("/art/story-mobile.webp");
+}
+@media (max-width: 900px) {
+  .registry,
+  .diagnostic,
+  .site,
+  .call,
+  .checklist,
+  .campaign > div,
+  .handoff {
+    grid-template-columns: 100%;
+    gap: 1.6rem;
+  }
+  .preview {
+    order: 1;
+  }
+  .file {
+    margin-left: 1rem;
+  }
+  .checklist {
+    padding-left: 0;
+  }
+  .checklist > div {
+    padding: var(--panel-pad) var(--panel-pad) 0;
+  }
+  .diagnostic li:nth-child(n),
+  .dialogue p:nth-child(n) {
+    margin-inline: 0;
+  }
+  .diagnostic li {
+    gap: 1rem;
+  }
+  .campaign ol {
+    grid-template-columns: 100%;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 740px) {
+  .desks {
+    grid-template-columns: 100%;
+    gap: 1.5rem;
+  }
+  .classroom {
+    text-align: left;
+  }
+  .classroom > p {
+    justify-content: start;
+    margin-inline: 0;
+  }
+  .classroom h2 + p,
+  .desks p {
+    font-size: 1rem;
+  }
+  .classroom h2 + p,
+  .classroom a {
+    margin-top: 1rem;
+  }
+  .desks {
+    padding-block: 1rem;
+    margin-top: 1.25rem;
+    gap: 1.15rem;
+  }
+  .desks h3 + p {
+    margin-top: 0.45rem;
+  }
+  .feature:has(.classroom) {
+    --section-space: 3rem;
+  }
+}
+@media (forced-colors: active) {
+  .feature li,
+  .file,
+  .preview,
+  .dialogue p {
+    border: 1px solid CanvasText;
+  }
+}

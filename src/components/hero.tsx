@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { home, number } from "@/content/site";
+import { Globe } from "./globe";
 import { HeroCurrents } from "./currents";
 import { LineArt } from "./line-art";
 import { usePreferences } from "./experience";
@@ -33,7 +34,8 @@ export function Hero() {
       aria-label="Featured services"
       aria-roledescription="carousel"
       onPointerMove={(e) => {
-        if (reduce || e.pointerType !== "mouse") return;
+        if (slide.image === "globe" || reduce || e.pointerType !== "mouse")
+          return;
         const r = e.currentTarget.getBoundingClientRect();
         x.set(((e.clientX - r.left) / r.width - 0.5) * 34);
         y.set(((e.clientY - r.top) / r.height - 0.5) * 29);
@@ -79,58 +81,62 @@ export function Hero() {
               </Link>
             </div>
           </div>
-          <div className="scene" aria-hidden="true">
-            <motion.div
-              className="orbit"
-              style={reduce ? {} : { x: dx, y: dy }}
-            >
-              <LineArt
-                className="celestial"
-                viewBox="0 0 720 680"
-                preserveAspectRatio="xMidYMid meet"
+          {slide.image === "globe" ? (
+            <Globe />
+          ) : (
+            <div className="scene" aria-hidden="true">
+              <motion.div
+                className="orbit"
+                style={reduce ? {} : { x: dx, y: dy }}
               >
-                <g stroke="#82deef" strokeWidth=".8" fill="none">
-                  <circle cx="360" cy="340" r="314" opacity=".17" />
-                  <circle
-                    cx="360"
-                    cy="340"
-                    r="301"
-                    opacity=".39"
-                    strokeDasharray="1 9"
-                  />
-                  <ellipse
-                    cx="360"
-                    cy="340"
-                    rx="442"
-                    ry="187"
-                    transform="rotate(-24 360 340)"
-                    opacity=".24"
-                  />
-                </g>
-              </LineArt>
-            </motion.div>
-            <motion.div
-              className="object"
-              style={
-                reduce
-                  ? { transform: "none" }
-                  : { x: sx, y: sy, rotateX: rx, rotateY: ry }
-              }
-            >
-              <Image
-                className={"sculpture art-" + slide.image}
-                key={slide.image}
-                src={"/art/" + slide.image + ".webp"}
-                alt=""
-                width={1254}
-                height={1254}
-                loading="eager"
-                fetchPriority="high"
-                unoptimized
-                draggable={false}
-              />
-            </motion.div>
-          </div>
+                <LineArt
+                  className="celestial"
+                  viewBox="0 0 720 680"
+                  preserveAspectRatio="xMidYMid meet"
+                >
+                  <g stroke="#82deef" strokeWidth=".8" fill="none">
+                    <circle cx="360" cy="340" r="314" opacity=".17" />
+                    <circle
+                      cx="360"
+                      cy="340"
+                      r="301"
+                      opacity=".39"
+                      strokeDasharray="1 9"
+                    />
+                    <ellipse
+                      cx="360"
+                      cy="340"
+                      rx="442"
+                      ry="187"
+                      transform="rotate(-24 360 340)"
+                      opacity=".24"
+                    />
+                  </g>
+                </LineArt>
+              </motion.div>
+              <motion.div
+                className="object"
+                style={
+                  reduce
+                    ? { transform: "none" }
+                    : { x: sx, y: sy, rotateX: rx, rotateY: ry }
+                }
+              >
+                <Image
+                  className={"sculpture art-" + slide.image}
+                  key={slide.image}
+                  src={"/art/" + slide.image + ".webp"}
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  loading="eager"
+                  fetchPriority="high"
+                  unoptimized
+                  draggable={false}
+                />
+              </motion.div>
+            </div>
+          )}
         </div>
         <div className="hero-base flex items-center justify-between">
           <a className="scroll-link" href="#journey">

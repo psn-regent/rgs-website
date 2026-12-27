@@ -77,6 +77,9 @@ export default function About() {
             the schedule up to date. That’s how a repeated question becomes a
             practical fix.
           </p>
+          <Link className="text-link" href="/team">
+            Follow a booking with our team <ArrowRight size={18} />
+          </Link>
         </section>
         <section data-reveal>
           <p className="kicker">Working across borders</p>
@@ -140,6 +143,14 @@ export default function About() {
               intake. One course still has open questions about entry evidence.
               Here’s how a shared day could work.
             </p>
+            <div className="field-note">
+              <h3>The decision we need</h3>
+              <p>
+                Can an applicant upload a provisional certificate while they
+                wait for the original? The answer affects the reply, the
+                document checklist and the guidance on the course page.
+              </p>
+            </div>
           </div>
           <ol className="handover" data-reveal>
             <li>
@@ -164,6 +175,14 @@ export default function About() {
                 The admissions lead gets a short list of decisions still open.
                 The web team has an example of the confusing wording and a
                 replacement to review.
+              </p>
+            </li>
+            <li>
+              <h3>At the next handover</h3>
+              <p>
+                We check whether applicants who asked the original question
+                received an answer and whether anyone still needs a review
+                before the deadline.
               </p>
             </li>
           </ol>

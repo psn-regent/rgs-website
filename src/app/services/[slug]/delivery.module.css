@@ -192,6 +192,37 @@
 .readout p {
   font-size: 1.125rem;
 }
+.result .ratio {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+.ratio strong {
+  font-size: clamp(3rem, 5.8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.07em;
+  color: var(--teal);
+}
+@media (min-width: 981px) {
+  .compare .measures button {
+    padding: clamp(1.25rem, 2vw, 2rem);
+    font-size: 1.18rem;
+  }
+  .compare .measures {
+    gap: 1.25rem;
+    margin-top: 2.3rem;
+  }
+  .compare .readout p,
+  .compare .caption {
+    font-size: clamp(1.15rem, 1.25vw, 1.33rem);
+  }
+  .compare h2 {
+    font-size: clamp(2.4rem, 4vw, 4.4rem);
+  }
+}
 .result {
   animation: explain 0.36s ease-out;
 }

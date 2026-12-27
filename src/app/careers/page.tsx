@@ -32,6 +32,15 @@ export default async function Careers() {
             Our teams bring different skills to the same question. What would
             make the customer’s day easier?
           </p>
+          <div className="field-note">
+            <h3>Show how you made a decision</h3>
+            <p>
+              Think of a time when you spotted something a colleague missed.
+              What did you check, who did you involve and how did you know the
+              change helped? A study project or volunteer role can give you a
+              good example.
+            </p>
+          </div>
         </section>
         <section>
           <h2 className="mb-6">Open roles</h2>
@@ -66,7 +75,7 @@ export default async function Careers() {
               </details>
             ))
           ) : (
-            <p>
+            <p className="vacancy-notice">
               {jobs
                 ? "There are no vacancies listed here at the moment. Check back for new openings or contact us about working at RGS."
                 : "We can’t load current openings. Please check back later or contact us for details."}
