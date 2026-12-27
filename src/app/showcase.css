@@ -257,6 +257,7 @@
 
 /* A case moving through a team */
 .case-stops {
+  margin-top: min(4vw, 4dvh);
   display: grid;
   isolation: isolate;
 }
@@ -315,14 +316,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: stretch;
-  margin-top: 2.25rem;
+  margin-top: min(3dvh, 2.25rem);
   background: white;
   border-radius: 1.8rem;
   box-shadow: 0 1.6rem 3.7rem -2.8rem #0f435884;
   border: 1px solid #cfe4ed;
 }
 .case-copy {
-  padding: clamp(2rem, 4.2vw, 5rem);
+  padding: min(4.5dvh, 4rem) clamp(2rem, 4.2vw, 5rem);
   align-self: center;
 }
 .case-pocket {
@@ -335,7 +336,7 @@
     radial-gradient(ellipse at 68% 95%, #20687a, transparent 69%),
     linear-gradient(130deg, #061c36, #113b68);
   color: var(--ink);
-  padding: 2.65rem 2rem;
+  padding: min(4dvh, 2.65rem) 2rem;
   overflow: hidden;
 }
 .case-pocket:before {

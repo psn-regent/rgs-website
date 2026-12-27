@@ -13,22 +13,22 @@ const stack = [
   [
     PanelsTopLeft,
     "HTML, CSS, WordPress & Strapi",
-    "For a small site that rarely changes, a few HTML and CSS pages can be enough. WordPress gives editors control over pages. Strapi lets a website and app share content through an API.",
+    "HTML gives each page its structure and CSS adapts the layout to different screens. We build editable sites with WordPress and use Strapi as a headless CMS when websites and apps share content through an API.",
   ],
   [
     Layers,
     "React & Next.js",
-    "We design the interface around the people using it. A search page, booking form and account dashboard can share controls, typography and feedback while each has its own layout.",
+    "We use React to build interactive interfaces from reusable components. Next.js adds routing, server rendering and static page generation, so we can tailor how each page loads and updates.",
   ],
   [
     CodeXml,
     "Node.js & NestJS",
-    "We build the services behind the screens. When a manager approves a request, the server checks their permissions, records the decision and passes the update to the right system.",
+    "Node.js runs JavaScript on the server. We use NestJS to organise TypeScript APIs into modules, with separate code for handling requests, validating data and applying business rules.",
   ],
   [
     Database,
     "PostgreSQL & MongoDB",
-    "We choose storage around the records you keep. Linked requests, balances and approvals suit a relational model. A catalogue with different attributes for every product family may suit documents.",
+    "PostgreSQL links records in relational tables and supports transactions that keep related changes together. MongoDB stores documents with nested fields, useful for catalogues where attributes vary by product.",
   ],
 ] as const;
 
@@ -42,8 +42,8 @@ export function Technology() {
             Behind the <em className="ink">interface.</em>
           </h2>
           <p className={css.lead}>
-            We choose technology around who needs to make changes, how often the
-            data moves and what happens when a connection fails.
+            We design the interface, build the services behind it and choose how
+            your data is stored. Here’s where each technology fits.
           </p>
           <div className={css.built}>
             <h3>Built by RGS</h3>

@@ -69,7 +69,7 @@
   display: grid;
   place-items: center;
   isolation: isolate;
-  min-height: clamp(9.4rem, 11.7vw, 12.8rem);
+  min-height: clamp(8.25rem, min(11.7vw, 18.5dvh), 12.8rem);
   overflow: clip;
   border-radius: 1.64rem 1.64rem 0 0;
   background:
@@ -244,7 +244,7 @@
   line-height: 1.16;
 }
 .highlight-copy > p {
-  margin: 1rem 0 1.4rem;
+  margin: min(1.5dvh, 1rem) 0 min(2dvh, 1.4rem);
   flex: 1;
 }
 .highlight-copy .text-link {

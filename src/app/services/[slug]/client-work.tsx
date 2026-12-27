@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
   BookOpen,
-  CalendarDays,
   Check,
   FileText,
   Globe2,
@@ -247,43 +247,38 @@ function Call() {
 function Website() {
   return (
     <div className={css.site}>
-      <div className={css.preview}>
-        <p>
-          <Globe2 aria-hidden />
-          Example course page
-        </p>
-        <div>
-          <CalendarDays size={34} aria-hidden />
-          <h3>Study options</h3>
-          <dl>
-            <dt>Attendance</dt>
-            <dd>Part-time</dd>
-            <dt>Teaching</dt>
-            <dd>Evenings</dd>
-            <dt>Location</dt>
-            <dd>On campus</dd>
-          </dl>
-          <p>Next step · Check entry requirements</p>
-        </div>
-      </div>
+      <a className={css.preview} href="https://ukcbc.ac.uk/">
+        <span>
+          <Globe2 size={20} aria-hidden />
+          ukcbc.ac.uk
+          <ArrowUpRight size={19} aria-hidden />
+        </span>
+        <Image
+          src="/art/ukcbc-homepage.jpg"
+          width={1360}
+          height={910}
+          alt="UKCBC homepage showing the Study at UKCBC panel"
+          unoptimized
+        />
+      </a>
       <div>
         <p className="kicker">Website design &amp; development</p>
         <h2>
-          “Can I study around <em className="editorial">my shifts?”</em>
+          UKCBC’s <em className="editorial">official website.</em>
         </h2>
         <p>
-          We provide website design and development services to the {client}. A
-          prospective student comparing courses on a phone is a useful test of a
-          page’s structure.
+          We designed and developed the official website for the {client}.
+          Applicants can explore courses, check entry requirements and find
+          funding guidance before they apply.
         </p>
         <p>
-          Put attendance, teaching hours and location together. Someone who can
-          make the timetable work can then check the entry requirements before
-          starting an application.
+          For students already enrolled, we put links to eVision and Ulearn in
+          the main navigation so they can reach their records and course
+          materials directly from the homepage.
         </p>
-        <Related slug="admissions-support">
-          From the website to admissions
-        </Related>
+        <a className="text-link" href="https://ukcbc.ac.uk/">
+          Visit the UKCBC website <ArrowUpRight size={18} aria-hidden />
+        </a>
       </div>
     </div>
   );

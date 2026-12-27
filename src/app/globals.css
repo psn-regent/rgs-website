@@ -150,6 +150,51 @@ a svg {
     min-height: var(--section-height);
     align-content: center;
   }
+  /* A section gets the full screen, but only reserves the collapsed bar
+     plus a small safe gap. align-content distributes any remaining room
+     equally above and below. The long lists keep their reading space. */
+  main {
+    --screen-gap: clamp(1rem, 2.35dvh, 1.75rem);
+  }
+  main
+    .section:where(
+      :not(
+        #services,
+        .svc-track,
+        .catalogue,
+        .communication,
+        .article,
+        .recovery
+      )
+    ),
+  main .enquire,
+  main .incident {
+    --section-space: calc(var(--section-shift) + var(--screen-gap));
+  }
+  main
+    :is(
+      .svc-top,
+      .people-top,
+      .eco-top,
+      .product-top,
+      .contact-intro,
+      .inner-head
+    ) {
+    --opening-space: var(--screen-gap);
+  }
+  main
+    :is(.svc-top, .eco-top, .product-top, .contact-intro, .about-intro)
+    .crumbs {
+    margin-bottom: clamp(1rem, 3.25dvh, 2.75rem);
+  }
+  /* The recovery screen also begins at the top of the document. */
+  main > section:has(> .recovery),
+  main > .recovery {
+    margin-top: calc(-1 * var(--header));
+  }
+  main .section.recovery {
+    padding-block: calc(var(--header) + var(--screen-gap)) var(--screen-gap);
+  }
   /* The first screen includes the expanded header's slot in the page flow. */
   :is(
     .inner-head,
@@ -163,9 +208,6 @@ a svg {
     margin-top: calc(-1 * var(--header));
     padding-block: calc(var(--header) + var(--opening-space))
       var(--opening-space);
-  }
-  .recovery {
-    --section-shift: calc(var(--header) / -2);
   }
   /* Whole panels already allow room for the header. Keep the standard
      anchor offset for headings and other targets inside them. */

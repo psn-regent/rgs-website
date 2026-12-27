@@ -11,7 +11,7 @@ const sections = [
   "main > article > div",
 ].join(",");
 
-function nextScreen(direction: number) {
+function nextScreen(direction: number, step: number, travelled: number) {
   const height = document.documentElement.clientHeight;
   const panels = document.querySelectorAll(sections);
   // Read live positions so expanded answers, font changes and the pinned
@@ -21,11 +21,23 @@ function nextScreen(direction: number) {
     const below = panels[i];
     const boundary = below.getBoundingClientRect().top;
     const distance = direction > 0 ? boundary : height - boundary;
-    if (distance <= 1 || distance > height + 64) continue;
+    if (distance <= 1 || distance > height + Math.max(64, step)) continue;
 
     const current = direction > 0 ? panels[i - 1] : below;
     const box = current.getBoundingClientRect();
     if (box.height < height - 2) continue;
+    // If a panel grew a little (e.g. an expanded answer or larger text),
+    // land on its last lines first. Count from the start of the gesture:
+    // a swipe may already have moved the page by the time the finger lifts.
+    const remaining = distance - height;
+    if (
+      remaining + direction * travelled > 1 &&
+      box.height > height + 1 &&
+      box.height < height * 1.35 &&
+      !current.hasAttribute("data-pinned")
+    ) {
+      return remaining > 1 && remaining <= step ? direction * remaining : 0;
+    }
     // Let the scroll-driven reading panel complete its entire reveal.
     const margin =
       box.height <= height + 1 || current.hasAttribute("data-pinned")
@@ -61,6 +73,7 @@ export function enableSectionSnap() {
   let tailUntil = 0;
   let nativeDirection = 0;
   let nativeUntil = 0;
+  let gestureStart = 0;
   let firstWheelScroll = false;
   let touch: Touch | undefined;
 
@@ -71,8 +84,8 @@ export function enableSectionSnap() {
     touch = undefined;
   }
 
-  function advance(direction: number) {
-    const distance = nextScreen(direction);
+  function advance(direction: number, step = 0) {
+    const distance = nextScreen(direction, step, window.scrollY - gestureStart);
     if (!distance) return false;
     nativeDirection = 0;
     glide = direction;
@@ -123,7 +136,15 @@ export function enableSectionSnap() {
       return;
     }
     cancel();
-    if (advance(direction)) {
+    gestureStart = window.scrollY;
+    const pixels =
+      speed *
+      (event.deltaMode === 1
+        ? 16
+        : event.deltaMode === 2
+          ? window.innerHeight
+          : 1);
+    if (advance(direction, pixels)) {
       event.preventDefault();
       return;
     }
@@ -148,6 +169,7 @@ export function enableSectionSnap() {
 
   function start(event: TouchEvent) {
     cancel();
+    gestureStart = window.scrollY;
     if (event.touches.length === 1 && !ignore(event)) touch = event.touches[0];
   }
 

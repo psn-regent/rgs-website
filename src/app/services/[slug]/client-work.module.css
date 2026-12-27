@@ -188,50 +188,41 @@
 .handoff h3 + p {
   margin-top: 0;
 }
-.preview {
+.site .preview {
+  display: block;
+  margin-top: 0;
   background: #0a2945;
   color: white;
-  border-radius: 1.5rem;
+  border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 1.75rem 3.4rem #061e3924;
-  width: min(100%, 36rem);
+  width: 100%;
+  max-width: 44rem;
   justify-self: center;
 }
-.preview > p {
+.preview > span {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  color: white;
-  padding: 1.2rem 1.6rem;
-}
-.preview > div {
-  padding: var(--panel-pad);
-  background: white;
-  color: var(--ink);
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 550;
+  padding: 1rem 1.35rem;
 }
 .preview svg {
   color: var(--mint);
 }
-.preview > div svg {
-  color: var(--teal);
-  margin-bottom: 1rem;
+.preview svg:last-child {
+  margin-left: auto;
 }
-.preview dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 1.3rem 0 1.65rem;
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.preview :is(dt, dd) {
-  border-bottom: 1px solid var(--rule);
-  padding-block: 1rem;
-}
-.preview dd {
-  text-align: right;
-  font-weight: 650;
-}
-.preview > div p {
-  color: var(--blue);
-  font-weight: 650;
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.still)) .preview:is(:hover, :focus-visible) svg:last-child {
+    transform: translate(3px, -3px);
+  }
 }
 .campaign > div > p {
   margin: 0;
@@ -292,6 +283,22 @@
   }
 }
 @media (max-width: 740px) {
+  .site {
+    gap: 1rem;
+  }
+  .site h2 {
+    font-size: 2.1rem;
+  }
+  .preview > span {
+    padding: 0.75rem 1rem;
+  }
+  .site h2 + p,
+  .site h2 + p + p,
+  .site :global(.text-link) {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
   .desks {
     grid-template-columns: 100%;
     gap: 1.5rem;

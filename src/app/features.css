@@ -526,7 +526,7 @@
 }
 .handover li {
   border-left: 1px solid #7acec7;
-  padding: 0 0 2.4rem 2rem;
+  padding: 0 0 min(3.6dvh, 2.4rem) 2rem;
   position: relative;
   color: white;
 }

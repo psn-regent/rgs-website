@@ -7,7 +7,7 @@
   grid-template-columns: 1.22fr 1fr;
   gap: 7%;
   align-items: end;
-  padding-bottom: clamp(2rem, 4.8vw, 5rem);
+  padding-bottom: clamp(1.5rem, 3.7dvh, 5rem);
 }
 .company-title h1 {
   font-size: clamp(3rem, 5.6vw, 6.15rem);
@@ -34,8 +34,8 @@
 }
 .waterfront img {
   width: 100%;
-  min-height: 19rem;
-  max-height: 41rem;
+  min-height: 12rem;
+  max-height: min(32dvh, 41rem);
   object-fit: cover;
   object-position: 68% 55%;
   animation: approach 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -414,7 +414,7 @@
   padding-left: 0.8rem;
   margin-top: 1rem;
 }
-@container (max-width: 26rem) {
+@container (max-width: 23rem) {
   .compose-sender,
   .starter-list {
     grid-template-columns: minmax(0, 1fr);
@@ -457,9 +457,10 @@
   margin-bottom: 1.25rem;
 }
 .visit .remote-meeting {
-  margin-top: 2rem;
+  margin-top: min(2.5dvh, 2rem);
+  margin-bottom: 0;
   border-top: 1px solid #6a94ab;
-  padding-top: 2rem;
+  padding-top: min(2.5dvh, 2rem);
 }
 .visit .remote-meeting p {
   margin: 1rem 0;
@@ -505,11 +506,11 @@
   }
   .visit img {
     top: auto;
-    height: min(32%, 19rem);
-    mask-image: linear-gradient(0deg, #000 28%, #0002 52%, transparent 85%);
+    height: min(50%, 26rem);
+    mask-image: linear-gradient(0deg, #000 8%, #0002 30%, transparent 58%);
   }
   .visit .wrap {
-    --section-space: 11.5rem;
+    --section-space: 6.6rem;
   }
   .visit .office-visit,
   .visit .remote-meeting {
@@ -523,5 +524,71 @@
 @media (max-width: 370px) {
   .contact-title address a > svg {
     display: none;
+  }
+}
+@media screen and (min-width: 961px) {
+  .compose {
+    padding-block: clamp(1.4rem, 3dvh, 3.6rem);
+  }
+  .compose label {
+    margin-top: min(1.4rem, 1.6dvh);
+  }
+  .compose-tools label {
+    margin-top: 0;
+  }
+  .compose :is(input, select, textarea) {
+    padding-block: clamp(0.55rem, 1.1dvh, 0.9rem);
+  }
+  .contact-title address {
+    margin-block: min(3dvh, 2.4rem) min(1.6dvh, 1.3rem);
+  }
+}
+@media screen and (min-width: 961px) and (max-height: 820px) {
+  .contact-title address a {
+    padding-block: 0.6rem;
+  }
+  .contact-title h1 {
+    font-size: clamp(3.5rem, 10dvh, 6rem);
+  }
+  .compose textarea {
+    height: 5.5rem;
+  }
+  .compose-actions,
+  .compose-message {
+    margin-top: 0.5rem;
+  }
+  .compose input,
+  .topic-field {
+    margin-top: 0.3rem;
+  }
+  .compose {
+    padding-block: 1rem;
+  }
+  .compose [role="status"]:not(:empty) {
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+  main .contact-intro .crumbs {
+    margin-bottom: 0.5rem;
+  }
+}
+@media screen and (max-width: 640px) {
+  .team-grid {
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .team-grid button {
+    min-height: 3rem;
+    padding-block: 0.6rem;
+  }
+  .team-profile p {
+    margin-block: 0.7rem;
+    line-height: 1.5;
+  }
+  .company-title a {
+    margin-top: 0.6rem;
+  }
+  .waterfront img {
+    min-height: 10.5rem;
   }
 }

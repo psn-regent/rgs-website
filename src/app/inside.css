@@ -79,6 +79,19 @@
     max-width: 18rem;
   }
 }
+@media screen and (min-width: 961px) {
+  .section:has(> .post-grid) .post-grid .tint {
+    max-height: 24dvh;
+    width: 100%;
+    margin-bottom: 1.25rem;
+  }
+  .section:has(> .post-grid) .post-grid .glass {
+    max-width: 24dvh;
+  }
+  .section:has(> .post-grid) .section-top {
+    margin-bottom: min(3.5dvh, 3.5rem);
+  }
+}
 /* Inner pages */
 .inner-head {
   --opening-space: clamp(2.45rem, 0.7rem + 3vw, 4.2rem);
