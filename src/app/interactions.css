@@ -139,9 +139,6 @@
   width: 82%;
   height: 43%;
   rotate: -12deg;
-  transition:
-    rotate 0.95s cubic-bezier(0.16, 0.8, 0.3, 1),
-    scale 0.9s;
 }
 .emblem-orbit span {
   position: absolute;
@@ -181,7 +178,6 @@
   width: clamp(4.85rem, 5.6vw, 6.35rem);
   aspect-ratio: 1;
   transform: perspective(500px) rotateX(13deg) rotateY(-19deg) rotateZ(-9deg);
-  transition: transform 0.78s cubic-bezier(0.2, 0.8, 0.22, 1);
 }
 .emblem-core span {
   position: absolute;
@@ -198,7 +194,6 @@
     #418bb463
   );
   transform: translate(-23%, 9%) rotate(-13deg);
-  transition: transform 0.75s cubic-bezier(0.18, 0.82, 0.17, 1);
 }
 .emblem-core span:nth-child(2) {
   transform: translate(17%, 0) rotate(17deg);
@@ -237,36 +232,6 @@
 }
 .highlights article:nth-child(3) .emblem-orbit {
   rotate: -4deg;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.still)
-    .highlights
-    article:is(:hover, :focus-within, :has([open]))
-    .emblem-orbit {
-    rotate: 9deg;
-    scale: 1.12;
-  }
-  html:not(.still)
-    .highlights
-    article:is(:hover, :focus-within, :has([open]))
-    .emblem-core {
-    transform: perspective(500px) translateY(-5%) rotateY(10deg) rotateZ(2deg)
-      scale(1.08);
-  }
-  html:not(.still)
-    .highlights
-    article:is(:hover, :focus-within, :has([open]))
-    .emblem-core
-    span:first-child {
-    transform: translate(-45%, 12%) rotate(-20deg);
-  }
-  html:not(.still)
-    .highlights
-    article:is(:hover, :focus-within, :has([open]))
-    .emblem-core
-    span:nth-child(2) {
-    transform: translate(39%, 5%) rotate(22deg);
-  }
 }
 .highlight-copy {
   display: flex;

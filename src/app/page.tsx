@@ -42,7 +42,6 @@ export default function Home() {
               name={s.name}
               summary={s.summary}
               image={s.image}
-              layout={s.layout}
             />
           ))}
         </div>

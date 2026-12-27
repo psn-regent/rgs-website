@@ -44,6 +44,7 @@ export default function Services() {
               key={s.slug}
               id={s.slug}
               className="catalogue-item"
+              data-art-trigger
               data-reveal
             >
               <div className="flex items-center gap-5">

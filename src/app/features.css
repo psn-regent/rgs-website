@@ -471,9 +471,6 @@
   );
   z-index: -1;
 }
-.inside-head .glass:hover {
-  transform: rotate(-4deg) scale(1.06);
-}
 .scope > div {
   position: relative;
 }

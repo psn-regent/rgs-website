@@ -416,15 +416,13 @@
   border-radius: 1.75rem;
   box-shadow: 0 24px 54px -30px #053c6499;
 }
-.map-network img {
-  pointer-events: none;
+.map-network .map-hub {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 33%;
   height: 64%;
-  object-fit: contain;
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg) saturate(1.4);
 }

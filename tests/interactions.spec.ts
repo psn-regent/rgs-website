@@ -144,6 +144,42 @@ test("The nine service icons animate in place on hover or keyboard focus and res
   await expect(page.locator(".service-band canvas:visible")).toHaveCount(0);
 });
 
+test("The service catalogue animates each illustration and its detail example reuses the same artwork", async ({
+  page,
+}) => {
+  await page.goto("/services");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(page.locator(".pointer-light")).toBeAttached();
+  const catalogue = page.locator(".catalogue-item");
+  await expect(catalogue).toHaveCount(9);
+  const services = new Map<string, string>();
+  for (const item of await catalogue.all()) {
+    const art = item.locator("[data-art]");
+    services.set(
+      (await item.getAttribute("id"))!,
+      (await art.getAttribute("data-art"))!,
+    );
+    await page.mouse.move(5, 150);
+    await item.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    await art.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+    await item.locator("h2").hover();
+    await expect(art.locator("canvas")).toBeVisible();
+  }
+  expect(new Set(services.values()).size).toBe(9);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [slug, image] of services) {
+    await page.goto("/services/" + slug + "#example");
+    const art = page.locator("main #example [data-art]");
+    await expect(art).toHaveCount(1);
+    await expect(art).toBeInViewport();
+    await expect(art).toHaveAttribute("data-art", image);
+    await art.hover();
+    await expect(art.locator("canvas")).toBeHidden();
+  }
+});
+
 test("The project, case and system controls expose one stage at a time", async ({
   page,
 }) => {

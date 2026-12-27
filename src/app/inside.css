@@ -63,11 +63,8 @@
   aspect-ratio: 1.5;
   overflow: hidden;
 }
-.post-grid img {
+.post-grid .glass {
   width: 59%;
-}
-.post-grid a:hover img {
-  transform: scale(1.1) rotate(5deg);
 }
 .post-grid .text-link {
   margin-top: 1rem;
@@ -78,7 +75,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
-  .post-grid img {
+  .post-grid .glass {
     max-width: 18rem;
   }
 }

@@ -1,8 +1,6 @@
-import type { Service } from "@/content/services";
-
 // Use a square 400-unit coordinate system for the original glass illustrations.
 // The canvas is visible only during one gesture. The glass pieces come from
-// the row's decoded image, so the page never needs a second set of assets.
+// the original decoded image, so the page never needs a second set of assets.
 const phase = (t: number, from: number, to: number) =>
   Math.max(0, Math.min(1, (t - from) / (to - from)));
 
@@ -16,7 +14,7 @@ function pulse(t: number, start: number, peak: number, end: number) {
 }
 
 export function serviceMotion(
-  layout: Service["layout"],
+  image: string,
   art: HTMLImageElement,
   c: CanvasRenderingContext2D,
 ) {
@@ -77,7 +75,55 @@ export function serviceMotion(
     c.restore();
   }
 
-  switch (layout) {
+  switch (image) {
+    case "launch": {
+      // A sound wave expands from the angled ear cup of the campaign headphones.
+      const wave = new Path2D();
+      wave.ellipse(0, 0, 45, 60, 0.65, -Math.PI, Math.PI);
+      return {
+        duration: 1.55,
+        draw(t: number) {
+          original();
+          for (let i = 0; i < 3; i++) {
+            const p = phase(t, i * 0.16, i * 0.16 + 0.68);
+            const radius = 0.56 + p * 1.38;
+            c.save();
+            c.translate(288, 282);
+            c.scale(radius, radius);
+            light(wave, 2 / radius, 0.86 * pulse(p, 0, 0.34, 1), "#8dfff1");
+            c.restore();
+          }
+        },
+      };
+    }
+    case "lightbook": {
+      // Light catches successive page edges, moving outwards from the spine.
+      const pages = [
+        "M202 285 Q201 143 295 89",
+        "M202 285 Q224 133 352 115",
+        "M202 285 Q225 157 353 149",
+        "M202 285 Q244 176 377 184",
+        "M202 285 Q237 212 390 230",
+      ].map((edge) => new Path2D(edge));
+      return {
+        duration: 1.65,
+        draw(t: number) {
+          original();
+          pages.forEach((edge, i) => {
+            const start = i * 0.117;
+            c.save();
+            c.setLineDash([255 * ease(t, start, start + 0.32), 270]);
+            light(
+              edge,
+              3,
+              pulse(t, start, start + 0.27, start + 0.53),
+              "#acffff",
+            );
+            c.restore();
+          });
+        },
+      };
+    }
     case "platforms": {
       // Press the stack together, then register each layer in order.
       const top = new Path2D(

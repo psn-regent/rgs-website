@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AccordionItem } from "@/components/accordion-item";
 import { Crumbs, Art } from "@/components/ui";
 import { PlatformLink } from "./platforms";
+import { PlatformSection } from "./platform-section";
 import { ChapterTrack } from "./chapter-track";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
@@ -180,14 +181,7 @@ export function Opening({ s }: { s: Service }) {
               {crumb}
               <div className="svc-split">
                 <a className="poster" href="#campaign">
-                  <Image
-                    src="/art/launch.webp"
-                    priority
-                    alt=""
-                    unoptimized
-                    width={920}
-                    height={920}
-                  />
+                  <Art image="launch" priority />
                   <div>
                     Product
                     <br />
@@ -215,18 +209,25 @@ export function Example({ s }: { s: Service }) {
   };
   const withPhoto = !!images[s.layout];
   return (
-    <section className={withPhoto ? "photo-example" : "case-note"}>
+    <PlatformSection
+      className={withPhoto ? "photo-example" : "case-note"}
+      id="example"
+    >
       <div className="wrap section split story">
         {withPhoto ? (
-          <Image
-            alt=""
-            unoptimized
-            src={"/art/" + images[s.layout] + ".webp"}
-            width={1024}
-            height={502}
-            className="photo"
-            data-reveal
-          />
+          <div className="case-visual" data-reveal data-art-trigger>
+            <Image
+              alt=""
+              unoptimized
+              src={"/art/" + images[s.layout] + ".webp"}
+              width={1024}
+              height={502}
+              className="photo"
+            />
+            <div className="case-badge">
+              <Art image={s.image} />
+            </div>
+          </div>
         ) : (
           <Art image={s.image} />
         )}
@@ -244,7 +245,7 @@ export function Example({ s }: { s: Service }) {
           </div>
         </div>
       </div>
-    </section>
+    </PlatformSection>
   );
 }
 export function Capabilities({ s }: { s: Service }) {
@@ -260,7 +261,10 @@ export function Capabilities({ s }: { s: Service }) {
     case "learning":
     case "records":
       return (
-        <section className={s.layout === "records" ? "night" : "tint"}>
+        <PlatformSection
+          className={s.layout === "records" ? "night" : "tint"}
+          id="timeline"
+        >
           <div className="wrap section svc-track">
             <div>
               {title}
@@ -268,7 +272,7 @@ export function Capabilities({ s }: { s: Service }) {
             </div>
             <ChapterTrack>{entries}</ChapterTrack>
           </div>
-        </section>
+        </PlatformSection>
       );
     case "platforms":
       return <SystemMap heading={headings[s.layout][1]} scope={s.scope} />;

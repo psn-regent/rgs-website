@@ -1,3 +1,4 @@
+import { AnimatedArt } from "./animated-art";
 import { FooterTide, EnquiryRibbons } from "./currents";
 import { CopyEmail, FooterRule } from "./footer-controls";
 import { categories } from "./service-menu";
@@ -43,17 +44,7 @@ export function Art({
         className="editorial-photo"
       />
     );
-  return (
-    <Image
-      src={"/art/" + image + ".webp"}
-      unoptimized
-      width={627}
-      height={627}
-      priority={priority}
-      alt=""
-      className="glass"
-    />
-  );
+  return <AnimatedArt image={image} priority={priority} />;
 }
 export function Crumbs({ items }: { items: [string, string][] }) {
   const trail = [["Home", "/"], ...items];
@@ -287,7 +278,11 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <nav aria-label="Services" className="footer-services">
+          <nav
+            aria-label="Services"
+            className="footer-services"
+            id="service-links"
+          >
             <h2 className="kicker">Services</h2>
             <ul>
               {menuServices.map(({ slug, name }) => {

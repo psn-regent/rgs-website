@@ -342,8 +342,8 @@
   font-size: 0.92rem;
   min-height: 44px;
 }
-.compose .text-link[aria-expanded="true"] svg {
-  transform: rotate(-12deg);
+.compose .text-link:hover .lucide-wand-sparkles {
+  transform: none;
 }
 .compose-note {
   padding-top: 0.6rem;

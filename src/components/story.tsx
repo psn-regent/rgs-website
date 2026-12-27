@@ -8,6 +8,7 @@ import {
 } from "@/lib/story";
 import type { PortalArticle } from "@/lib/insights";
 import Image from "next/image";
+import { AnimatedArt } from "./animated-art";
 import Link from "next/link";
 import { ArrowUpRight, Clock3, ArrowLeft, CalendarDays } from "lucide-react";
 import { site } from "@/content/site";
@@ -122,15 +123,19 @@ export function Story({
               </div>
             </div>
             <div className={css.cover}>
-              <Image
-                alt=""
-                src={"/art/" + a.image + ".webp"}
-                width={1024}
-                height={650}
-                unoptimized
-                priority
-                className={a.image.startsWith("story-") ? css.photo : css.glass}
-              />
+              {a.image.startsWith("story-") ? (
+                <Image
+                  alt=""
+                  src={"/art/" + a.image + ".webp"}
+                  width={1024}
+                  height={650}
+                  unoptimized
+                  priority
+                  className={css.photo}
+                />
+              ) : (
+                <AnimatedArt image={a.image} className={css.glass} priority />
+              )}
             </div>
           </div>
         </div>

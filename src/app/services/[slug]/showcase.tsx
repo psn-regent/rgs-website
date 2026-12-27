@@ -2,6 +2,8 @@
 
 import { useId, useState } from "react";
 import Image from "next/image";
+import { AnimatedArt } from "@/components/animated-art";
+import { PlatformSection } from "./platform-section";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -387,12 +389,13 @@ export function SystemMap({ heading, scope }: Chapter) {
   const [active, set] = useState(0);
   const id = useId();
   return (
-    <section className="wrap section system-map">
+    <PlatformSection className="wrap section system-map" id="system-map">
       <p className="kicker">Student systems</p>
       <h2>{heading}</h2>
       <div className="map-split">
         <div
           className="map-network"
+          data-art-trigger
           role="group"
           aria-label="Explore the system connections"
         >
@@ -407,13 +410,7 @@ export function SystemMap({ heading, scope }: Chapter) {
               />
             ))}
           </LineArt>
-          <Image
-            src="/art/platforms.webp"
-            width={627}
-            height={627}
-            unoptimized
-            alt=""
-          />
+          <AnimatedArt image="platforms" className="map-hub" />
           {connections.map(({ label, icon: Icon }, i) => (
             <button
               key={label}
@@ -437,6 +434,6 @@ export function SystemMap({ heading, scope }: Chapter) {
           </div>
         </div>
       </div>
-    </section>
+    </PlatformSection>
   );
 }

@@ -87,6 +87,23 @@ export function Experience({ children }: { children: ReactNode }) {
     for (const [key] of choices)
       document.documentElement.classList.toggle(key, enabled.includes(key));
   }, [enabled, ready]);
+  useEffect(() => {
+    // Initial links can land before streamed cards appear or the statement
+    // gains its scroll distance. Align once, after motion preferences apply.
+    if (!ready) return;
+    const { hash } = window.location;
+    if (!hash) return;
+    const [visit] = performance.getEntriesByType("navigation");
+    if ((visit as PerformanceNavigationTiming | undefined)?.type !== "navigate")
+      return;
+    const frame = requestAnimationFrame(() => {
+      if (window.location.hash !== hash) return;
+      const target = document.getElementById(hash.slice(1));
+      if (target?.matches("#highlights, #service-links, .catalogue-item"))
+        target.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [ready]);
   function toggle(key: Option) {
     const next = enabled.includes(key)
       ? enabled.filter((x) => x !== key)

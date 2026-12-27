@@ -53,7 +53,7 @@ function Emblem({ icon: Icon, index }: { icon: LucideIcon; index: number }) {
 
 export function Highlights({ items }: { items: Highlight[] }) {
   return (
-    <div className="highlights">
+    <div className="highlights" id="highlights">
       {items.map((item, i) => (
         <article key={item.title} data-reveal>
           <Emblem index={i} icon={item.icon} />

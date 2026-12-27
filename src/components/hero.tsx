@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import Image from "next/image";
+import { AnimatedArt } from "./animated-art";
 import Link from "next/link";
 import { home, number } from "@/content/site";
 import { Globe } from "./globe";
@@ -21,8 +21,6 @@ export function Hero() {
   const spring = { stiffness: 85, damping: 19 };
   const sx = useSpring(x, spring),
     sy = useSpring(y, spring);
-  const rx = useTransform(sy, (v) => v * -0.26),
-    ry = useTransform(sx, (v) => v * 0.23);
   const dx = useTransform(sx, (v) => v * -0.75),
     dy = useTransform(sy, (v) => v * -0.75);
   function move(by: number) {
@@ -116,23 +114,13 @@ export function Hero() {
               </motion.div>
               <motion.div
                 className="object"
-                style={
-                  reduce
-                    ? { transform: "none" }
-                    : { x: sx, y: sy, rotateX: rx, rotateY: ry }
-                }
+                style={reduce ? { transform: "none" } : { x: sx, y: sy }}
               >
-                <Image
+                <AnimatedArt
                   className={"sculpture art-" + slide.image}
                   key={slide.image}
-                  src={"/art/" + slide.image + ".webp"}
-                  alt=""
-                  width={1254}
-                  height={1254}
-                  loading="eager"
-                  fetchPriority="high"
-                  unoptimized
-                  draggable={false}
+                  image={slide.image}
+                  priority
                 />
               </motion.div>
             </div>
