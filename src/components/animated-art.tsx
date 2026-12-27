@@ -65,7 +65,9 @@ export function AnimatedArt({
     }
 
     // Ignore quick passes and finish an active gesture without a jump.
-    function leave() {
+    function leave(event: PointerEvent | FocusEvent) {
+      // Touch sends pointerleave immediately after the tap that starts playback.
+      if ("pointerType" in event && event.pointerType === "touch") return;
       if (!tween) return;
       if (tween.progress() === 0) stop();
       else tween.timeScale(1.8);

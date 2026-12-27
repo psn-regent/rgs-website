@@ -180,6 +180,26 @@ test("The service catalogue animates each illustration and its detail example re
   }
 });
 
+test.describe("Service illustrations on touchscreens", () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 775 } });
+
+  test("A tap plays the whole gesture on a standalone illustration", async ({
+    page,
+  }) => {
+    await page.goto("/services/web-development#example");
+    const art = page.locator("main #example [data-art]");
+    await expect(art).toBeInViewport();
+    await art.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.locator(".pointer-light")).toBeAttached();
+    await art.tap();
+    const layer = art.locator("canvas");
+    await expect(layer).toBeVisible();
+    await expect(layer).toBeHidden();
+    await expect(page).toHaveURL(/web-development#example$/);
+  });
+});
+
 test("The project, case and system controls expose one stage at a time", async ({
   page,
 }) => {
