@@ -335,8 +335,15 @@ test("Service visitors reach industry-neutral pages from old URLs", async ({
   expect(general).toHaveLength(6);
   for (const service of general) {
     await page.goto("/services/" + service.slug);
-    expect(await page.locator("main").textContent(), service.name).not.toMatch(
-      /\b(student|college|campus|university|admissions|teaching|tuition|classroom|enrolment|tutor)s?\b/i,
+    // The named client example can describe a college. All other copy,
+    // including the service schema and questions, must work across sectors.
+    const generalCopy = await page.locator("main").evaluate((main) => {
+      const copy = main.cloneNode(true) as HTMLElement;
+      copy.querySelector("section#ukcbc")?.remove();
+      return copy.textContent;
+    });
+    expect(generalCopy, service.name).not.toMatch(
+      /\b(UKCBC|(student|college|campus|university|admissions|teaching|tuition|classroom|enrolment|tutor)s?)\b/i,
     );
   }
 });
