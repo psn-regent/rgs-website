@@ -174,7 +174,12 @@ test("All nine services include a specific work sample and two accessible review
       await expect(main.locator("#ukcbc")).toContainText(
         "UK College of Business and Computing (UKCBC)",
       );
-    await expect(main.locator(".questions details")).toHaveCount(5);
+    expect(s.faq.length).toBeGreaterThanOrEqual(5);
+    const questions = main.locator(".questions details");
+    await expect(questions).toHaveCount(s.faq.length);
+    await expect(questions.locator("summary")).toContainText(
+      s.faq.map(([question]) => question),
+    );
     expect(
       await main
         .locator(".questions > :first-child")

@@ -201,7 +201,7 @@ test("Keyboard, carousel, mobile menu, preferences and contact handover", async 
   await next.click();
   await expect(page.locator("h1")).toContainText("enrolment");
   await next.click();
-  await expect(page.locator("h1")).toContainText("customer");
+  await expect(page.locator("h1")).toHaveText("From first click to daily use.");
   await next.click();
   await expect(page.locator("h1")).toContainText("business");
   await page.getByRole("button", { name: "Reading preferences" }).click();

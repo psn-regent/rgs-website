@@ -58,13 +58,16 @@ test("Building a brief on mobile and editing it before sending", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const { slug } of services) {
+  for (const { slug, layout } of services) {
     const pilot = pilots[slug];
     expect(articles.some((a) => a.slug === pilot.guide)).toBe(true);
-    expect(pilot.priorities).toHaveLength(3);
+    const expanded = ["admissions", "web", "marketing"].includes(layout);
+    expect(pilot.priorities).toHaveLength(expanded ? 5 : 3);
   }
   await page.goto("/services/admissions-support");
   const boxes = page.getByRole("checkbox");
+  await expect(boxes).toHaveCount(5);
+  await boxes.last().check();
   await boxes.first().check();
   await boxes.nth(1).check();
   await boxes.first().uncheck();
@@ -72,6 +75,7 @@ test("Building a brief on mobile and editing it before sending", async ({
   await expect(page.getByLabel("Your topic")).toHaveValue("Admissions support");
   const body = page.getByLabel("How can we help?");
   await expect(body).toHaveValue(/Improve requests for missing evidence/);
+  await expect(body).toHaveValue(/Schedule and invigilate assessments/);
   await expect(body).not.toHaveValue(/backlog/);
   await body.fill("Sample text for an admissions team");
   expect(page.url()).not.toContain("Sample");
