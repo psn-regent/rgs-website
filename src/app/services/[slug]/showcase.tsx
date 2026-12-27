@@ -19,6 +19,8 @@ import {
   Mail,
   MailCheck,
   MessagesSquare,
+  Headset,
+  ClipboardList,
   Monitor,
   PanelsTopLeft,
   PencilRuler,
@@ -210,7 +212,11 @@ const cases = {
       label: "Review",
       icon: FileSearch,
       subject: "Application checklist",
-      records: ["Form received", "Evidence checked", "Clearer scan requested"],
+      records: [
+        "Course and intake confirmed",
+        "Identity checked",
+        "Certificate date missing",
+      ],
     },
     {
       label: "Support",
@@ -220,6 +226,26 @@ const cases = {
         "Explain the missing item",
         "Share upload instructions",
         "Confirm receipt",
+      ],
+    },
+    {
+      label: "Interview",
+      icon: Headset,
+      subject: "Interview record",
+      records: [
+        "Application released for interview",
+        "Time and joining details confirmed",
+        "Responses recorded for review",
+      ],
+    },
+    {
+      label: "Assessment",
+      icon: ClipboardList,
+      subject: "Invigilator’s record",
+      records: [
+        "Session scheduled",
+        "Attendance confirmed",
+        "Assessment completed without interruption",
       ],
     },
     {
@@ -297,13 +323,24 @@ export function CasePath({
   const steps = cases[kind];
   const selected = steps[active];
   return (
-    <section className="case-path tint">
+    <PlatformSection
+      className="case-path tint"
+      id={kind === "admissions" ? "admissions-journey" : "back-office-process"}
+    >
       <div className="wrap section">
         <p className="kicker">
           {kind === "admissions" ? "Admissions journey" : "Back-office process"}
         </p>
         <h2>{heading}</h2>
-        <div role="group" aria-label={heading} className="case-stops">
+        <div
+          role="group"
+          aria-label={heading}
+          className="case-stops"
+          style={{
+            gridTemplateColumns:
+              "repeat(var(--columns, " + steps.length + "), minmax(0,1fr))",
+          }}
+        >
           {steps.map(({ icon: Icon, label }, i) => (
             <button
               key={label}
@@ -350,7 +387,7 @@ export function CasePath({
           </div>
         </div>
       </div>
-    </section>
+    </PlatformSection>
   );
 }
 

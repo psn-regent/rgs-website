@@ -61,7 +61,7 @@
   .track[data-pinned]::after {
     content: "";
     display: block;
-    height: 84svh;
+    height: 168svh;
   }
   .track[data-pinned] .panel {
     position: sticky;

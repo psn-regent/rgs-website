@@ -1,5 +1,7 @@
 import { ClientWork } from "./client-work";
 import { Opening, Example, Capabilities } from "./chapters";
+import { Development } from "./studio";
+import { Technology } from "./technology";
 import { PlatformSupport } from "./platforms";
 import { Brief } from "@/components/brief";
 import { pilots } from "@/content/pilots";
@@ -56,9 +58,11 @@ export default async function Detail({
       />
       <div className={"service-page service-" + s.layout}>
         <Opening s={s} />
+        {s.layout === "web" && <Development />}
         {scopeFirst ? <Capabilities s={s} /> : <Example s={s} />}
         <PlatformSupport layout={s.layout} />
         {scopeFirst ? <Example s={s} /> : <Capabilities s={s} />}
+        {s.layout === "web" && <Technology />}
         <ClientWork layout={s.layout} />
         <Delivery practice={practice} />
         <div

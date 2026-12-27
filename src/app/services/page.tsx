@@ -53,7 +53,9 @@ export default function Services() {
               </div>
               <p>{s.overview}</p>
               <ul>
-                {s.scope.slice(0, 3).map(([title]) => (
+                {(
+                  s.highlights ?? s.scope.slice(0, 3).map(([title]) => title)
+                ).map((title) => (
                   <li key={title}>{title}</li>
                 ))}
               </ul>

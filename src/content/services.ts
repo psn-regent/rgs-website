@@ -21,6 +21,7 @@ export type Service = {
   intro: string;
   example: [string, string];
   nextCheck: string;
+  highlights?: string[];
   scope: [string, string][];
   handover: string;
   faq: [string, string][];
@@ -171,16 +172,21 @@ export const services: Service[] = [
     layout: "admissions",
     image: "admissions",
     name: "Admissions support",
-    title: "Outsourced Admissions Support for UK Colleges",
+    title: "Admissions Support, Interviews & Assessments",
     description:
-      "Extend your admissions team during busy intakes with application processing, document checks, applicant portal help and offer administration.",
+      "Support for UK admissions teams, from identity and document verification to interviews, assessment invigilation, applicant queries and offer letters.",
     summary:
-      "Keep applications moving through document checks, offer preparation and applicant queries.",
+      "Take applicants from their first document check through interviews, assessments and offers, with a clear update at each step.",
     overview:
-      "Our team works inside your admissions process. We check applications against your instructions, follow up missing evidence and bring exceptions to the right decision-maker with the history attached.",
+      "We review incoming applications, verify documents and identity, and help applicants resolve missing evidence. We release eligible files for interview, run interviews and invigilate assessments under your procedures. Your team makes the admissions decision.",
+    highlights: [
+      "Application review & verification",
+      "Interviews & assessment invigilation",
+      "Offers & intake reporting",
+    ],
     h1: "Admissions support for UK education providers",
     intro:
-      "For an applicant, waiting for an answer can feel longer than filling in the form. For your team, it might be one missing document among hundreds of files. We help both sides see the next step.",
+      "An applicant has uploaded the last document. Who checks it, releases the file for interview and confirms the assessment date? We manage those steps with your team, from first review to offer.",
     nextCheck:
       "Check the queue again before sending reminders. An applicant who has already supplied a replacement should receive an acknowledgement, even if the team has yet to review it.",
     example: [
@@ -189,32 +195,44 @@ export const services: Service[] = [
     ],
     scope: [
       [
-        "Application processing",
-        "Check submissions for completeness, match supporting documents to your checklist and update statuses in the admissions system. Record the reason behind every referral.",
+        "Initial review & verification",
+        "We check each incoming application against the requirements for its course and intake. We verify supporting documents and identity using your procedures, record the checks and flag discrepancies for review.",
       ],
       [
         "Applicant support",
-        "Help with sign-in, uploads and incomplete forms. Use your templates to explain what is missing, where to send it and how to check progress.",
+        "If a document is missing or a scan is unclear, we explain what the applicant needs to send, where to upload it and when it is due. We help with sign-in and incomplete forms, then check the new evidence before sending another reminder.",
       ],
       [
-        "Offers and decisions",
-        "Prepare conditional or unconditional offer communications following your team’s decision. Track outstanding conditions and route unusual evidence to authorised staff.",
+        "Release & interview",
+        "Once the required checks are complete, we release the application for interview. We schedule the appointment, send joining instructions and conduct the interview using your agreed questions and criteria. We record the responses for your admissions team.",
+      ],
+      [
+        "Admissions assessments",
+        "We schedule the assessment, confirm the applicant’s session and share the instructions in advance. We invigilate the session under your rules, record attendance and refer any interruption or irregularity to the designated lead.",
+      ],
+      [
+        "Decisions & offers",
+        "Your institution makes the decision. We prepare conditional or unconditional offer correspondence using your templates, check the course and intake details, and track any outstanding conditions through to review.",
       ],
       [
         "Daily oversight",
-        "Summarise open cases, time in queue and exceptions awaiting a decision. Agree a handover that works across UK working hours, intake deadlines and campus closures.",
+        "We hand over open cases, time in each queue and upcoming deadlines. The next shift can see who needs a new interview slot, which assessments are complete and which decisions need attention before an intake closes.",
       ],
     ],
     handover:
-      "Share estimated volumes by week, a blank application form and a sample checklist. We’ll define a pilot queue, the cases we must refer to you and the measures you’ll use to review quality.",
+      "Bring your intake dates, expected volumes and a blank checklist. We’ll map the checks that release a file to interview, agree how assessment sessions should run and confirm which decisions stay with your team.",
     faq: [
       [
         "Can we keep admissions decisions in-house?",
-        "Yes. You set the policy and retain decision authority. We can limit our work to document checks, applicant follow-up and preparation for review.",
+        "Yes. You set the policy and retain decision authority. We can handle individual stages or follow a file through to the preparation of your decision letter.",
       ],
       [
-        "How would remote access work?",
-        "Before live processing, we agree which records and actions staff need, who approves access and how concerns are escalated. Your team reviews data handling arrangements and grants access through approved systems.",
+        "Who conducts the interviews and assessments?",
+        "Our team can schedule and conduct admissions interviews, then schedule and invigilate assessments. You specify the criteria, permitted materials, recording requirements and who reviews exceptions.",
+      ],
+      [
+        "Does every applicant follow the same sequence?",
+        "You decide which programmes require an interview or assessment and in what order. We follow those rules and record the next step on each file.",
       ],
       [
         "What if an application is incomplete?",
@@ -222,11 +240,11 @@ export const services: Service[] = [
       ],
       [
         "How do you handle an unusual qualification?",
-        "We record the evidence provided, flag the specific entry requirement in question and refer it to the person you designate. Your admissions team makes the judgement.",
+        "We record the evidence provided and refer the entry requirement in question to your designated reviewer. Your admissions team makes the judgement.",
       ],
       [
-        "What can we see during a busy intake?",
-        "We can group open cases by deadline, age and reason for delay. That helps you distinguish applications awaiting evidence from those ready for an admissions decision.",
+        "How would remote access work?",
+        "Before live processing, we agree which records and actions staff need, who approves access and how concerns are escalated. Your team grants access through approved systems.",
       ],
     ],
     related: "data-management",
@@ -438,17 +456,22 @@ export const services: Service[] = [
     slug: "web-development",
     layout: "web",
     image: "web",
-    name: "Website design & development",
-    title: "Website Design, Development & Web Applications",
+    name: "Web design & app development",
+    title: "Website Design, Web Apps & PWA Development",
     description:
-      "Build accessible websites, customer portals and online forms that connect to your business systems and help people find, book or buy a service.",
+      "RGS designs websites, CMS platforms, employee portals and progressive web apps. Explore our work with WordPress, Strapi, React, Next.js and Node.js.",
     summary:
-      "Turn a visit into an enquiry, a booking or a purchase with websites and portals designed around real tasks.",
+      "Build a website your editors can manage, a portal your team can work in or a web app people can install on their phones.",
     overview:
-      "We plan the pages, design the interactions and build the connections behind a website. A service business might need bookings to reach the right branch. A supplier might need customers to request a quote for a specific product range.",
-    h1: "Website design & development",
+      "From a simple HTML and CSS website to a multi-role business application, we design the interface and build the software behind it. Our experience spans hundreds of websites and 20+ web apps and progressive web apps (PWAs) combined, including our own employee portal, EmpSure.",
+    highlights: [
+      "Website design & content management",
+      "Web apps, portals & PWAs",
+      "APIs, databases & integrations",
+    ],
+    h1: "Websites, portals & web apps",
     intro:
-      "Your visitor has found the right service on a phone between meetings. Can they see where it’s available, what to expect and how to book without scrolling back to the top?",
+      "A website helps a customer book a service. A portal gives your team the tools to deliver it. We design both sides of that experience, from the first screen to the software that keeps each booking up to date.",
     nextCheck:
       "Try the same journey after switching models and using the browser’s Back button. The product shown to the buyer should match the one in the sales inbox.",
     example: [
@@ -458,43 +481,43 @@ export const services: Service[] = [
     scope: [
       [
         "Research & structure",
-        "Map the routes people take from a search, referral or advert. Agree page headings, content ownership and the tasks that matter most.",
+        "Follow a booking from a search result to the team’s calendar. Map the information a customer needs and the decisions a colleague makes when they receive the request.",
       ],
       [
         "Design & accessibility",
-        "Prototype layouts for keyboards, touchscreens and smaller displays. Test labels, error messages and reading order before the build is complete.",
+        "Turn the key screens into a working prototype. Try it on a phone, navigate with a keyboard and correct an error. Carry the approved type, spacing, controls and feedback into a reusable interface library.",
       ],
       [
         "Development & integrations",
-        "Build responsive pages, portals and forms. Connect suitable customer, booking and payment tools and plan what happens when a connection fails.",
+        "Build the interface, API and data model together. Connect the calendar, check who can change a booking and handle two people trying to reserve the last slot.",
       ],
       [
         "Launch & improvement",
-        "Map redirects from the old site, test key journeys and check search metadata. Review where visitors hesitate or abandon a task after launch.",
+        "Test permissions, redirects, analytics and recovery from a failed connection. After launch, check where visitors abandon a booking and whether staff have to re-enter any details.",
       ],
     ],
     handover:
-      "Share one public page, one action you want a visitor to complete and the destination for the enquiry. We’ll outline a first prototype and the checks needed before launch.",
+      "Bring a page, a spreadsheet or a task your team repeats every day. Tell us who starts it and who needs the result. We’ll suggest a first prototype and identify the systems it needs to connect to.",
     faq: [
       [
-        "Can you improve one part of our current site?",
-        "A booking form, product finder or landing page can be a starting point. We check how it fits your current platform and how people reach it.",
+        "Do we need a website, a portal or a PWA?",
+        "For content and enquiries, start with a website. A portal makes sense when people sign in to review records, make decisions or return to work in progress. A progressive web app can add installation and features such as saving a draft when a connection drops.",
       ],
       [
         "Can our team maintain the content?",
-        "We plan which fields editors need to change, how publishing should work and what should remain consistent across pages.",
+        "Yes. We can use WordPress for a site your editors manage directly or Strapi when a website and an app need the same content. We agree what editors can change, what needs approval and which parts of the design stay consistent.",
+      ],
+      [
+        "Can you work with our existing software?",
+        "We start with one exchange, such as passing a booking to your scheduling system. We map the fields and permissions, then test a successful update, a duplicate and a failed request.",
       ],
       [
         "What happens to links when we move to a new site?",
         "We match existing addresses to their new destinations and test redirects, including links in campaigns and documents. We flag any pages that need a decision before launch.",
       ],
       [
-        "How will you check a form works on mobile?",
-        "We complete a test enquiry on a small screen, deliberately make a mistake and correct it. We then check the confirmation and confirm that the right team received the enquiry.",
-      ],
-      [
-        "Can accessibility be part of the design review?",
-        "Yes. We review the reading order, contrast and keyboard journey while changes are still easy to make. Before launch, we check the working pages with your agreed assistive technologies.",
+        "How do you test the interface?",
+        "We check the reading order, contrast and keyboard journey in the prototype. Before launch, we test complete tasks on agreed devices and assistive technologies, including mistakes and recovery.",
       ],
     ],
     related: "digital-marketing",
@@ -504,16 +527,21 @@ export const services: Service[] = [
     layout: "marketing",
     image: "marketing",
     name: "Digital marketing & creative",
-    title: "Digital Marketing, Brand Design & Creative Services",
+    title: "Branding, Logo Design & Digital Marketing",
     description:
-      "Plan search, social and email campaigns with brand design, content, landing pages and reporting connected to enquiries and customer outcomes.",
+      "Brand strategy, logo and graphic design, social media management, SEO and paid campaigns on Google, Meta and LinkedIn from Regent Global Services.",
     summary:
-      "Connect brand design, search, social and email campaigns to the conversations your sales team wants to have.",
+      "Create a recognisable identity and put it to work through graphic design, social media management, search and paid advertising.",
     overview:
-      "We work from the audience and the decision you want them to make. For a product launch, that could mean a search campaign, a live demonstration, a short guide and a follow-up that changes once a visitor has booked a call.",
-    h1: "Digital marketing & creative services",
+      "Our designers create logos, visual identities and artwork for print and digital channels. Our marketing team plans what to publish, manages social accounts and runs search and advertising campaigns. You can brief either team on its own or bring them together for a launch.",
+    highlights: [
+      "Brand identity, logos & graphic design",
+      "SEO & social media management",
+      "Google, Meta & LinkedIn ads",
+    ],
+    h1: "Branding, design & digital marketing",
     intro:
-      "The advert worked. The visitor clicked. Now the landing page has to answer the question that earned that click. We plan the campaign, creative work and follow-up together.",
+      "A customer might first see your logo on a small social post, then find your website through search. We shape the identity they recognise across both, create the artwork and manage the campaigns that bring them to you.",
     nextCheck:
       "Ask sales to record why they decline enquiries for a week. Compare those reasons with the advert people saw before deciding which message to change.",
     example: [
@@ -522,44 +550,52 @@ export const services: Service[] = [
     ],
     scope: [
       [
-        "Audience & positioning",
-        "Identify who the campaign is for, what they need to decide and which evidence will help them choose.",
+        "Logo design & brand identity",
+        "We explore what sets your organisation apart, develop logo concepts and test the preferred direction in full colour, in one colour and at small sizes. We document typography, spacing and colour choices so your team can use the identity consistently.",
       ],
       [
-        "Brand & creative work",
-        "Develop visual concepts, digital ads, landing page copy and sales materials with a clear review and approval process.",
+        "Graphic design & campaign artwork",
+        "Turn one concept into layouts for web pages, social posts, adverts, presentations and print. We prepare the right crops and formats for each placement, with reusable templates for recurring content.",
       ],
       [
-        "Campaign delivery",
-        "Coordinate search, social and email activity around a launch, event or ongoing service. Match each audience to an appropriate landing page.",
+        "Search engine optimisation (SEO)",
+        "Find the questions people ask before they buy. We map search intent to pages, improve headings, copy and internal links, and work with developers on indexing and page speed. We track the enquiries those visits lead to.",
       ],
       [
-        "Reporting & refinement",
-        "Follow traffic through to enquiries, bookings and sales where data is available. Review quality with the people handling the leads.",
+        "Social media management",
+        "Build an editorial calendar around your audience. Our designers produce platform-specific graphics and our team writes captions, coordinates approvals, schedules posts and uses audience responses to plan the next round.",
+      ],
+      [
+        "Google, Meta & LinkedIn ads",
+        "We run Google Ads for people actively searching, develop image and video concepts for Meta, and reach relevant professional audiences on LinkedIn. We test different messages, manage budgets and compare the quality of enquiries by channel.",
+      ],
+      [
+        "Email & performance reporting",
+        "Connect landing pages and email follow-ups to the offer people saw. Compare clicks, enquiries, meetings and sales where data is available, then use feedback from your sales team to decide which creative work to develop next.",
       ],
     ],
     handover:
-      "Bring a campaign brief or a public example and one question your sales team hears frequently. We’ll trace it from first impression to follow-up.",
+      "Bring an existing logo, a brief for a new identity or a campaign you want to improve. Tell us who needs to recognise the brand and what you want them to do next. We’ll agree the first creative direction and how to review it.",
     faq: [
       [
-        "Can we use our existing brand guidelines?",
-        "Yes. We work with your existing identity, tone and approval process, including any rules for local or partner campaigns.",
+        "Can we commission just a logo or visual identity?",
+        "Yes. We can start with a logo, refresh an existing mark or develop a wider identity. We agree the file formats, colour variants, usage guidance and templates you need at the outset.",
       ],
       [
-        "Can we start with creative work alone?",
-        "A launch kit, a landing page or a set of campaign templates can be scoped independently. We agree formats and handover files before design begins.",
+        "Can you work within our existing brand guidelines?",
+        "We use your approved colours, typography, tone and asset library. Where a new format needs a design decision, we show it in context for approval.",
       ],
       [
-        "Who signs off the campaign before launch?",
-        "You nominate the approver for copy, creative work and spend. We bring the advert, landing page and response message together so the approver can check the whole journey.",
+        "Can you design and manage our social posts?",
+        "Yes. We can take a post from a content plan through copy, graphic design, approval and publishing, then review how the audience responded.",
       ],
       [
-        "Can you work with our in-house marketing team?",
-        "Yes. We can take on a defined part of the work, such as design variants or landing pages. We agree file formats, review dates and ownership of the source files with your team.",
+        "Who signs off advertising spend?",
+        "You approve the channels, budget and creative before launch. We agree which changes need a fresh sign-off and how you want to review performance.",
       ],
       [
-        "How do we know which enquiries are useful?",
-        "First agree what a useful enquiry looks like with the people who respond. Compare their feedback with the source of each enquiry before deciding where to invest next.",
+        "Can you work with our in-house team?",
+        "Yes. For example, your marketing team might own the calendar while our designers prepare the creative assets, or your team might supply the artwork and brief us on media buying and SEO.",
       ],
     ],
     related: "web-development",

@@ -21,7 +21,12 @@ import { menuServices } from "@/content/services";
 import { site } from "@/content/site";
 export function Enquiry() {
   const query = useSearchParams();
-  const service = menuServices.find((s) => s.name === query.get("service"));
+  const requested = query.get("service");
+  const service = menuServices.find((s) =>
+    requested === "Website design & development"
+      ? s.slug === "web-development"
+      : s.name === requested,
+  );
   const topic = query.get("product") === "EmpSure" ? "EmpSure" : service?.name;
   const items = query.getAll("item");
   const selected =

@@ -138,9 +138,9 @@ const queue = [
   {
     name: "Complete file",
     icon: FileCheck2,
-    action: "Prepare for review",
+    action: "Release for interview",
     detail:
-      "The required evidence is legible and complete. Pass the file to the college with the checklist attached. An authorised officer makes the decision.",
+      "The documents and identity checks are complete. This course requires an interview. Release the file, arrange a time with the applicant and send the joining instructions.",
   },
   {
     name: "Missing evidence",

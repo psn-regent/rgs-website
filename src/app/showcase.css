@@ -258,7 +258,6 @@
 /* A case moving through a team */
 .case-stops {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   isolation: isolate;
 }
 .case-stops button {
@@ -505,6 +504,13 @@
   }
 }
 @media (max-width: 810px) {
+  #admissions-journey .case-stops {
+    --columns: 3;
+    row-gap: 1.15rem;
+  }
+  #admissions-journey .case-stops button:nth-child(4)::before {
+    display: none;
+  }
   .workbench [role="group"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -30,11 +30,11 @@ export const home = {
       image: "lightbook",
     },
     {
-      label: "Website design & development",
-      h1: ["From first", "click to new", "customer."],
+      label: "Web design & app development",
+      h1: ["From first", "click to", "daily use."],
       description:
-        "Help people find the right service, ask a question and book a call on any device. We connect your website to the people who respond.",
-      action: "Explore web development",
+        "From a public website to a staff portal, we design the screens and build the systems that connect customers with your team.",
+      action: "Explore websites & apps",
       href: "/services/web-development",
       image: "web",
     },

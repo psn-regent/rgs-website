@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { AccordionItem } from "@/components/accordion-item";
 import { Crumbs, Art } from "@/components/ui";
 import { PlatformLink } from "./platforms";
 import { PlatformSection } from "./platform-section";
+import { BrandStudio } from "./studio";
 import { ChapterTrack } from "./chapter-track";
 import type { Service } from "@/content/services";
 import { number } from "@/content/site";
@@ -29,8 +30,11 @@ const headings: Record<Service["layout"], [string, string]> = {
   records: ["Data management", "From raw data to a reliable report"],
   it: ["IT service desk", "Inside the support desk"],
   "campus-support": ["Customer support", "What happens after hello?"],
-  web: ["Web design & development", "From first sketch to launch"],
-  marketing: ["Digital marketing", "Campaigns from brief to review"],
+  web: ["Web design & app development", "From first sketch to launch"],
+  marketing: [
+    "Creative & digital services",
+    "From brand identity to paid media",
+  ],
 };
 export function Opening({ s }: { s: Service }) {
   const crumb = (
@@ -57,6 +61,16 @@ export function Opening({ s }: { s: Service }) {
         Talk to our team <ArrowUpRight size={19} />
       </Link>
       <PlatformLink layout={s.layout} />
+      {s.layout === "web" && (
+        <a className="text-link" href="#development">
+          Explore what we build <ArrowDown size={18} />
+        </a>
+      )}
+      {s.layout === "marketing" && (
+        <a className="text-link" href="#brand-studio">
+          Explore brand design <ArrowDown size={18} />
+        </a>
+      )}
     </div>
   );
   const pitch = (
@@ -195,6 +209,7 @@ export function Opening({ s }: { s: Service }) {
               </div>
             </div>
           </section>
+          <BrandStudio />
           <FollowUp />
         </>
       );
@@ -304,11 +319,12 @@ export function Capabilities({ s }: { s: Service }) {
             <div className="field-note">
               {s.layout === "marketing" ? (
                 <>
-                  <h3>Before the first advert runs</h3>
+                  <h3>Will it still look like your brand?</h3>
                   <p>
-                    Ask a sales colleague to follow the advert and request a
-                    demonstration. Can they tell which product the visitor saw
-                    and what the invitation promised?
+                    Put a profile picture, a printed invitation and a mobile
+                    advert side by side. Even when the full logo won’t fit, the
+                    type, colour and imagery should tell people who they’re
+                    hearing from.
                   </p>
                 </>
               ) : (

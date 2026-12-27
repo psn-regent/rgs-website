@@ -32,6 +32,15 @@
 .service-copy .pill {
   margin-top: 2rem;
 }
+:is(.web-top, .creative-top) .service-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.65rem;
+}
+:is(.web-top, .creative-top) .service-copy .pill {
+  margin-top: 0;
+}
 .svc-centre {
   max-width: 60rem;
   margin-inline: auto;

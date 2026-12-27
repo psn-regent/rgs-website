@@ -29,6 +29,11 @@ test("The statement after services reveals in both directions and releases into 
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
     await expect(panel).toHaveCSS("position", "sticky");
+    expect(
+      await statement.evaluate(
+        (el) => el.clientHeight - el.firstElementChild!.clientHeight,
+      ),
+    ).toBeCloseTo(800 * 1.68, 0);
     await seek(0.1);
     const initial = await position();
     await expect(light).toHaveCSS("animation-name", "none");
@@ -48,7 +53,13 @@ test("The statement after services reveals in both directions and releases into 
     await seek(0.1);
     expect(await position()).toBe(initial);
     await expect.poll(() => colour(end)).toBe(muted);
-    await seek(1.7);
+    // Release the pin and bring the following section to the top.
+    await statement.evaluate((el) =>
+      window.scrollBy({
+        top: el.getBoundingClientRect().bottom,
+        behavior: "instant",
+      }),
+    );
     await expect(page.getByText("Working across time zones")).toBeInViewport();
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -218,9 +229,10 @@ test("The project, case and system controls expose one stage at a time", async (
           ".workbench button,.case-stops button,.map-network button",
         ),
       );
-    await expect(buttons).toHaveCount(4);
+    const count = slug === "admissions-support" ? 6 : 4;
+    await expect(buttons).toHaveCount(count);
     const panels = page.locator(".stage-caption > div");
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < count; i++) {
       const button = buttons.nth(i);
       await button.press("Space");
       await expect(button).toHaveAttribute("aria-pressed", "true");

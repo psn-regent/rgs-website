@@ -61,10 +61,12 @@ export function enableSectionSnap() {
   let tailUntil = 0;
   let nativeDirection = 0;
   let nativeUntil = 0;
+  let firstWheelScroll = false;
   let touch: Touch | undefined;
 
   function cancel() {
     cancelAnimationFrame(frame);
+    firstWheelScroll = false;
     frame = glide = nativeDirection = tailUntil = 0;
     touch = undefined;
   }
@@ -127,13 +129,21 @@ export function enableSectionSnap() {
     }
     // In a long section the browser owns scrolling. Check again as the
     // native movement crosses the boundary, even for a single wheel notch.
+    // On first paint the compositor can deliver that first scroll late.
     nativeDirection = direction;
-    nativeUntil = now + 180;
+    firstWheelScroll = true;
+    nativeUntil = now + 600;
   }
 
   function onScroll() {
-    if (nativeDirection && performance.now() < nativeUntil)
-      advance(nativeDirection);
+    const now = performance.now();
+    if (!nativeDirection || now >= nativeUntil) return;
+    // Keep the original short follow-up window once wheel movement starts.
+    if (firstWheelScroll) {
+      firstWheelScroll = false;
+      nativeUntil = now + 180;
+    }
+    advance(nativeDirection);
   }
 
   function start(event: TouchEvent) {

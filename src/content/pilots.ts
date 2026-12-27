@@ -50,6 +50,8 @@ export const pilots: Record<string, Pilot> = {
       "Clear a backlog of document checks",
       "Improve requests for missing evidence",
       "Prepare decision files for campus approval",
+      "Schedule and conduct interviews",
+      "Schedule and invigilate assessments",
     ],
     guide: "admissions-queues",
   },
@@ -111,21 +113,25 @@ export const pilots: Record<string, Pilot> = {
       "Redesign a website",
       "Improve a booking or enquiry form",
       "Connect a website to business software",
+      "Build a web app, portal or PWA",
+      "Set up or migrate a CMS",
     ],
     guide: "campaign-handover",
   },
   "digital-marketing": {
-    title: "One launch, three replies",
+    title: "An identity for a new product",
     trial:
-      "Draft an invitation and a landing page for a product demonstration. Prepare different follow-ups for people who attended, missed the session or already booked a call.",
+      "Choose one product and one audience. Develop a logo direction, a colour palette and a headline, then try them on a LinkedIn post, an invitation and a mobile landing page.",
     review:
-      "Check whether the promise in the invitation survives the entire journey. Agree how the sales team will report the quality of enquiries.",
+      "Review the three designs side by side. Check that the mark reads at a small size, that the invitation is clear and that the landing page delivers what the post promised.",
     challenge:
-      "Change a registration after the follow-up list is prepared. Check that a visitor who has just booked a call comes off the reminder list before it goes out.",
+      "Remove the colour and reduce the logo to the size of a profile picture. Can someone still recognise the product?",
     priorities: [
       "Plan a product launch",
       "Create digital campaign assets",
       "Improve the quality of sales enquiries",
+      "Design a logo or brand identity",
+      "Manage social media, SEO or paid ads",
     ],
     guide: "campaign-handover",
   },

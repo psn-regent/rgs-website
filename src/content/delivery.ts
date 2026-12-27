@@ -422,8 +422,8 @@ export const delivery: Record<Service["layout"], Delivery> = {
         "Start with the approved offer, audience and evidence behind each claim. Give writers and designers the same source material.",
       ],
       [
-        "Adapt the invitation",
-        "Check language, imagery, availability and local times with the market owner. A call to book a meeting should offer slots the sales team can cover.",
+        "Adapt the artwork",
+        "A translated headline may need two lines on a phone. We adjust the type, image crop and spacing in each layout, then check the language and local event times with your team.",
       ],
       [
         "Keep approvals clear",
@@ -440,7 +440,7 @@ export const delivery: Record<Service["layout"], Delivery> = {
         ],
         [
           "UK edition",
-          "Invitation gives the local start time. The booking page shows the same session and the correct availability.",
+          "The printed invitation and social post show the same local start time. Both lead to the correct session on the booking page.",
         ],
         [
           "Sales follow-up",
