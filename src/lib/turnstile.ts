@@ -44,9 +44,11 @@ export async function verifyTurnstile(
   );
   if (!response.ok) throw new Error("Verification service unavailable");
   const result = await response.json();
-  return (
-    result?.success === true &&
-    result.hostname === config.origin.hostname &&
-    result.action === "contact"
-  );
+  if (
+    result?.success !== true ||
+    result.hostname !== config.origin.hostname ||
+    result.action !== "contact"
+  )
+    return null;
+  return { solvedAt: Date.parse(result.challenge_ts) };
 }

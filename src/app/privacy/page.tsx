@@ -74,6 +74,14 @@ export default function Privacy() {
           This lookup uses only the part after the @ sign.
         </p>
         <p>
+          To reduce spam, we check for repeated wording, promotional links,
+          temporary email domains and unusually fast submissions. We use coded
+          fingerprints of the address and message to recognise repeat sends for
+          up to an hour. We clear expired fingerprints when processing new
+          enquiries. Our daily counts of sends and rejection reasons contain no
+          contact details or message text.
+        </p>
+        <p>
           For vacancies, follow the application route in the listing. Check the
           destination and its privacy information before sharing documents.
           Please keep personal records and sensitive information out of general

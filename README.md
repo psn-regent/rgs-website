@@ -36,7 +36,7 @@ The default browser tests expect Chrome, a production build and a free loopback 
 
 ## Public content
 
-Insights combines the built-in guides from `src/content/articles.ts` with published EmpSure articles. Careers lists approved vacancies. See [publishing and VM setup](docs/empsure.md). The Next.js contact endpoint at `/api/contact` verifies Cloudflare Turnstile and uses Brevo’s transactional email API. A persistent directory on the VM limits the website to ten sending attempts per UTC day. Visitors can copy their message whenever sending is unavailable. See [VM setup for Turnstile and Brevo](docs/contact.md). The website does not receive job applications.
+Insights combines the built-in guides from `src/content/articles.ts` with published EmpSure articles. Careers lists approved vacancies. See [publishing and VM setup](docs/empsure.md). The Next.js contact endpoint at `/api/contact` verifies Cloudflare Turnstile and uses Brevo’s transactional email API. A persistent directory on the VM limits the website to a maximum of 50 sending attempts per UTC day. The deployed limit is set by the VM. Visitors can copy their message whenever sending is unavailable. See [VM setup for Turnstile and Brevo](docs/contact.md). The website does not receive job applications.
 
 Never put a portal credential in browser code.
 

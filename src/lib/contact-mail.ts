@@ -18,7 +18,7 @@ const settings = z.object({
   from: email,
   to: email,
   quotaDir: z.string().refine(isAbsolute),
-  dailyLimit: z.number().int().min(1).max(10),
+  dailyLimit: z.number().int().min(1).max(50),
 });
 
 export function readMailSettings() {
@@ -27,7 +27,7 @@ export function readMailSettings() {
     from: process.env.BREVO_SENDER_EMAIL?.trim() || "contact-form@rgsin.com",
     to: process.env.CONTACT_TO?.trim() || site.email,
     quotaDir: process.env.CONTACT_QUOTA_DIR?.trim(),
-    dailyLimit: Number(process.env.CONTACT_DAILY_LIMIT ?? 10),
+    dailyLimit: Number(process.env.CONTACT_DAILY_LIMIT),
   }).data;
 }
 

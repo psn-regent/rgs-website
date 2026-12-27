@@ -1,4 +1,3 @@
-import { isIP } from "node:net";
 import { protectionSettings, verifyTurnstile } from "@/lib/turnstile";
 import {
   acceptsMail,
@@ -6,7 +5,11 @@ import {
   enquiry,
   readMailSettings,
 } from "@/lib/contact-mail";
-import { hasCapacity, reserveSend } from "@/lib/contact-quota";
+import { hasCapacity } from "@/lib/contact-quota";
+import { contactAddress, windowLimit } from "@/lib/contact-burst";
+import { recordContactEvent, type ContactEvent } from "@/lib/contact-events";
+import { sendOnce } from "@/lib/contact-history";
+import { assessEnquiry } from "@/lib/contact-spam";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "no-store" };
@@ -27,32 +30,23 @@ export async function GET(request: Request) {
   );
 }
 
-function failure(status: number, error: string) {
-  return Response.json({ error }, { status, headers });
+async function failure(
+  status: number,
+  error: string,
+  reason: ContactEvent,
+  retry?: number,
+) {
+  await recordContactEvent(reason);
+  return Response.json(
+    { error },
+    {
+      status,
+      headers: retry ? { ...headers, "Retry-After": String(retry) } : headers,
+    },
+  );
 }
 
-// Short-lived, per-instance limits. Bound the number of entries as well
-// as the work a single address can trigger. The VM proxy must overwrite
-// X-Real-IP and be the only public entry point to the app.
-const attempts = new Map<string, number>();
-let total = 0;
-let resetAt = 0;
-function limited(request: Request) {
-  const now = Date.now();
-  if (now >= resetAt) {
-    attempts.clear();
-    total = 0;
-    resetAt = now + 600_000;
-  }
-  const address = request.headers.get("x-real-ip");
-  const key = address && isIP(address) ? address : "unknown";
-  const count = attempts.get(key) ?? 0;
-  if (count >= 5 || total >= 60) return true;
-  attempts.set(key, count + 1);
-  total++;
-  return false;
-}
-
+const verifiedLimit = windowLimit(5, 60, 600_000);
 const maxBytes = 16_384;
 
 async function readBody(request: Request) {
@@ -81,16 +75,17 @@ export async function POST(request: Request) {
   const expected =
     protection?.origin.origin ?? new URL(request.url).protocol + "//" + host;
   if (origin !== expected || (protection && host !== protection.origin.host))
-    return failure(403, "origin");
+    return failure(403, "origin", "origin");
   if (
     request.headers.get("content-type")?.split(";")[0].trim() !==
     "application/json"
   )
-    return failure(415, "format");
+    return failure(415, "format", "format");
   if (Number(request.headers.get("content-length")) > maxBytes)
-    return failure(413, "size");
+    return failure(413, "size", "size");
 
-  const parsed = enquiry.safeParse(await readBody(request).catch(() => null));
+  const payload = await readBody(request).catch(() => null);
+  const parsed = enquiry.safeParse(payload);
   if (!parsed.success) {
     const field = parsed.error.issues[0].path[0];
     return failure(
@@ -98,33 +93,53 @@ export async function POST(request: Request) {
       field === "email" || field === "name" || field === "message"
         ? field
         : "invalid",
+      payload?.website ? "honeypot" : "invalid",
     );
   }
   const config = readMailSettings();
-  if (!config || !protection) return failure(503, "unavailable");
+  if (!config || !protection) return failure(503, "unavailable", "unavailable");
 
   const token = parsed.data.turnstileToken;
-  if (!token) return failure(403, "verification");
+  if (!token) return failure(403, "verification", "verification");
+  const check = await verifyTurnstile(protection, token).catch(() => undefined);
+  if (!check)
+    return failure(check === null ? 403 : 503, "verification", "verification");
+
+  const limited = verifiedLimit(contactAddress(request));
+  if (limited)
+    return failure(
+      429,
+      "limit",
+      limited === "ip" ? "ip_limit" : "total_limit",
+      600,
+    );
+
+  const domain = parsed.data.email.split("@")[1];
+  const assessment = assessEnquiry(domain, parsed.data.message, check.solvedAt);
+  if (assessment.fast) await recordContactEvent("fast_signal");
+  if (assessment.temporary) await recordContactEvent("disposable_signal");
+  if (assessment.blocked) return failure(422, "review", "spam");
   try {
-    if (!(await verifyTurnstile(protection, token)))
-      return failure(403, "verification");
+    if (!(await acceptsMail(domain))) return failure(422, "domain", "domain");
   } catch {
-    return failure(503, "verification");
-  }
-  if (limited(request)) return failure(429, "limit");
-  try {
-    if (!(await acceptsMail(parsed.data.email.split("@")[1])))
-      return failure(422, "domain");
-  } catch {
-    return failure(503, "dns");
+    return failure(503, "dns", "dns");
   }
 
-  if (!(await reserveSend(config))) return failure(503, "unavailable");
-  try {
-    if (!(await deliver(config, parsed.data))) return failure(502, "delivery");
-    return Response.json({ sent: true }, { headers });
-  } catch {
-    // Never return provider errors, key material or the enquiry to the browser.
-    return failure(502, "delivery");
+  const outcome = await sendOnce(config, protection.secret, parsed.data, () =>
+    deliver(config, parsed.data),
+  ).catch(() => "unavailable" as const);
+  switch (outcome) {
+    case "duplicate":
+    case "in_progress":
+      return failure(409, outcome, outcome);
+    case "email_limit":
+      return failure(429, outcome, outcome);
+    case "unavailable":
+      return failure(503, outcome, outcome);
+    case "delivery":
+      return failure(502, outcome, outcome);
+    case "sent":
+      await recordContactEvent("sent");
+      return Response.json({ sent: true }, { headers });
   }
 }

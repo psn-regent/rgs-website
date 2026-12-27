@@ -208,7 +208,11 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
   const origin = "https://contact.example.test";
   const quotaDir = testInfo.outputPath("quota");
   await mkdir(quotaDir, { recursive: true });
-  const request = (token?: string, host = "contact.example.test") =>
+  const request = (
+    token?: string,
+    host = "contact.example.test",
+    email = enquiry.email,
+  ) =>
     new Request("http://127.0.0.1:3210/api/contact", {
       method: "POST",
       headers: {
@@ -217,7 +221,7 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
         "content-type": "application/json",
         "x-real-ip": "192.0.2.4",
       },
-      body: JSON.stringify({ ...enquiry, turnstileToken: token }),
+      body: JSON.stringify({ ...enquiry, email, turnstileToken: token }),
     });
   try {
     process.env = {
@@ -292,7 +296,9 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
     expect((await POST(otherClient)).status).toBe(422);
     globalThis.fetch = async () => Response.json({}, { status: 503 });
     expect((await POST(request("example"))).status).toBe(503);
-    expect(await readdir(quotaDir)).toEqual([]);
+    expect(
+      (await readdir(quotaDir)).filter((f) => f.startsWith("rgs-contact-")),
+    ).toEqual([]);
 
     Resolver.prototype.resolveMx = async () => [
       { exchange: "mail.example.test", priority: 0 },
@@ -311,8 +317,8 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
       if (calls.length === 2) return Response.json({}, { status: 201 });
       return Response.json({ messageId: "accepted" }, { status: 201 });
     };
-    const send = () => {
-      const req = request("example");
+    const send = (email = enquiry.email) => {
+      const req = request("example", undefined, email);
       req.headers.set("x-real-ip", "192.0.2.6");
       return POST(req);
     };
@@ -322,7 +328,7 @@ test("VM accepts only a verified action on the configured HTTPS origin before de
     expect((await send()).status).toBe(502);
     expect(await (await send()).json()).toEqual({ sent: true });
     expect(await status()).toEqual({ available: false });
-    expect((await send()).status).toBe(503);
+    expect((await send("another@example.org")).status).toBe(503);
     expect(calls).toHaveLength(3);
     expect(calls[0]).toMatchObject({
       method: "POST",

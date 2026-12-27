@@ -57,6 +57,15 @@ const errors: Record<string, string> = {
   verification: "We couldn’t complete the spam check. Please try again.",
   dns: "We couldn’t check your email domain just now. Please try again shortly.",
   limit: "Too many attempts. Please wait 10 minutes or email us directly.",
+  burst: "Please wait a minute before trying again, or email us directly.",
+  email_limit:
+    "We’ve reached the hourly limit for this address. Your draft is still here. Please try later or email us directly.",
+  in_progress:
+    "A request from this address is still in progress. Please wait a moment and check the original form.",
+  duplicate:
+    "A matching enquiry was submitted recently. We haven’t sent another copy. If you didn’t see a confirmation, please email us directly.",
+  review:
+    "We couldn’t send this enquiry. Try a shorter message with fewer repeated phrases or links, or email us directly.",
   unavailable: "Message not sent. Email " + site.email + ".",
 };
 export function Draft({
@@ -192,7 +201,7 @@ export function Draft({
         setStatus("Message sent. Thank you for getting in touch.");
       } else {
         setDeliveryFailed(
-          result.error === "delivery" || result.error === "limit",
+          !["email", "name", "message", "domain"].includes(result.error),
         );
         if (result.error === "unavailable") setSiteKey(null);
         const field = result.error === "domain" ? "email" : result.error;
