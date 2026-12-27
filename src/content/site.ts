@@ -1,3 +1,26 @@
+export const socialProfiles = [
+  {
+    name: "LinkedIn",
+    handle: "Regent Global Services",
+    href: "https://www.linkedin.com/company/regent-global-services",
+  },
+  {
+    name: "Instagram",
+    handle: "@regentglobal",
+    href: "https://www.instagram.com/regentglobal",
+  },
+  {
+    name: "Facebook",
+    handle: "RegentGlobalServices",
+    href: "https://www.facebook.com/RegentGlobalServices",
+  },
+  {
+    name: "X (Twitter)",
+    handle: "@Regent_Global",
+    href: "https://x.com/Regent_Global",
+  },
+] as const;
+
 export const site = {
   name: "Regent Global Services",
   origin: "https://www.rgsin.com",
@@ -89,11 +112,11 @@ export const pages = {
   },
   careers: {
     introduction:
-      "Curious about a role? Try a sample task and see how a developer, a designer and a support colleague might approach the same problem.",
+      "Try a task from one of our teams, see how colleagues learn from each other and find out what to ask about a role before you apply.",
     title: "Careers at RGS",
     h1: "Work with us.",
     description:
-      "Explore opportunities at Regent Global Services in Kochi across software development, business operations, IT and creative services.",
+      "Explore careers at Regent Global Services in Kochi, from software development and IT support to design, digital marketing and business operations.",
   },
   contact: {
     title: "Contact RGS",

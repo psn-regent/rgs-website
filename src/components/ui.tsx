@@ -3,6 +3,7 @@ import { FooterTide, EnquiryRibbons } from "./currents";
 import { CopyEmail, FooterRule } from "./footer-controls";
 import { categories } from "./service-menu";
 import { TimeBridge } from "./time-bridge";
+import { SocialLinks } from "./social-links";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -311,6 +312,7 @@ export function Footer() {
         <small>
           © {new Date().getFullYear()} Regent Global Services Pvt. Ltd.
         </small>
+        <SocialLinks compact />
         <nav aria-label="Website policies">
           <Link href="/privacy">
             <ShieldCheck size={17} aria-hidden />

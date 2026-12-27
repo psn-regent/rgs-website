@@ -27,7 +27,11 @@ export function Enquiry() {
       ? s.slug === "web-development"
       : s.name === requested,
   );
-  const topic = query.get("product") === "EmpSure" ? "EmpSure" : service?.name;
+  const topic =
+    query.get("product") === "EmpSure"
+      ? "EmpSure"
+      : (service?.name ??
+        (query.get("topic") === "careers" ? "Careers" : undefined));
   const items = query.getAll("item");
   const selected =
     topic !== "EmpSure" && service
@@ -260,7 +264,12 @@ export function Draft({
         <label>
           Your topic
           <span className="topic-field">
-            <select name="topic" required defaultValue={topic ?? topics[0]}>
+            <select
+              id="contact-topic"
+              name="topic"
+              required
+              defaultValue={topic ?? topics[0]}
+            >
               {topics.map((s) => (
                 <option key={s}>{s}</option>
               ))}

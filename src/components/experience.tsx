@@ -103,7 +103,11 @@ export function Experience({ children }: { children: ReactNode }) {
     const frame = requestAnimationFrame(() => {
       if (window.location.hash !== hash) return;
       const target = document.getElementById(hash.slice(1));
-      if (target?.matches("#highlights, #service-links, .catalogue-item"))
+      if (
+        target?.matches(
+          "#highlights, #service-links, .catalogue-item, #opportunities",
+        )
+      )
         target.scrollIntoView({ behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);

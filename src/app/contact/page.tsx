@@ -1,7 +1,19 @@
 import { Suspense } from "react";
 import { Questions } from "@/components/chapters";
+import { SocialLinks } from "@/components/social-links";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ArrowUpRight, Clock3 } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ArrowUpRight,
+  Clock3,
+  MessagesSquare,
+  ShieldCheck,
+  ArrowDown,
+} from "lucide-react";
+import { TopicPicker } from "./topic-picker";
+import styles from "./contact.module.css";
 import { site, pages } from "@/content/site";
 import { Crumbs } from "@/components/ui";
 import { Draft, Enquiry } from "./draft";
@@ -45,10 +57,15 @@ export default function Contact() {
                   <ArrowUpRight size={20} />
                 </a>
               </address>
-              <a className="text-link" href="#times">
-                <Clock3 size={19} />
-                Compare London & Kochi times
-              </a>
+              <div className={styles.shortcuts}>
+                <a className="text-link" href="#times">
+                  <Clock3 size={19} />
+                  Compare London & Kochi times
+                </a>
+                <a className="text-link" href="#social">
+                  Social profiles <ArrowDown aria-hidden size={18} />
+                </a>
+              </div>
             </div>
             <Suspense fallback={<Draft initial="" pending />}>
               <Enquiry />
@@ -56,7 +73,32 @@ export default function Contact() {
           </div>
         </div>
       </section>
-      <section className="night visit">
+      <section
+        className={"wrap section split " + styles.topics}
+        id="topics"
+        aria-labelledby="topics-title"
+      >
+        <div data-reveal>
+          <p className="kicker">Choose a topic</p>
+          <h2 id="topics-title">
+            What brings you <em className="editorial">here?</em>
+          </h2>
+          <p className="lead">
+            Choose the closest match and we’ll select it in the form above. You
+            can change it there, and anything you’ve written will stay in place.
+          </p>
+          <div className={styles.support}>
+            <h3>Already working with us?</h3>
+            <p>
+              For an urgent issue, use the support channel agreed with your
+              team. If you have a ticket open, reply there so the person helping
+              you can see the history.
+            </p>
+          </div>
+        </div>
+        <TopicPicker />
+      </section>
+      <section className="night visit" id="office">
         <Image
           src="/art/kochi.webp"
           width={2172}
@@ -101,6 +143,104 @@ export default function Contact() {
               Find a time across time zones
             </a>
           </div>
+        </div>
+      </section>
+      <section className="tint" id="next-steps" aria-labelledby="next-title">
+        <div className={"wrap section split " + styles.next}>
+          <div data-reveal>
+            <p className="kicker">After you get in touch</p>
+            <h2 id="next-title">
+              What happens <em className="editorial">next?</em>
+            </h2>
+            <p className="lead">
+              A first enquiry can be short. For a new project, these are the
+              things we’ll work out with you.
+            </p>
+            <ol className={styles.steps}>
+              <li>
+                <h3>Who needs to be involved?</h3>
+                <p>
+                  We look at who uses the service and where the difficulty
+                  starts. That helps us bring the right colleagues into the
+                  conversation.
+                </p>
+              </li>
+              <li>
+                <h3>What needs to stay in place?</h3>
+                <p>
+                  We ask about existing systems, commitments and deadlines. A
+                  date you can’t move can change the order of the work.
+                </p>
+              </li>
+              <li>
+                <h3>What can we do first?</h3>
+                <p>
+                  We agree a useful next step. That might be reviewing one page
+                  together, mapping a handover or preparing an estimate.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <div className={styles.exchange} data-reveal>
+            <p className="kicker">
+              <MessagesSquare size={23} aria-hidden />
+              Example conversation
+            </p>
+            <div>
+              <h3>Your enquiry</h3>
+              <p>
+                “We’re replacing our website before the next intake.
+                Applications still need to go into our existing student system.
+                Where should we start?”
+              </p>
+            </div>
+            <div>
+              <h3>Our first question</h3>
+              <p>
+                “Where does an applicant move from reading about a course to
+                creating a record? Could we walk through that step with someone
+                from admissions?”
+              </p>
+            </div>
+            <p className={styles.note}>
+              <ShieldCheck size={22} aria-hidden />A blank form or a fictional
+              example is enough. Please keep real applicant details out of your
+              message.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        className={"wrap section split " + styles.social}
+        id="social"
+        aria-labelledby="social-title"
+      >
+        <div data-reveal>
+          <p className="kicker">Social media</p>
+          <h2 id="social-title">
+            Follow <em className="editorial">Regent.</em>
+          </h2>
+          <p className="lead">
+            Find company news, the people behind our work and updates from RGS.
+            Seen a job post in your feed? Check the latest listing here before
+            you apply.
+          </p>
+          {/* Use a document navigation so the browser waits for streamed vacancies. */}
+          <a className="text-link" href="/careers#opportunities">
+            Check open roles <ArrowUpRight size={18} aria-hidden />
+          </a>
+          <div className={styles.photo}>
+            <Image
+              src="/art/story-mobile.webp"
+              alt=""
+              width={1024}
+              height={502}
+              unoptimized
+            />
+          </div>
+        </div>
+        <div data-reveal>
+          <SocialLinks />
         </div>
       </section>
       <div>

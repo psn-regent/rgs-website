@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { site, socialProfiles } from "@/content/site";
 
 export function meta(
   path: string,
@@ -40,6 +40,7 @@ export const provider = {
   logo: site.origin + "/regent.svg",
   email: site.email,
   telephone: site.phone,
+  sameAs: socialProfiles.map(({ href }) => href),
 };
 export function Schema({ data }: { data: Record<string, unknown> }) {
   return (

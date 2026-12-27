@@ -1,0 +1,92 @@
+.compact {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.compact a {
+  border-radius: 50%;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: var(--blue);
+  border: 1px solid #afd2df;
+  background: #f1fafd;
+  border-radius: 50%;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    background-color 0.25s;
+}
+.compact .mark {
+  width: 44px;
+  height: 44px;
+  color: var(--mint);
+  background: #ffffff08;
+  border-color: #7edbd94d;
+}
+.compact .mark svg {
+  color: inherit;
+  width: 19px;
+}
+.directory a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 1.55vw, 1.6rem);
+  color: var(--text);
+  border-top: 1px solid var(--rule);
+  padding-block: clamp(1rem, 2.6dvh, 2rem);
+  font-size: 1rem;
+}
+.directory a:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.directory strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 590;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.3rem, 1.75vw, 1.9rem);
+}
+.directory a:is(:hover, :focus-visible) > svg {
+  transform: translate(3px, -3px);
+}
+.directory a:is(:hover, :focus-visible) .mark {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.compact a:is(:hover, :focus-visible) .mark {
+  color: var(--night);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not(.still)) a:is(:hover, :focus-visible) .mark svg {
+    animation: rise 0.4s ease-out;
+  }
+}
+@keyframes rise {
+  30% {
+    transform: translateY(-3px);
+  }
+  65% {
+    transform: translateY(1px);
+  }
+}
+@media (max-width: 740px) {
+  .compact {
+    flex-basis: 100%;
+  }
+  .directory a {
+    font-size: 0.94rem;
+    padding-block: 0.85rem;
+  }
+  .directory .mark {
+    width: 44px;
+    height: 44px;
+  }
+}

@@ -1,0 +1,199 @@
+.life h2,
+.growth h2,
+.hours h2 {
+  font-size: clamp(2.25rem, min(3.8vw, 7.3dvh), 4rem);
+}
+.life p + p,
+.hours p + p {
+  margin-top: clamp(1rem, 2.35dvh, 1.7rem);
+  font-size: clamp(1.0625rem, 1.23vw, 1.25rem);
+}
+.workshop {
+  position: relative;
+  border-radius: 1.6rem 1.6rem 1.6rem 22%;
+  overflow: hidden;
+  box-shadow: 0 2.7rem 4rem -3.8rem #062b50;
+}
+.workshop img {
+  width: 100%;
+  height: clamp(22rem, min(43vw, 66dvh), 42rem);
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+.workshop:hover img {
+  transform: scale(1.035);
+}
+.links,
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.5rem;
+}
+.life .links a {
+  color: var(--blue);
+}
+.prompt {
+  margin-top: clamp(1.5rem, 4dvh, 3rem);
+  color: var(--ink);
+  font-weight: 600;
+}
+.switches {
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.switches button {
+  border-radius: 2rem;
+  border: 1px solid #7494ae;
+  padding: 0.7rem 1.05rem;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 48px;
+}
+.switches button:hover {
+  background: var(--mist);
+}
+.switches button[aria-pressed="true"] {
+  border-color: var(--ink);
+  color: white;
+  background: var(--ink);
+}
+.switches button[aria-pressed="true"] svg {
+  color: var(--mint);
+}
+.notebook {
+  border-radius: 1.55rem;
+  padding: clamp(1.35rem, min(3.6vw, 5dvh), 3.75rem);
+  position: relative;
+  background: linear-gradient(125deg, #f0faff, #e7f8f6);
+  box-shadow: 0 2rem 3rem -3rem #18527180;
+  border: 1px solid #b8dbe6;
+}
+.notebook > div {
+  animation: unfold 0.33s ease-out;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+.notebook h3,
+.overlap h3 {
+  font-size: clamp(1.85rem, min(2.9vw, 5.3dvh), 3rem);
+  margin-bottom: 1rem;
+}
+.notebook h4 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.02em;
+}
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-block: clamp(1.1rem, 3.5dvh, 2.3rem);
+  padding: clamp(1rem, 2.75dvh, 1.75rem);
+  border-radius: 1.25rem 1.25rem 1.25rem 0.2rem;
+  background: var(--blue);
+}
+.feedback p {
+  color: white;
+  font-weight: 540;
+}
+.feedback svg {
+  flex-shrink: 0;
+  color: var(--mint);
+  margin-top: 0.14rem;
+}
+.inclusion :global(.section-top) {
+  margin-bottom: clamp(1.5rem, 4.5dvh, 3.5rem);
+}
+.overlap {
+  padding: clamp(1.4rem, min(4vw, 5dvh), 4rem);
+  border-radius: 1.55rem;
+  border: 1px solid #477489;
+  background: linear-gradient(125deg, #103453, #0e4050);
+}
+.overlap > svg {
+  color: var(--mint);
+  margin-bottom: 1.5rem;
+}
+.overlap table {
+  width: 100%;
+  margin-block: clamp(1rem, 2.8dvh, 2rem);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.overlap :is(td, th) {
+  padding-block: clamp(0.75rem, 2dvh, 1.6rem);
+  border-bottom: 1px solid #6592a6;
+}
+.overlap th {
+  font-weight: 550;
+}
+.overlap thead th {
+  font-size: 1rem;
+  color: var(--mint);
+}
+.overlap tr > :last-child {
+  text-align: right;
+}
+.overlap td {
+  font-size: clamp(1.15rem, 1.85vw, 1.85rem);
+  letter-spacing: -0.035em;
+}
+@media (max-width: 960px) {
+  .life,
+  .growth,
+  .hours > :global(.split) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+  .workshop {
+    order: 1;
+  }
+  .workshop img {
+    height: clamp(12rem, 50vw, 22rem);
+  }
+}
+@media (max-width: 740px) {
+  .roleAdvice {
+    order: 1;
+  }
+}
+@media (max-width: 520px) {
+  .switches button {
+    font-size: 0.94rem;
+    padding-inline: 0.8rem;
+  }
+  .links {
+    gap: 0.45rem 1rem;
+  }
+  .overlap {
+    padding-inline: 1rem;
+  }
+  .overlap :is(td, th) {
+    font-size: 1rem;
+  }
+  .feedback {
+    display: block;
+  }
+  .feedback svg {
+    margin: 0 0 0.5rem;
+  }
+}
+:global(html.contrast) .overlap {
+  background: var(--night);
+}
+@media (forced-colors: active) {
+  .switches button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -5px;
+  }
+}
